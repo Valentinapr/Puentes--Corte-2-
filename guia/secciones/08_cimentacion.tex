@@ -1,0 +1,143 @@
+% ================= 8. DEL SISMO A LOS PILOTES =================
+\section{Del sismo a los pilotes: cortante, momento y carga axial}
+\label{sec:pilotes}
+
+\subsection{Carga axial por vuelco}
+
+\que la carga axial sísmica en cada pilote, que es lo que se compara con la de cargas verticales en el
+trabajo final.
+
+\porque la fuerza sísmica actúa casi a la altura del tablero. En la base de la columna eso produce un
+momento de vuelco $M$. Como el dado es rígido y hay varios pilotes separados, el grupo resiste ese momento
+con un \textbf{par de fuerzas axiales}: compresión en los pilotes de un lado y tracción (o descompresión)
+en los del otro. El sismo puede venir en cualquier sentido, así que el signo se invierte.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,line join=round]
+ \begin{scope}
+  \fill[concreto!60] (-0.2,1.2) rectangle (0.2,5.0); \draw (-0.2,1.2) rectangle (0.2,5.0);
+  \fill[azul!50] (-1.6,5.0) rectangle (1.6,5.4); \draw (-1.6,5.0) rectangle (1.6,5.4);
+  \draw[-{Stealth},rojo,very thick] (-3,5.2) -- (-1.65,5.2) node[pos=0,left]{$F=\sum m\,\Csm g$};
+  \fill[concreto!80] (-1.6,0.4) rectangle (1.6,1.2); \draw (-1.6,0.4) rectangle (1.6,1.2);
+  \foreach \x in {-1,1}{\fill[concreto!50] (\x-0.2,-1.6) rectangle (\x+0.2,0.4); \draw (\x-0.2,-1.6) rectangle (\x+0.2,0.4);}
+  \draw[dashed] (-2.4,0.4)--(2.4,0.4);
+  \node[anchor=north east,font=\footnotesize,align=right] at (-1.7,0.35) {corte en la\\ cabeza de\\ los pilotes};
+  \draw[{Stealth}-{Stealth}] (-1,-1.9)--(1,-1.9) node[midway,below]{$s$};
+  \draw[{Stealth}-{Stealth}] (2.0,1.2)--(2.0,5.2) node[midway,right]{$h$};
+  \node at (0,-2.8) {(a) Estructura};
+ \end{scope}
+ \begin{scope}[xshift=8.5cm]
+  \fill[concreto!80] (-1.6,0.4) rectangle (1.6,1.2); \draw (-1.6,0.4) rectangle (1.6,1.2);
+  \draw[thick] (-0.2,1.2)--(-0.2,1.6) (0.2,1.2)--(0.2,1.6);
+  \draw[-{Stealth},very thick] (0,3.0) -- (0,1.7) node[pos=0,above]{$P$ (gravedad)};
+  \draw[-{Stealth},rojo,very thick] (0.75,1.95) arc (10:170:0.75) ;
+  \node[rojo] at (1.1,2.6) {$M$};
+  \draw[-{Stealth},rojo,very thick] (1.4,1.5) -- (0.25,1.5) node[pos=0,right]{$V$};
+  \foreach \x in {-1,1}{\draw[thick] (\x-0.2,0.4)--(\x-0.2,0.0) (\x+0.2,0.4)--(\x+0.2,0.0);}
+  \draw[-{Stealth},verde!60!black,very thick] (-1,-1.3)--(-1,-0.05) node[pos=0,below]{$\dfrac Pn-\dfrac{M}{s}$};
+  \draw[-{Stealth},naranja,very thick] (1,-1.3)--(1,-0.05) node[pos=0,below]{$\dfrac Pn+\dfrac{M}{s}$};
+  \node at (0,-2.8) {(b) Diagrama de cuerpo libre del dado (2 pilotes)};
+ \end{scope}
+\end{tikzpicture}
+\caption{Equilibrio del dado: la carga vertical se reparte por igual y el momento se convierte en un par
+de fuerzas axiales. Con dos pilotes: $\Delta N=\pm M/s$.}
+\end{figure}
+
+Para un grupo de $n$ pilotes iguales con dado rígido, la fórmula general (la misma de una zapata sobre
+pilotes) es
+\[
+N_i=\frac{P}{n}\pm\frac{M\,x_i}{\sum_j x_j^2},
+\]
+donde $x_i$ es la distancia del pilote $i$ al centroide del grupo, medida en la dirección del sismo. Con
+dos pilotes a $\pm s/2$: $\sum x^2=2(s/2)^2=s^2/2$ y $N=P/2\pm M/s$.
+
+\begin{ojo}[¿Qué momento se reparte?]
+En rigor, el momento que toman los pilotes es el que hay en el nivel de sus cabezas:
+$M_{cabezas}=M_{base\ col}+V\,t_{dado}$ más el aporte de la inercia del propio dado por su brazo. En los
+ejemplos de clase el dado es delgado y se usa directamente el momento en la base de la columna. Si el
+dado es grueso (1 a \SI{2}{m}, lo usual en puentes), súmale $V\,t_{dado}$.
+\end{ojo}
+
+\subsection{Ejercicio 8 (clase del 30 de noviembre): carga axial sísmica en los dos pilotes}
+
+\begin{enunciado}
+Para el puente de los ejercicios anteriores (dos pilotes separados $s=\SI{2}{m}$ entre ejes), calcule la
+carga axial sísmica en los pilotes por equilibrio, primero con el suelo de $n_h=\SI{20}{MPa/m}$ y luego con
+un suelo muy blando de $n_h=\SI{1}{MPa/m}$.
+\end{enunciado}
+
+\paso{Caso 1: $n_h=\SI{20}{MPa/m}$}
+El primer periodo con ISE es \SI{0,85}{s} y la aceleración $0{,}46g$, como en base fija. El momento en la
+base de la columna (modo 1) es
+\[
+M=m\,\Csm g\,h=24271(0{,}46)(9{,}81)(4{,}25)=\SI{465}{kN\,m}=\SI{47,4}{tf\,m},
+\]
+\[
+\Delta N=\frac{M}{s}=\frac{465}{2}=\SI{233}{kN}=\SI{23,7}{tf}.
+\]
+En clase el resultado fue ``26'' porque se partió de ``52'' (toneladas cortas; Sección~\ref{sec:sdof}).
+SAP2000 dio 27 tf con un solo modo y 34 tf con todos los modos: el modo fundamental explica la mayor
+parte y los modos superiores agregan el resto.
+
+\paso{Caso 2: $n_h=\SI{1}{MPa/m}$}
+\begin{enumerate}[nosep]
+ \item Resorte: $R'=(7{,}759\times10^7/10^6)^{1/5}=\SI{2,39}{m}$; $L_s=1{,}8R'=\SI{4,30}{m}$;
+       $k_f=2\cdot3EI/L_s^3=\SI{5,86}{MN/m}$.
+ \item 2 GDL: $T_1=\SI{0,955}{s}$ (en clase: 0,94 a 0,96 s según el modelo) y $T_2=\SI{0,339}{s}$.
+ \item Espectro: $\Csm(T_1)=0{,}3875/0{,}955=0{,}406g$. (En clase se leyó al ojo $0{,}35g$ para $T\approx\SI{1}{s}$.)
+ \item Momento (modo 1, masa del tablero): $M=24271(0{,}406)(9{,}81)(4{,}25)=\SI{411}{kN\,m}=\SI{41,9}{tf\,m}$.
+ \item Carga axial: $\Delta N=M/s=\SI{205}{kN}=\SI{20,9}{tf}$.
+\end{enumerate}
+
+\begin{ojo}[La pregunta que el profesor dejó abierta]
+Con el suelo blando, el modelo de SAP2000 mostró un momento de unos 46 tf·m en la base de la pila pero
+una carga axial de unas 40 tf en el pilote, y el profesor pidió a los estudiantes encontrar la razón. Con
+un brazo de \SI{2}{m}, 40 tf por pilote equivalen a un par de 80 tf·m, casi el doble del momento de la
+columna; ese número no cumple equilibrio con el modelo tal como se describió. Antes de aceptar un
+resultado así revisa, en este orden:
+\begin{enumerate}[nosep]
+ \item El diagrama de cuerpo libre en la cabeza de los pilotes: $M_{col}+V\,t_{dado}\approx N\,s$.
+ \item Las unidades (tf métricas o cortas) y el caso de carga que estás leyendo.
+ \item Que en el análisis espectral cada respuesta es una envolvente positiva combinada modo a modo: la
+       axial del pilote \emph{no} se obtiene combinando primero los momentos y luego dividiendo.
+ \item Masas asignadas por error (en clase apareció una masa accidental en nudos de los pilotes que hubo
+       que borrar) y condiciones de borde de la punta del pilote.
+\end{enumerate}
+El equilibrio simple con el primer modo da unas 21 tf, que es el número contra el cual se debe conciliar
+el modelo.
+\end{ojo}
+
+\subsection{Cortante y momento en cada pilote}
+\begin{itemize}
+ \item \textbf{Cortante por pilote:} el cortante total en la base (con ISE, incluida la inercia del dado)
+       se reparte por igual entre pilotes iguales: $V_p=V_b/n$. En el Ejercicio 6, $V_p=166/2=\SI{83}{kN}$.
+ \item \textbf{Momento en el pilote:} con el voladizo equivalente para momento, $M_p\approx V_p\,L_m$. Con
+       $L_m=0{,}78R'=0{,}78(1{,}311)=\SI{1,02}{m}$: $M_p\approx83(1{,}02)=\SI{85}{kN\,m}$. La tabla de
+       Priestley está calibrada para cabeza libre; con el dado impidiendo el giro, el momento máximo aparece
+       en la cabeza del pilote (Figura~\ref{fig:fixity}b) y conviene confirmarlo con el modelo de Winkler.
+\end{itemize}
+
+\subsection{Con qué fuerzas se diseña la cimentación según la CCP-14}
+
+\begin{norma}[CCP-14, 3.10.9 — Fuerzas de diseño]
+\begin{itemize}[nosep]
+ \item \textbf{Zona 2 (3.10.9.3):} columnas con la fuerza elástica dividida por $R$; cimentaciones con la
+       fuerza elástica dividida por $R/2$, sin que $R/2$ sea menor que 1,0.
+ \item \textbf{Zonas 3 y 4 (3.10.9.4):} se usa la menor entre las \emph{fuerzas modificadas} (las de la Zona 2
+       pero con $R=1{,}0$ para las cimentaciones, 3.10.9.4.2) y las fuerzas de \emph{rotulación plástica}
+       de la columna (3.10.9.4.3), calculadas con la sobrerresistencia $1{,}3M_n$ para columnas de
+       concreto. Las cimentaciones deben quedar elásticas: el daño se permite solo en rótulas
+       inspeccionables de las columnas.
+ \item La carga axial para la columna se toma de Evento Extremo I con la axial sísmica elástica (3.10.8)
+       como $EQ$.
+\end{itemize}
+\end{norma}
+
+\begin{idea}[Consecuencia práctica para el trabajo final]
+En el ejemplo de clase (Zona 3) la cimentación se diseña con la fuerza sísmica \textbf{elástica}
+($R=1$), salvo que se use el mecanismo de rótula plástica. Por eso, en zonas de amenaza intermedia y alta,
+la carga axial sísmica en los pilotes suele ser grande frente a la de Resistencia I, y aparecen tracciones
+en los pilotes cuando se combina con la carga muerta mínima. El Ejercicio 9 lo muestra con números.
+\end{idea}
+\newpage

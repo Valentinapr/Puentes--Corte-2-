@@ -1,0 +1,167 @@
+% ================= 12. RESUMEN =================
+\section{Resumen para el parcial}
+
+\subsection{Procedimiento completo en un diagrama}
+
+\begin{center}
+\begin{tikzpicture}[
+  n/.style={draw=azul,fill=azulclaro,rounded corners=1.5mm,align=center,text width=6.6cm,
+     minimum height=1.0cm,font=\small},
+  d/.style={draw=naranja,fill=naranjaclaro,rounded corners=1.5mm,align=center,text width=6.6cm,
+     minimum height=1.0cm,font=\small},
+  r/.style={draw=verde,fill=verdeclaro,rounded corners=1.5mm,align=center,text width=6.6cm,
+     minimum height=1.0cm,font=\small},
+  f/.style={-{Stealth[length=2.6mm]},azul,thick}]
+ \node[n] (1) at (0,0) {1. Espectro CCP-14: $PGA,S_S,S_1$, perfil, $F_{pga},F_a,F_v$, $A_s,S_{DS},S_{D1},T_S,T_0$, zona};
+ \node[n] (2) at (0,-1.7) {2. Masas: $M=$ tablero $+$ cabezal $+\tfrac12$ columnas; $M_f=$ dado (si está en superficie)};
+ \node[n] (3) at (0,-3.4) {3. Rigidez de la pila: $k=n\,3EI/h^3$ (voladizo) o $n\,12EI/h^3$ (pórtico)};
+ \node[n] (4) at (0,-5.1) {4. Resorte de la cimentación: $R$ o $R'$, $L_s$, $k_f=n_p\,3EI_p/L_s^3$};
+ \node[n] (5) at (7.8,0) {5. 2 GDL: $a\omega^4+b\omega^2+c=0$; $T_1$, $T_2$};
+ \node[n] (6) at (7.8,-1.7) {6. Modos $\phi_f=(k-\omega^2M)/k$; $\Gamma_n$, $M^*_n$};
+ \node[n] (7) at (7.8,-3.4) {7. $\Csm(T_n)$; $f_{jn}=\Csm g\Gamma_n m_j\phi_{jn}$; SRSS de cortantes y momentos};
+ \node[n] (8) at (7.8,-5.1) {8. Pilotes: $N_i=P/n\pm Mx_i/\sum x^2$; $V_p=V_b/n$};
+ \node[d] (9) at (3.9,-6.9) {9. Fuerzas de diseño: columnas $\div R$; cimentación $R=1$ (Zonas 3 y 4) o rótula plástica};
+ \node[r] (10) at (3.9,-8.6) {10. Resistencia I vs. Evento Extremo I: ¿qué controla?};
+ \draw[f] (1)--(2); \draw[f] (2)--(3); \draw[f] (3)--(4);
+ \draw[f] (4.east) to[out=0,in=180] (5.west);
+ \draw[f] (5)--(6); \draw[f] (6)--(7); \draw[f] (7)--(8);
+ \draw[f] (8.south) to[out=-90,in=0] (9.east); \draw[f] (9)--(10);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Hoja de fórmulas}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.55}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+Tema & Fórmula & Notas\\
+\midrule
+\endhead
+Ecuación de movimiento & $m\ddot u+c\dot u+ku=-m\ddot u_g$ & inercia con aceleración total\\
+Periodo 1 GDL & $T=2\pi\sqrt{m/k}$, $\omega=2\pi/T$ & todo depende de $T$\\
+Rigidez de la pila & $k=3EI/h^3$ (giro libre) ; $12EI/h^3$ (giro impedido) & curso: 3\\
+Masa del 1 GDL & $M=$ superestructura $+$ fracción de la pila & clase: $\tfrac12$; Rayleigh: 0,24\\
+Parámetros del espectro & $A_s=F_{pga}PGA$; $S_{DS}=F_aS_S$; $S_{D1}=F_vS_1$; $T_S=S_{D1}/S_{DS}$; $T_0=0{,}2T_S$ & CCP-14 3.10.4.2\\
+Espectro & $A_s+(S_{DS}-A_s)T/T_0$ ; $S_{DS}$ ; $S_{D1}/T$ & en $g$; se aplica al peso\\
+Zona sísmica & $S_{D1}\le0{,}15$: 1; $\le0{,}30$: 2; $\le0{,}50$: 3; $>0{,}50$: 4 & Tabla 3.10.6-1\\
+Fuerza sísmica & $F=\Csm\,W=m\,\Csm\,g$ & $V=F$, $M=Fh$\\
+Desplazamiento & $S_d=\Csm g/\omega^2=\Csm g(T/2\pi)^2$ & deriva $=\Delta/h$\\
+Zapata (Gazetas) & $K_x=\dfrac{GB}{2-\nu}\left[3{,}4(L/B)^{0{,}65}+1{,}2\right]$, $G=\dfrac{E}{2(1+\nu)}$ & $B$ completo, $L\ge B$\\
+Resortes en serie & $k_{eq}=(1/k_1+1/k_2)^{-1}$ & pila + cimentación\\
+Resortes en paralelo & $k_{eq}=\sum k_i$ & pilotes de un grupo\\
+Pilote en arcilla & $R=(EI/K_h)^{1/4}$; $L_s=1{,}4R$; $L_m=0{,}44R$ & $K_h$ en kN/m$^2$\\
+Pilote en arena & $R'=(EI/n_h)^{1/5}$; $L_s=1{,}8R'$; $L_m=0{,}78R'$ & $n_h$ en kN/m$^3$\\
+Rigidez del pilote & $k_p=3EI/(L_{libre}+L_s)^3$ & $M_{\max}=H(L_{libre}+L_m)$\\
+Resorte por nudo (clase) & cohesivo $K_h\Delta z$; granular $n_hD\Delta z$ & pilotes sin masa\\
+Matrices 2 GDL & $[K]=\begin{bmatrix}k_f+k&-k\\-k&k\end{bmatrix}$, $[M]=\begin{bmatrix}M_f&0\\0&M\end{bmatrix}$ & GDL 1 = dado\\
+Cuadrática & $MM_f\omega^4-(k_fM+kM+kM_f)\omega^2+k_fk=0$ & dos raíces\\
+Forma modal & $\phi_s=1$, $\phi_f=(k-\omega^2M)/k$ & \\
+Participación & $\Gamma_n=\dfrac{\sum m_j\phi_{jn}}{\sum m_j\phi_{jn}^2}$; $M^*_n=\dfrac{(\sum m_j\phi_{jn})^2}{\sum m_j\phi_{jn}^2}$ & $\sum M^*_n=M+M_f$\\
+Fuerza modal & $f_{jn}=\Csm(T_n)\,g\,\Gamma_n\,m_j\,\phi_{jn}$ & \\
+Combinación modal & $r=\sqrt{r_1^2+r_2^2}$ (SRSS); CQC si modos cercanos & combinar respuestas\\
+Atajos 2 GDL & $T_1\approx2\pi\sqrt{M/k_{serie}}$; $T_2\approx2\pi\sqrt{M_f/(k+k_f)}$ & si $k_f\gg k$\\
+Axial en pilotes & $N_i=P/n\pm Mx_i/\sum x_j^2$ ; 2 pilotes: $P/2\pm M/s$ & $M$ en cabezas de pilotes\\
+Resistencia I & $1{,}25DC+1{,}50DW+1{,}75(LL+IM)$ & $IM=33\%$, no en carril\\
+Evento Extremo I & $\gamma_pDC+\gamma_pDW+\gamma_{EQ}LL+1{,}0EQ$ & $\gamma_p$ 1,25/0,90 (DC)\\
+Fuerzas de diseño & columnas: $EQ/R$; cimentación Zona 2: $EQ/(R/2)$; Zonas 3--4: $R=1$ o rótula ($1{,}3M_n$) & 3.10.9\\
+$P$-$\Delta$ & $\Delta P_u\le0{,}25\phi M_n$; $R_d=1$ si $T\ge1{,}25T_S$ & 4.7.4.5\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Preguntas probables (con respuesta corta)}
+
+\begin{enumerate}[leftmargin=*]
+ \item \textbf{¿Por qué un puente de placa y viga se puede representar con 1 GDL?} Porque casi toda la masa
+   está en el tablero, que se mueve como cuerpo rígido, y el sistema resistente es la pila. Con base fija
+   el modo 1 movilizó el 97\,\% de la masa.
+ \item \textbf{¿Qué exige la CCP-14 que no exige normalmente la NSR-10 en edificios?} Modelar la cimentación
+   con la interacción suelo-pilotes (4.5.4). En edificios solo es obligatorio para perfil F.
+ \item \textbf{¿Por qué se le da toda la responsabilidad lateral a la pila?} Porque los neoprenos de los
+   estribos no se diseñan para sismo y se romperían con el desplazamiento del tablero; contar con ellos
+   sería no conservador si fallan.
+ \item \textbf{¿Cuándo $3EI/h^3$ y cuándo $12EI/h^3$?} Giro libre en la cabeza (voladizo) o giro impedido
+   (doble curvatura). En placa y viga, con dos líneas de neoprenos, el valor real está entre los dos.
+ \item \textbf{¿Qué es el PGA y dónde está en el espectro?} La aceleración máxima del suelo; es el valor del
+   espectro en $T=0$ (un cuerpo infinitamente rígido se mueve igual que el suelo).
+ \item \textbf{¿Qué pasa con el periodo y la fuerza al incluir la ISE?} El periodo aumenta; en la rama
+   descendente la aceleración del primer modo baja. Pero si el dado tiene masa, el segundo modo aporta
+   fuerza en la cimentación y el cortante a los pilotes puede aumentar (en clase, de 11 a 17 tf).
+ \item \textbf{¿Qué representa el resorte $k_f$?} La rigidez del conjunto pilotes + suelo, no la del suelo
+   solo.
+ \item \textbf{¿Qué es el punto de empotramiento (\emph{fixity point})?} La profundidad por debajo de la cual
+   el pilote ya no se desplaza ni se flexiona por la carga lateral.
+ \item \textbf{¿Por qué $L_s$ y $L_m$ son distintos?} Uno reproduce el desplazamiento (rigidez) y el otro el
+   momento máximo del sistema real; no existe un único voladizo que reproduzca las dos cosas.
+ \item \textbf{¿Por qué los pilotes se modelan sin masa?} Porque, enterrados, se mueven con el suelo y no
+   generan fuerzas de inercia adicionales. La masa que se acelera es la del dado en superficie.
+ \item \textbf{¿Cómo se identifica el modo fundamental en SAP2000?} Por la mayor masa modal participante en
+   la dirección de análisis, no por el número del modo (en clase, el modo 2 del modelo simple era el modo 6
+   del modelo completo).
+ \item \textbf{¿Qué modo afecta más la masa del dado?} El segundo: al duplicarla, $T_1$ pasó de 0,96 a
+   0,98 s y $T_2$ de 0,34 a 0,47 s.
+ \item \textbf{¿Cómo se obtiene la carga axial sísmica en dos pilotes?} Por equilibrio del dado:
+   $N=\pm M/s$, con $M$ el momento en la cabeza de los pilotes y $s$ la separación.
+ \item \textbf{¿Con qué $R$ se diseña la cimentación en Zona 3?} Con $R=1{,}0$ (fuerzas elásticas), o con las
+   fuerzas de rotulación plástica de la columna si son menores (3.10.9.4).
+ \item \textbf{¿Qué controla el diseño de la cimentación?} En zonas de amenaza intermedia y alta, por lo
+   general Evento Extremo I: produce más compresión, tracción y cortante en los pilotes (Ejercicio 9).
+ \item \textbf{¿Por qué se usa el espectro de aceleración y no el de desplazamiento?} Porque aceleración
+   por masa es fuerza y se combina directamente con las demás cargas (método de las fuerzas). El daño, sin
+   embargo, depende del desplazamiento.
+ \item \textbf{¿Qué hace un aislador sísmico?} Alarga el periodo: baja la aceleración y la fuerza, pero
+   aumenta mucho el desplazamiento (en el caso citado, unos \SI{50}{cm}).
+ \item \textbf{¿Qué hacer si el pilote atraviesa varios estratos?} Si el punto de empotramiento cae en el
+   primero, usar ese módulo; si no, promediar en la zona deformada o modelar resortes por estrato.
+\end{enumerate}
+
+\subsection{Lista de chequeo antes de entregar}
+\begin{itemize}[nosep]
+  \item[$\square$] Numeré cada hoja como ``página X de N''.
+  \item[$\square$] Escribí las unidades en cada línea y no mezclé tf con kN sin convertir.
+  \item[$\square$] Dije qué suposición de borde uso (rodillos en estribos, giro libre en la pila, dado sin giro).
+  \item[$\square$] Calculé $\Csm$ con la ecuación (no al ojo) y verifiqué en qué rama del espectro estoy.
+  \item[$\square$] Verifiqué que la raíz de $R$ o $R'$ da metros.
+  \item[$\square$] En 2 GDL comprobé que $M^*_1+M^*_2=M+M_f$.
+  \item[$\square$] Combiné respuestas por SRSS y no olvidé el segundo modo en la cimentación.
+  \item[$\square$] Revisé el equilibrio $N\,s\approx M$ en los pilotes.
+  \item[$\square$] Indiqué el $R$, el $\gamma_p$ y el $\gamma_{EQ}$ usados.
+\end{itemize}
+
+\subsection{Fuentes y aplicabilidad en Colombia}
+
+\begin{itemize}
+ \item \textbf{Norma Colombiana de Diseño de Puentes LRFD CCP-14}, Secciones 1 a 5 (archivos del
+   repositorio). Es la norma técnica adoptada por el Ministerio de Transporte mediante la
+   \href{https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=87431}{Resolución 0108 de 2015} para
+   la red vial nacional a cargo del INVÍAS. Artículos usados: 1.3.2.1, 2.6.4.4.2, 3.4.1, 3.6.1, 3.6.2,
+   3.10.1 a 3.10.9, 4.5.4, 4.7.1, 4.7.4, 5.4.2.4 y 5.10.11. En la búsqueda hecha para esta guía
+   (diciembre de 2026) no se encontró una norma que la reemplace; confirma con el profesor la versión que
+   se exige.
+ \item \textbf{Material del curso}: diapositivas \emph{SSI\_Ejemplo\_09Nov2026} y
+   \emph{SoilStructureInteraction} (F. Consuegra, Ph.D., Puentes, UNAL Medellín) y transcripciones de las
+   clases del 7/9, 21, 23, 28 y 30 de noviembre de 2026.
+ \item \textbf{Información que no está en los archivos del repositorio} (y por qué se puede usar):
+   \begin{itemize}[nosep]
+     \item Priestley, M. J. N., Seible, F. y Calvi, G. M. (1996), \emph{Seismic Design and Retrofit of
+       Bridges}, Wiley: origen de la tabla de voladizo equivalente de la diapositiva 10. Es la referencia
+       que usa el propio material del curso.
+     \item Gazetas, G. (1991), ``Formulas and charts for impedances of surface and embedded foundations'',
+       \emph{J. Geotech. Eng.}, ASCE, 117(9); reproducidas en FEMA 356 (2000): origen de la tabla de
+       rigideces de zapatas de la diapositiva 5.
+     \item AASHTO LRFD Bridge Design Specifications, artículos 10.6.3.3 (excentricidad en zapatas) y
+       14.7.6.3.4 (deformación por cortante de neoprenos). La CCP-14 es una adaptación de AASHTO LRFD, así
+       que esos criterios son coherentes con ella; sus Secciones 10 y 14 no están en el repositorio.
+     \item Dinámica estructural (participación modal, masa efectiva, SRSS): cualquier texto estándar, por
+       ejemplo Chopra, A. K., \emph{Dynamics of Structures}. Son conceptos generales, no dependen del país.
+     \item Rigidez equivalente de Rayleigh para el voladizo ($33/140$): resultado clásico de dinámica.
+   \end{itemize}
+ \item Los coeficientes $PGA=0{,}20$, $S_S=0{,}50$, $S_1=0{,}25$ se dedujeron para reproducir el espectro de
+   las diapositivas. Para un proyecto real se deben leer en las Figuras 3.10.2.1-1 a 3.10.2.1-3 de la
+   CCP-14 o en los valores que apruebe la entidad contratante.
+ \item El Ejercicio 9 fue planteado para esta guía con la misma estructura del trabajo final anunciado en
+   clase; sus datos no vienen de un proyecto real.
+\end{itemize}
+
+

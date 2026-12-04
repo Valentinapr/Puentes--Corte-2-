@@ -1,0 +1,270 @@
+% ================= 4. EJEMPLO 1 GDL =================
+\section{Ejercicio 2 (clase del 9 y 21 de noviembre): puente de dos luces como 1 GDL con base fija}
+\label{sec:sdof}
+
+\begin{enunciado}[Enunciado y datos (diapositiva 4 del ejemplo SSI)]
+Una franja de puente de placa y viga de dos luces se modela con una viga rectangular y una losa de
+\SI{2}{m} de ancho. Toda la responsabilidad lateral se le da a la pila intermedia; los estribos son
+rodillos. La base de la pila se supone empotrada (sin ISE). Calcule el periodo fundamental en la dirección
+longitudinal, la fuerza sísmica, el cortante y el momento en la base de la pila, el desplazamiento del
+tablero y la deriva. Compare con SAP2000.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Viga & $b_v=\SI{0,30}{m}$, $h_v=\SI{0,50}{m}$\\
+Losa & $t=\SI{0,20}{m}$, ancho $b=\SI{2,0}{m}$\\
+Longitud del tablero & $L=\SI{10}{m}$\\
+Densidad del concreto & \SI{2,4}{t/m^3}\\
+Pila & $b_p=\SI{0,30}{m}$ (en X), $L_p=\SI{0,60}{m}$, altura $h=\SI{4,25}{m}$\\
+Carga total objetivo & $Q=\SI{1,2}{t/m^2}$ (incluye barreras y carpeta)\\
+Concreto & $f'_c=\SI{28}{MPa}$\\
+Espectro & CCP-14, Medellín, perfil C (Sección~\ref{sec:espectro}), 5\,\% de amortiguamiento\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{enunciado}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8,font=\small]
+  \fill[concreto!35] (0,4.3) rectangle (12,4.6); \draw (0,4.3) rectangle (12,4.6);
+  \fill[concreto!60] (0,3.8) rectangle (12,4.3); \draw (0,3.8) rectangle (12,4.3);
+  \foreach \x in {0.6,1.7,...,11.6}{\fill[yellow!80!black] (\x,4.45) circle (1.5pt);}
+  \draw (0,3.8) circle (0.13); \draw (-0.3,3.55)--(0.3,3.55);
+  \draw (12,3.8) circle (0.13); \draw (11.7,3.55)--(12.3,3.55);
+  \fill[concreto!70] (5.85,0) rectangle (6.15,3.6); \draw (5.85,0) rectangle (6.15,3.6);
+  \draw[dashed,rojo,thick] (6,3.6) -- (6,4.45);
+  \fill[rojo] (6,3.6) circle (2pt); \fill[rojo] (6,4.45) circle (2pt);
+  \node[rojo,anchor=west,align=left,font=\footnotesize] at (6.4,2.7) {\emph{constraint}: cabeza de pila y\\ tablero se desplazan igual};
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (5.3,0) rectangle (6.7,-0.3); \draw[thick] (5.3,0)--(6.7,0);
+  \draw[{Stealth}-{Stealth}] (4.9,0) -- (4.9,3.6) node[midway,left] {$h=\SI{4,25}{m}$};
+  \draw[{Stealth}-{Stealth}] (0,5.1) -- (12,5.1) node[midway,above] {$L=\SI{10}{m}$ (franja del tablero)};
+  \node[anchor=west,font=\footnotesize] at (8.0,0.9) {55 nudos en el tablero};
+  \draw[-{Stealth}] (9.3,1.2) -- (9.9,4.35);
+  % seccion
+  \begin{scope}[xshift=14.2cm,yshift=1.2cm]
+    \fill[concreto!35] (0,2.0) rectangle (2.0,2.2); \draw (0,2.0) rectangle (2.0,2.2);
+    \fill[concreto!60] (0.85,1.5) rectangle (1.15,2.0); \draw (0.85,1.5) rectangle (1.15,2.0);
+    \node[font=\footnotesize] at (1,2.55) {$2{,}0\times0{,}20$ m};
+    \node[font=\footnotesize,anchor=west] at (1.2,1.65) {$0{,}30\times0{,}50$};
+    \fill[concreto!70] (0.7,0) rectangle (1.3,0.3); \draw (0.7,0) rectangle (1.3,0.3);
+    \node[font=\footnotesize] at (1,-0.35) {pila $0{,}60\times0{,}30$};
+    \draw[-{Stealth}] (0.2,-0.9) -- (1.2,-0.9) node[right,font=\footnotesize]{X (sismo)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Modelo de SAP2000 del ejemplo: tablero apoyado en rodillos, pila empotrada y un
+\emph{constraint} tipo \emph{body} entre la cabeza de la pila y el eje del tablero.}
+\end{figure}
+
+\paso{Paso 1. Peso de la superestructura}
+\que la masa que se acelera.
+\[
+w_{sup}=2{,}4\,(b_vh_v+b\,t)\,L=2{,}4\,(0{,}30\cdot0{,}50+2{,}0\cdot0{,}20)(10)=2{,}4(0{,}55)(10)=\SI{13,2}{t}.
+\]
+La carga por metro cuadrado de esa sección es $Q_{sup}=13{,}2/(2{,}0\cdot10)=\SI{0,66}{t/m^2}$. Para
+representar barreras y carpeta se lleva hasta la carga total objetivo de $\SI{1,2}{t/m^2}$:
+\[
+\Delta Q=1{,}2-0{,}66=\SI{0,54}{t/m^2}\quad\Rightarrow\quad
+\Delta W=\Delta Q\,b\,L=0{,}54(2{,}0)(10)=\SI{10,8}{t}.
+\]
+En SAP2000 esta masa adicional se reparte en los 55 nudos del tablero: $10{,}8/55=\SI{0,196}{t}$ por nudo.
+
+\paso{Paso 2. Peso de la pila}
+\[
+w_{pila}=2{,}4\,(0{,}30)(0{,}60)(4{,}25)=\SI{1,84}{t}.
+\]
+Peso total de la estructura: $w_{total}=13{,}2+1{,}84+10{,}8=\SI{25,84}{t}$.
+
+\paso{Paso 3. Masa del sistema de 1 GDL}
+\porque toda la superestructura se mueve con la cabeza de la pila; de la pila solo participa una fracción
+(Sección 2.3). Con la mitad de la pila, como en clase:
+\[
+m=w_{sup}+\Delta W+\tfrac12 w_{pila}=13{,}2+10{,}8+0{,}92=\SI{24,92}{t}=\SI{24920}{kg}.
+\]
+La hoja de la diapositiva 4 reporta $m=\SI{24271}{kg}$. La diferencia (2,6\,\%) se explica en las cajas
+naranjas del Paso 10. Para poder comparar con los resultados de SAP2000 de las diapositivas, en lo que
+sigue se usa $m=\SI{24271}{kg}$; con \SI{24920}{kg} el periodo sube apenas a \SI{0,86}{s}.
+
+\paso{Paso 4. Módulo de elasticidad e inercia de la pila}
+La hoja usa la fórmula de AASHTO en unidades inglesas, $E_c=1820\sqrt{f'_c\,[\text{ksi}]}$:
+$f'_c=\SI{28}{MPa}=\SI{4,061}{ksi}$, $E_c=1820\sqrt{4{,}061}=\SI{3668}{ksi}=\SI{25288}{MPa}$.
+
+\begin{norma}[CCP-14, 5.4.2.4 — Módulo de elasticidad]
+$E_c=0{,}043\,K_1\,w_c^{1{,}5}\sqrt{f'_c}$ (MPa, con $w_c$ en kg/m$^3$ y $K_1=1{,}0$ salvo ensayos). Para
+concreto de densidad normal ($w_c=\SI{2320}{kg/m^3}$) el comentario permite $E_c=4800\sqrt{f'_c}$:
+$4800\sqrt{28}=\SI{25400}{MPa}$. Es prácticamente el mismo valor que usa la hoja, así que cualquiera de
+las dos fórmulas es aceptable en el parcial.
+\end{norma}
+
+La pila se flexiona en X, donde mide \SI{0,30}{m}; la dimensión de \SI{0,60}{m} es el ancho:
+\[
+I=\frac{L_p\,b_p^3}{12}=\frac{0{,}60(0{,}30)^3}{12}=\SI{1,35e-3}{m^4}.
+\]
+
+\paso{Paso 5. Rigidez lateral (voladizo)}
+\[
+k=\frac{3E_cI}{h^3}=\frac{3(25{,}288\times10^9)(1{,}35\times10^{-3})}{(4{,}25)^3}
+=\frac{1{,}024\times10^8}{76{,}77}=\SI{1,334e6}{N/m}=\SI{1334}{kN/m}.
+\]
+
+\paso{Paso 6. Periodo}
+\[
+T=2\pi\sqrt{\frac{m}{k}}=2\pi\sqrt{\frac{24271}{1{,}334\times10^{6}}}=2\pi(0{,}1349)=\SI{0,847}{s}\approx\SI{0,85}{s}.
+\]
+SAP2000 da \SI{0,83}{s} (pila en un solo elemento) a \SI{0,84}{s} (pila dividida). El modo 1 moviliza
+el 97\,\% de la masa en X: es el modo fundamental.
+
+\paso{Paso 7. Aceleración espectral}
+$T=\SI{0,847}{s}>T_S=\SI{0,646}{s}$, así que estamos en la rama descendente:
+\[
+\Csm=\frac{S_{D1}}{T}=\frac{0{,}3875}{0{,}847}=0{,}457\approx0{,}46\,g .
+\]
+
+\paso{Paso 8. Fuerza sísmica, cortante y momento en la base de la pila}
+\[
+F=m\,\Csm\,g=24271(0{,}46)(9{,}81)=\SI{109,5}{kN}=\SI{11,2}{tf}.
+\]
+Como la masa está arriba y la pila es un voladizo, el cortante es constante en la altura y el momento
+crece linealmente hasta la base:
+\[
+V_{base}=F=\SI{109,5}{kN},\qquad M_{base}=F\,h=109{,}5(4{,}25)=\SI{465}{kN\,m}=\SI{47,4}{tf\,m}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85,font=\small]
+ \begin{scope}
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (-0.7,0) rectangle (0.7,-0.25); \draw[thick] (-0.7,0)--(0.7,0);
+  \draw[line width=2.5pt,concretoosc] (0,0)--(0,4);
+  \shade[ball color=azul!70] (0,4.3) circle (0.3);
+  \draw[-{Stealth},rojo,very thick] (-1.8,4.3)--(-0.35,4.3) node[pos=0,left]{$F=\SI{109,5}{kN}$};
+  \node at (0,-0.8) {Carga};
+ \end{scope}
+ \begin{scope}[xshift=4cm]
+  \draw[thick] (0,0)--(0,4);
+  \fill[azul!25] (0,0) rectangle (1.3,4); \draw[azul,thick] (0,0) rectangle (1.3,4);
+  \node[right] at (1.3,2) {$V=\SI{109,5}{kN}$};
+  \node at (0.5,-0.8) {Cortante};
+ \end{scope}
+ \begin{scope}[xshift=9cm]
+  \draw[thick] (0,0)--(0,4);
+  \fill[naranja!30] (0,0) -- (2.4,0) -- (0,4) -- cycle; \draw[naranja,thick] (0,0) -- (2.4,0) -- (0,4);
+  \node[right] at (2.4,0.2) {$M=Fh=\SI{465}{kN\,m}$};
+  \node at (0.5,-0.8) {Momento};
+ \end{scope}
+\end{tikzpicture}
+\caption{Diagramas de la pila en voladizo con la fuerza sísmica concentrada en el tablero.}
+\end{figure}
+
+\paso{Paso 9. Desplazamiento del tablero, deriva y neopreno}
+\que cuánto se mueve el tablero. Se divide la pseudoaceleración por $\omega^2$:
+\[
+\omega=\frac{2\pi}{T}=\frac{2\pi}{0{,}847}=\SI{7,42}{rad/s},\qquad
+S_d=\frac{\Csm\,g}{\omega^2}=\frac{0{,}46(9{,}81)}{55{,}0}=\SI{0,082}{m}=\SI{8,2}{cm}.
+\]
+SAP2000 reporta \SI{8,1}{cm} en el análisis espectral, y el cronológico da un máximo de $-\SI{8,2}{cm}$.
+
+\textbf{Deriva de la pila:} $\delta=8{,}2/425=1{,}9\%$. La CCP-14 no fija un límite de deriva para
+pilas, pero el profesor usa el 1\,\% como orden de magnitud de referencia: una pila con casi el doble de
+eso es muy flexible.
+
+\textbf{Distorsión del neopreno:} si el tablero se mueve \SI{8,2}{cm} sobre neoprenos de altura de caucho
+$h_{rt}$, la deformación angular es $\gamma=\Delta/h_{rt}$.
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+$h_{rt}$ & \SI{30}{cm} (valor citado en clase) & \SI{8}{cm} & \SI{5}{cm}\\
+\midrule
+$\gamma=\Delta/h_{rt}$ & 27\,\% & 103\,\% & 164\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9,font=\small]
+ \begin{scope}
+  \fill[concreto!50] (-0.3,1.3) rectangle (2.3,1.7); \draw (-0.3,1.3) rectangle (2.3,1.7);
+  \fill[neopreno] (0,0.3) rectangle (2,1.3);
+  \foreach \y in {0.55,0.8,1.05}{\draw[white,thick] (0,\y)--(2,\y);}
+  \fill[concreto!70] (-0.3,-0.1) rectangle (2.3,0.3); \draw (-0.3,-0.1) rectangle (2.3,0.3);
+  \node at (1,-0.6) {Sin sismo};
+ \end{scope}
+ \begin{scope}[xshift=5cm]
+  \fill[concreto!50] (0.5,1.3) rectangle (3.1,1.7); \draw (0.5,1.3) rectangle (3.1,1.7);
+  \fill[neopreno] (0,0.3) -- (2,0.3) -- (2.8,1.3) -- (0.8,1.3) -- cycle;
+  \foreach \y/\s in {0.55/0.2,0.8/0.4,1.05/0.6}{\draw[white,thick] (\s,\y)--(\s+2,\y);}
+  \fill[concreto!70] (-0.3,-0.1) rectangle (2.3,0.3); \draw (-0.3,-0.1) rectangle (2.3,0.3);
+  \draw[{Stealth}-{Stealth}] (2.0,1.95) -- (2.8,1.95) node[midway,above]{$\Delta$};
+  \draw[{Stealth}-{Stealth}] (3.4,0.3) -- (3.4,1.3) node[midway,right]{$h_{rt}$};
+  \draw (2,0.3) -- (2,1.3); \draw (2,0.9) arc (90:52:0.6); \node at (2.3,1.0) {$\gamma$};
+  \node at (1.4,-0.6) {Distorsión por cortante: $\gamma=\Delta/h_{rt}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{El neopreno trabaja a cortante. Las platinas internas impiden que se abombe, pero no lo hacen
+resistente a grandes desplazamientos laterales.}
+\end{figure}
+
+\begin{ojo}[Corrección aritmética de la clase del 21 de noviembre]
+En clase se dijo que $0{,}08/0{,}30$ era ``casi 3\,\%''. El cociente es $0{,}27$, es decir 27\,\%. La
+conclusión del profesor no cambia, y de hecho se refuerza: los neoprenos reales de un puente de
+\SI{30}{m} tienen pocos centímetros de caucho, y con \SI{8}{cm} de desplazamiento la distorsión
+superaría el 100\,\%. Como referencia, AASHTO LRFD 14.7.6.3.4 pide para neoprenos $h_{rt}\ge2\Delta_s$
+(distorsión de servicio $\le50\%$); la Sección 14 de la CCP-14, que no está en el repositorio, sigue
+ese mismo esquema. Un neopreno normal no está hecho para el sismo.
+\end{ojo}
+
+\paso{Paso 10. Comparación con SAP2000}
+\begin{table}[H]
+\centering\small
+\caption{Resultados del 1 GDL con base fija.}
+\begin{tabular}{lcccc}
+\toprule
+Magnitud & A mano (SI) & Diapositiva (hoja de cálculo) & SAP2000 espectral & SAP2000 cronológico\\
+\midrule
+$T$ (s) & 0,847 & 0,85 & 0,83--0,84 & --\\
+$V_{base}$ (tf) & 11,2 & ``12'' & 11,15 & 9,3 / $-11,5$\\
+$M_{base}$ (tf·m) & 47,4 & ``52'' & 46--47,6 & 39,5 / $-49,0$\\
+$\Delta$ (cm) & 8,2 & 8,2 & 8,1 & 6,8 / $-8,2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{ojo}[¿Por qué la diapositiva dice 12 t y 52 t·m si SAP da 11 t y 47 t·m?]
+En clase se atribuyó la diferencia a la masa de la pila. La razón principal es otra: la hoja de cálculo
+está hecha en Mathcad, y la unidad \texttt{tonf} de Mathcad es la \textbf{tonelada corta}
+(2000 lbf = \SI{8,90}{kN}), no la tonelada métrica (\SI{9,81}{kN}). SAP2000 sí usa la tonelada métrica.
+Se comprueba con tres números de las diapositivas:
+\begin{itemize}[nosep]
+ \item Masa adicional por nudo: $10{,}8/55=\SI{0,196}{t}$ métricas, y la hoja dice \SI{178,14}{kgf}:
+       $178{,}14/196{,}36=0{,}9072$, exactamente la relación tonelada corta/métrica.
+ \item Cortante: $\SI{109,5}{kN}=\SI{11,2}{tf}$ métricas $=\SI{12,3}{}$ toneladas cortas (el ``12'').
+       Momento: $\SI{465}{kN\,m}=\SI{47,4}{tf\,m}=\SI{52,3}{}$ t$_{corta}$·m (el ``52'').
+ \item Con ISE (Sección~\ref{sec:2gdl}): la hoja da $V_{total}=\SI{18,7}{tonf}$ y SAP \SI{17,09}{Tonf}:
+       $18{,}7\times0{,}907=\SI{16,96}{tf}$.
+\end{itemize}
+Pasados a la misma unidad, el cálculo a mano y SAP2000 coinciden dentro del 1\,\%. Lección para el
+parcial: trabaja en kN y kg, y convierte a tf solo al final.
+\end{ojo}
+
+\begin{ojo}[Detalle de la fórmula de masa de la hoja]
+La hoja escribe $m=(w_{total}+w_{pila}/2)/g$, pero $w_{total}$ ya incluye la pila completa; la intención
+explicada en clase es superestructura + mitad de la pila, $m=(w_{sup}+\Delta W+w_{pila}/2)/g$. Las dos
+inconsistencias (pila contada 1,5 veces y toneladas cortas) casi se cancelan: $\SI{24271}{kg}$ contra
+$\SI{24920}{kg}$. En el parcial escribe la fórmula correcta y di qué fracción de la pila usas.
+\end{ojo}
+
+\begin{idea}[¿Y si uso la sección fisurada que pide la norma?]
+Con $0{,}5I_g$ (CCP-14, C4.7.1.3): $k=\SI{667}{kN/m}$, $T=0{,}847\sqrt2=\SI{1,20}{s}$,
+$\Csm=0{,}3875/1{,}20=0{,}32g$, $F=\SI{77}{kN}$ (30\,\% menos) y $S_d=\SI{11,5}{cm}$ (40\,\% más). La
+fisuración baja la fuerza pero sube el desplazamiento. El curso usa la inercia bruta; menciónalo como
+criterio si te preguntan por la norma.
+\end{idea}
+
+\begin{resultado}[Resumen del Ejercicio 2]
+$T=\SI{0,85}{s}$, $\Csm=0{,}46g$, $V_{base}=\SI{110}{kN}$ (\SI{11,2}{tf}), $M_{base}=\SI{465}{kN\,m}$
+(\SI{47,4}{tf\,m}), $\Delta=\SI{8,2}{cm}$, deriva 1,9\,\%. El cálculo a mano de 1 GDL reproduce el modelo
+de computador. El profesor insistió: el número que se reporta es el del modelo, pero ese modelo solo es
+confiable si un cálculo manual independiente da lo mismo.
+\end{resultado}
+\newpage

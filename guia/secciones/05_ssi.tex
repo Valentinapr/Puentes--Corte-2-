@@ -1,0 +1,496 @@
+% ================= 5. INTERACCIÓN SUELO-ESTRUCTURA =================
+\section{Interacción suelo-estructura (ISE): el resorte de la cimentación}
+\label{sec:ise}
+
+\subsection{Qué es y por qué cambia la respuesta}
+
+La estructura no está sola: deforma el suelo que la rodea y el suelo la deforma a ella. ``Interacción
+suelo-estructura'' es la forma corta de decir que el puente no está sobre roca sino sobre un suelo de
+rigidez finita, y que eso produce deformaciones adicionales. Ojo con la palabra: el resorte que
+calculamos \textbf{no es el resorte del suelo}, es el de la \textbf{cimentación}, es decir, del conjunto
+pilotes + suelo (o dado + suelo si la cimentación es superficial). Un pilote metido en barro y el mismo
+pilote metido en roca tienen rigideces muy distintas.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,line join=round]
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (-0.3,-0.25) rectangle (0,2.6); \draw[thick] (0,-0.25)--(0,2.6);
+  \fill[suelo!40] (0,-0.25) rectangle (10.5,0);
+  \draw[thick] (0,0)--(10.5,0);
+  % plataforma (carrito) que representa el suelo moviendose
+  \fill[concreto!80] (2.6,0.45) rectangle (7.4,0.7); \draw (2.6,0.45) rectangle (7.4,0.7);
+  \fill[concreto!80] (2.6,0.7) rectangle (2.85,2.0); \draw (2.6,0.7) rectangle (2.85,2.0);
+  \draw (3.4,0.25) circle (0.2); \draw (6.6,0.25) circle (0.2);
+  % resorte traslacional
+  \draw[decorate,decoration={zigzag,amplitude=2.5pt,segment length=5pt},thick] (2.85,1.35)--(4.7,1.35);
+  \node[above] at (3.8,1.45) {$\bar k_u$};
+  % base de columna
+  \draw[thick] (4.9,1.35) circle (0.18);
+  \draw[thick] (4.9,1.17) -- (4.9,0.7);
+  \node[right] at (5.05,1.0) {$\bar k_\theta$};
+  \draw[thick,-{Stealth}] (5.25,1.15) arc (-40:200:0.32);
+  % columna rotada y deformada
+  \draw[gray,dashed] (4.9,1.53) -- (4.9,5.4);
+  \draw[gray,dashed] (4.9,1.53) -- (6.0,5.4);
+  \draw[line width=2.4pt,concretoosc] (4.9,1.53) .. controls (5.3,3.0) and (5.9,4.3) .. (6.8,5.3);
+  \shade[ball color=azul!70] (6.85,5.55) circle (0.3); \node[white] at (6.85,5.55) {$m$};
+  \node[right] at (6.1,3.6) {$k,\ c$};
+  \node at (5.25,2.4) {$\theta$};
+  % cotas
+  \draw[{Stealth}-{Stealth}] (0,6.4)--(4.9,6.4) node[midway,above]{$u_g$};
+  \draw[{Stealth}-{Stealth}] (4.9,6.4)--(5.2,6.4); \node[above] at (5.05,6.55) {$u_f$};
+  \draw[{Stealth}-{Stealth}] (5.2,6.4)--(6.0,6.4) node[midway,above]{$h\theta$};
+  \draw[{Stealth}-{Stealth}] (6.0,6.4)--(6.85,6.4) node[midway,above]{$u$};
+  \draw[{Stealth}-{Stealth}] (8.2,1.53)--(8.2,5.55) node[midway,right]{$h$};
+\end{tikzpicture}
+\caption{Modelo clásico de ISE (diapositiva 2 de \emph{SoilStructureInteraction}). El desplazamiento
+total de la masa es $u_g+u_f+h\theta+u$: movimiento del suelo, traslación de la cimentación, giro de la
+cimentación por la altura y deformación propia de la columna. Sin ISE solo existen $u_g$ y $u$.}
+\label{fig:ise}
+\end{figure}
+
+\begin{idea}[Efecto de la ISE en dos líneas]
+\begin{enumerate}[nosep]
+ \item La base se flexibiliza, el periodo \textbf{aumenta} y, en la rama descendente del espectro, la
+       aceleración de diseño \textbf{baja}. En edificios con suelo no muy malo la ISE funciona casi como
+       un ``truco'' para reducir fuerzas.
+ \item Pero en un puente aparece además una \textbf{masa en la base} (el dado) que también se acelera, y
+       genera fuerza en el segundo modo. Son ``sumas y restas'': flexibilizar sin masa adicional suele
+       reducir la fuerza; flexibilizar con un dado grande puede aumentarla en la cimentación.
+\end{enumerate}
+\end{idea}
+
+\begin{ojo}[Pregunta que el profesor dejó para pensar (23 de noviembre)]
+\emph{¿Qué es más crítico para diseñar los pilotes: que la cimentación sea más flexible o menos?}
+Pista con los resultados de la Sección~\ref{sec:param}: para la columna, más flexibilidad suele dar menos
+fuerza (baja la aceleración del primer modo). Para los pilotes manda el cortante en la base de la columna
+\emph{más} la fuerza de inercia del dado; si el dado pesa mucho, el segundo modo cae en la meseta y aporta
+casi tanto como el primero. Además, una cimentación más flexible produce más desplazamiento de la cabeza
+del pilote y más momento en él. No hay una respuesta general: depende de dónde caen los dos periodos en el
+espectro (conclusión de la diapositiva 12).
+\end{ojo}
+
+\subsection{Maneras de representar la cimentación en un modelo}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.72,font=\footnotesize,line join=round]
+ % sistema real
+ \begin{scope}
+  \fill[concreto!40] (-1,6) -- (1,6) -- (0.7,5.6) -- (-0.7,5.6) -- cycle; \draw (-1,6) -- (1,6) -- (0.7,5.6) -- (-0.7,5.6) -- cycle;
+  \fill[concreto!60] (-0.15,5.6) rectangle (0.15,0); \draw (-0.15,5.6) rectangle (0.15,0);
+  \fill[suelo!40] (-1.4,2.4) rectangle (-0.15,0); \fill[suelo!40] (0.15,2.4) rectangle (1.4,0);
+  \draw[sueloosc,thick] (-1.4,2.4)--(-0.15,2.4); \draw[sueloosc,thick] (0.15,2.4)--(1.4,2.4);
+  \node at (0,-0.6) {Sistema real};
+ \end{scope}
+ % miembro ficticio empotrado
+ \begin{scope}[xshift=3.6cm]
+  \draw[-{Stealth},rojo,thick] (-1.2,6) -- (0,6) node[pos=0,left]{$H$};
+  \draw[very thick] (0,6)--(0,0.6);
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (-0.5,0.6) rectangle (0.5,0.35); \draw[thick] (-0.5,0.6)--(0.5,0.6);
+  \draw[gray,dashed] (-1,2.4)--(1,2.4);
+  \node[align=center] at (0,-0.6) {Voladizo\\ equivalente};
+ \end{scope}
+ % resorte
+ \begin{scope}[xshift=7.0cm]
+  \draw[-{Stealth},rojo,thick] (-1.2,6) -- (0,6) node[pos=0,left]{$H$};
+  \draw[very thick] (0,6)--(0,2.4);
+  \draw (0,2.4) circle (0.12);
+  \draw[decorate,decoration={zigzag,amplitude=2.5pt,segment length=5pt},thick] (0.12,2.4)--(1.2,2.4);
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (1.2,2.0) rectangle (1.45,2.8);
+  \node[align=center] at (0,-0.6) {Resorte(s) en\\ la base};
+ \end{scope}
+ % matriz
+ \begin{scope}[xshift=10.6cm]
+  \draw[-{Stealth},rojo,thick] (-1.2,6) -- (0,6) node[pos=0,left]{$H$};
+  \draw[very thick] (0,6)--(0,2.4);
+  \node[align=center] at (0.2,1.3) {$\begin{bmatrix}H\\M\end{bmatrix}=
+    \begin{bmatrix}K_{yy}&K_{y\theta}\\K_{\theta y}&K_{\theta\theta}\end{bmatrix}
+    \begin{bmatrix}y\\ \theta\end{bmatrix}$};
+  \node[align=center] at (0,-0.6) {Matriz de rigidez\\ condensada};
+ \end{scope}
+ % winkler
+ \begin{scope}[xshift=15.0cm]
+  \draw[-{Stealth},rojo,thick] (-1.2,6) -- (0,6) node[pos=0,left]{$H$};
+  \draw[very thick] (0,6)--(0,0.6);
+  \foreach \y in {2.2,1.85,1.5,1.15,0.8}{\draw[decorate,decoration={zigzag,amplitude=1.8pt,segment length=3.5pt}] (0,\y)--(0.9,\y);
+     \fill[pattern={Lines[angle=45,distance=2pt]}] (0.9,\y-0.12) rectangle (1.05,\y+0.12);}
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (-0.5,0.6) rectangle (0.5,0.35); \draw[thick] (-0.5,0.6)--(0.5,0.6);
+  \draw[gray,dashed] (-1,2.4)--(1.2,2.4);
+  \node[align=center] at (0,-0.6) {Resortes de\\ Winkler};
+ \end{scope}
+\end{tikzpicture}
+\caption{Formas de incluir la rigidez de la cimentación (diapositiva 9, adaptada de Priestley, Seible y
+Calvi). En el curso se usan el \textbf{voladizo equivalente} (para calcular el resorte) y los
+\textbf{resortes de Winkler} (modelo ``full'' de SAP2000). Los modelos con malla de suelo continua y
+fronteras transmisoras (diapositivas 1 a 3) son de investigación o de proyectos especiales.}
+\end{figure}
+
+\subsection{Cimentación superficial (zapata)}
+
+Para una zapata rígida sobre la superficie, las diapositivas 5 a 8 usan las soluciones elásticas de
+Gazetas (1991), reproducidas en FEMA 356 (2000). Con $G$ el módulo de cortante del suelo, $\nu$ su
+relación de Poisson, $L$ y $B$ las dimensiones \textbf{completas} de la zapata con $L\ge B$:
+
+\begin{table}[H]
+\centering\small
+\caption{Rigideces de una zapata rígida en superficie (Gazetas 1991; FEMA 356).}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{ll}
+\toprule
+Grado de libertad & Rigidez\\
+\midrule
+Traslación en $x$ & $K_{x}=\dfrac{GB}{2-\nu}\left[3{,}4\left(\dfrac LB\right)^{0{,}65}+1{,}2\right]$\\
+Traslación en $y$ & $K_{y}=\dfrac{GB}{2-\nu}\left[3{,}4\left(\dfrac LB\right)^{0{,}65}+0{,}4\dfrac LB+0{,}8\right]$\\
+Traslación en $z$ & $K_{z}=\dfrac{GB}{1-\nu}\left[1{,}55\left(\dfrac LB\right)^{0{,}75}+0{,}8\right]$\\
+Cabeceo alrededor de $x$ & $K_{xx}=\dfrac{GB^3}{1-\nu}\left[0{,}4\dfrac LB+0{,}1\right]$\\
+Cabeceo alrededor de $y$ & $K_{yy}=\dfrac{GB^3}{1-\nu}\left[0{,}47\left(\dfrac LB\right)^{2{,}4}+0{,}034\right]$\\
+Torsión alrededor de $z$ & $K_{zz}=GB^3\left[0{,}53\left(\dfrac LB\right)^{2{,}45}+0{,}51\right]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Unidades: las traslacionales en N/m; las rotacionales (cabeceo o \emph{rocking}) en N·m/rad. Comprobación
+rápida de que $B$ es la dimensión completa: para una zapata cuadrada ($L=B$) y $\nu=0{,}33$,
+$K_x=2{,}75\,GB$; un círculo de igual área ($r=0{,}564B$) da $8Gr/(2-\nu)=2{,}70\,GB$.
+
+\subsubsection*{Ejercicio 3 (diapositivas 6 a 8): zapata para la pila del ejemplo}
+
+\begin{enunciado}
+Para la pila del Ejercicio 2, dimensione una zapata que cumpla el límite de excentricidad y calcule la
+rigidez del sistema con ISE. Suelo: $E_s=\SI{25}{MPa}$, $\nu=0{,}20$. Combinación de Evento Extremo con
+carga muerta mínima ($0{,}9\,DC$) y sismo. Momento sísmico en la base de la pila: $M_s=\SI{30,4}{tf\,m}$
+(valor de la hoja; el modelo de SAP2000 de la diapositiva 6 reporta $M=\SI{27,3}{tf\,m}$ y $R=\SI{10,1}{tf}$).
+\end{enunciado}
+
+\paso{Paso 1. Reacción vertical en la pila}
+\porque la carga muerta estabiliza la zapata; para el vuelco se usa el factor mínimo $\gamma_p=0{,}90$
+(Tabla 3.4.1-2). La superestructura de dos luces continuas lleva al apoyo central el $62{,}5\%$ de su
+peso ($1{,}25wL'$ sobre un total de $2wL'$), y la pila tributa completa:
+\[
+R_{vert}=\big[w_{sup}(0{,}625)+w_{pila}\big](0{,}9)=\big[13{,}2(0{,}625)+1{,}84\big](0{,}9)=\SI{9,1}{tf}.
+\]
+La hoja reporta \SI{9,4}{tf}; seguimos con ese valor para reproducirla.
+
+\paso{Paso 2. Excentricidad y tamaño mínimo}
+\[
+e=\frac{M_s}{R_{vert}}=\frac{30{,}4}{9{,}4}=\SI{3,2}{m}.
+\]
+El límite de excentricidad citado (AASHTO LRFD 10.6.3.3, Sección 10 que no está en el repositorio) es
+$e\le B/3$ para zapatas en suelo (0,45$B$ en roca), así que $B\ge3e=\SI{9,7}{m}$ y, con la proporción
+supuesta, $L=1{,}25B=\SI{12,1}{m}$. Es una zapata enorme para una pila pequeña: así se ve por qué en
+puentes casi siempre se usan pilotes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8,font=\footnotesize]
+ % caso 1: tercio medio
+ \begin{scope}
+  \fill[concreto!60] (0,1.2) rectangle (4,1.9); \draw (0,1.2) rectangle (4,1.9);
+  \draw[-{Stealth},rojo,very thick] (1.7,3.0) -- (1.7,1.95) node[pos=0,above]{$P$};
+  \fill[azul!25] (0,1.2) -- (4,1.2) -- (4,0.85) -- (0,0.2) -- cycle; \draw[azul] (0,1.2) -- (0,0.2) -- (4,0.85) -- (4,1.2);
+  \draw[{Stealth}-{Stealth}] (0,3.4)--(1.7,3.4) node[midway,above]{$x$};
+  \node[align=center,text width=4.4cm] at (2,-1.5) {Resultante en el tercio medio:\\ todo comprimido (servicio)};
+ \end{scope}
+ % caso 2: fuera del tercio medio
+ \begin{scope}[xshift=5.6cm]
+  \fill[concreto!60] (0,1.2) rectangle (4,1.9); \draw (0,1.2) rectangle (4,1.9);
+  \draw[-{Stealth},rojo,very thick] (1.0,3.0) -- (1.0,1.95) node[pos=0,above]{$P$};
+  \fill[azul!25] (0,1.2) -- (3.0,1.2) -- (0,0.0) -- cycle; \draw[azul] (0,1.2) -- (0,0.0) -- (3.0,1.2);
+  \draw[{Stealth}-{Stealth}] (0,3.4)--(1.0,3.4) node[midway,above]{$x$};
+  \draw[{Stealth}-{Stealth}] (0,-0.25)--(3.0,-0.25) node[midway,below]{$3x$};
+  \node[align=center,text width=4.4cm] at (2,-1.5) {Fuera del tercio medio:\\ parte de la zapata se levanta};
+ \end{scope}
+ % caso 3: uniforme ultimo
+ \begin{scope}[xshift=11.2cm]
+  \fill[concreto!60] (0,1.2) rectangle (4,1.9); \draw (0,1.2) rectangle (4,1.9);
+  \draw[-{Stealth},rojo,very thick] (1.3,3.0) -- (1.3,1.95) node[pos=0,above]{$P$};
+  \fill[azul!25] (0,1.2) rectangle (2.6,0.5); \draw[azul] (0,1.2) -- (0,0.5) -- (2.6,0.5) -- (2.6,1.2);
+  \draw[{Stealth}-{Stealth}] (0,3.4)--(1.3,3.4) node[midway,above]{$x$};
+  \draw[{Stealth}-{Stealth}] (0,-0.25)--(2.6,-0.25) node[midway,below]{$2x$};
+  \node[align=center,text width=4.4cm] at (2,-1.5) {Estado último:\\ presión uniforme en $2x$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Distribución de presiones bajo la zapata según la posición de la resultante (diapositiva 7).
+El límite $e\le B/3$ mantiene una zona comprimida suficiente para la estabilidad.}
+\end{figure}
+
+\paso{Paso 3. Módulo de cortante del suelo}
+\[
+G=\frac{E_s}{2(1+\nu)}=\frac{25}{2(1{,}20)}=\SI{10,4}{MPa}.
+\]
+
+\begin{ojo}[Error en la diapositiva 8]
+La hoja escribe $G=E_s/[2(1-\nu)]=\SI{15,6}{MPa}$. La relación correcta de elasticidad es
+$G=E/[2(1+\nu)]$. Con el valor correcto la rigidez de la zapata baja un 33\,\%.
+\end{ojo}
+
+\paso{Paso 4. Rigidez traslacional de la zapata}
+\[
+K_x=\frac{GB}{2-\nu}\left[3{,}4\left(\frac LB\right)^{0{,}65}+1{,}2\right]
+=\frac{10{,}4(9{,}7)}{1{,}8}\left[3{,}4(1{,}25)^{0{,}65}+1{,}2\right]
+=56{,}1\,[3{,}93+1{,}2]=\SI{288}{MN/m}.
+\]
+(Con el $G$ de la hoja: \SI{432}{MN/m}; la diapositiva dice 433,7.)
+
+\paso{Paso 5. Rigidez del sistema pila + zapata}
+\porque pila y zapata están en \textbf{serie}: la fuerza es la misma y los desplazamientos se suman,
+$\Delta=F/k+F/K_x$.
+\[
+k_{ISE}=\frac{1}{\dfrac1k+\dfrac1{K_x}}=\frac{1}{\dfrac1{1334}+\dfrac1{288\,000}}=\SI{1328}{kN/m}.
+\]
+\[
+T_{ISE}=2\pi\sqrt{\frac{24271}{1{,}328\times10^6}}=\SI{0,849}{s}\quad(\text{antes }0{,}847).
+\]
+
+\begin{ojo}[Segundo error en la diapositiva 8]
+La hoja reporta $k_{ssi}=\SI{817,8}{kN/m}$ y dice que ``la rigidez se redujo ligeramente''. Con
+$k=\SI{1334}{kN/m}$ y $K_x=\SI{433,7}{MN/m}$ la suma en serie da \SI{1330}{kN/m}; 817,8 no se reproduce
+con ninguno de los datos. El comentario de la hoja (reducción ligera) es el correcto: una zapata de
+$9{,}7\times12{,}1$ m es cientos de veces más rígida que la pila, y la ISE traslacional casi no cambia el
+periodo. Lo que sí podría importar aquí es el cabeceo $K_{yy}$, que la hoja no incluye.
+\end{ojo}
+
+\subsection{Cimentación profunda (pilotes): el punto de empotramiento y el voladizo equivalente}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.78,font=\small,line join=round]
+ % panel 1: deformada
+ \begin{scope}
+  \fill[suelo!40] (-1.8,0) rectangle (3.8,-7.2); \draw[sueloosc,thick] (-1.8,0)--(3.8,0);
+  \fill[concreto!75] (-0.9,0) rectangle (2.9,0.8); \draw (-0.9,0) rectangle (2.9,0.8);
+  \fill[concreto!60] (0.75,0.8) rectangle (1.25,3.0); \draw (0.75,0.8) rectangle (1.25,3.0);
+  \foreach \x in {-0.4,1.0,2.4}{
+    \draw[gray,dashed] (\x,0)--(\x,-6.8);
+    \draw[line width=2.2pt,azul] (\x+0.55,0) .. controls (\x+0.55,-1.0) and (\x+0.25,-2.0) .. (\x,-3.0) -- (\x,-6.8);}
+  \draw[-{Stealth},rojo,very thick] (-1.0,2.6)--(0.7,2.6) node[pos=0,left]{$H$};
+  \draw[rojo,dashed,thick] (-1.8,-3.0)--(3.8,-3.0);
+  \node[rojo,anchor=west,font=\footnotesize,fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt] at (-1.75,-2.65) {punto de empotramiento (\emph{fixity point})};
+  \fill[verde!40,opacity=0.5] (-0.55,-3.0) rectangle (2.55,-6.8);
+  \node[verde!50!black,align=center,font=\footnotesize] at (1.0,-5.2) {tramo que ``no se\\ entera'' de la carga\\ lateral};
+  \node at (1.0,-7.7) {(a) Deformada del grupo};
+ \end{scope}
+ % panel 2: momento
+ \begin{scope}[xshift=6.3cm]
+  \fill[suelo!40] (-0.6,0) rectangle (2.6,-7.2); \draw[sueloosc,thick] (-0.6,0)--(2.6,0);
+  \draw[thick] (0.5,0)--(0.5,-6.8);
+  \fill[naranja!35] (0.5,0) -- (1.9,0) .. controls (1.4,-1.0) and (0.9,-1.4) .. (0.5,-1.6)
+      .. controls (0.25,-2.0) and (0.15,-2.6) .. (0.35,-3.2) .. controls (0.45,-3.6) and (0.5,-4) .. (0.5,-4.4) -- cycle;
+  \draw[naranja,thick] (1.9,0) .. controls (1.4,-1.0) and (0.9,-1.4) .. (0.5,-1.6)
+      .. controls (0.25,-2.0) and (0.15,-2.6) .. (0.35,-3.2) .. controls (0.45,-3.6) and (0.5,-4) .. (0.5,-4.4);
+  \node[align=center,font=\footnotesize] at (1.5,0.5) {$M_{\max}$ en la cabeza\\ (dado rígido)};
+  \node at (1.0,-7.7) {(b) Momento};
+ \end{scope}
+ % panel 3: voladizo equivalente
+ \begin{scope}[xshift=11.2cm]
+  \draw[gray,thick] (-0.5,0)--(3.5,0); \node[gray,anchor=west,font=\footnotesize] at (3.5,0) {superficie};
+  \draw[line width=2.2pt,azul] (1.0,2.6)--(1.0,-2.1);
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (0.4,-2.1) rectangle (1.6,-2.35); \draw[thick] (0.4,-2.1)--(1.6,-2.1);
+  \draw[-{Stealth},rojo,very thick] (-0.6,2.6)--(0.95,2.6) node[pos=0,left]{$H$};
+  \draw[{Stealth}-{Stealth}] (2.2,2.6)--(2.2,0) node[midway,right]{$L_{libre}$};
+  \draw[{Stealth}-{Stealth}] (2.2,0)--(2.2,-2.1) node[midway,right]{$L_s$};
+  \draw[{Stealth}-{Stealth}] (-0.2,0)--(-0.2,-0.7) node[midway,left]{$L_m$};
+  \draw[dashed] (-0.4,-0.7)--(1.0,-0.7);
+  \node[align=center,font=\footnotesize] at (1.4,-3.2) {$k=\dfrac{3EI}{(L_{libre}+L_s)^3}$\\[1mm] $M_{\max}=H(L_{libre}+L_m)$};
+  \node at (1.4,-7.7) {(c) Voladizos equivalentes};
+ \end{scope}
+\end{tikzpicture}
+\caption{(a) El dado se traslada casi sin girar porque varios pilotes lo impiden; los pilotes se flexionan
+solo en su parte alta. Bajo cierta profundidad el pilote no se desplaza ni se flexiona por la carga
+lateral, aunque siga siendo necesario para la carga vertical (su longitud la define el geotecnista por
+capacidad axial). (b) Forma típica del momento. (c) El sistema real se reemplaza por un voladizo
+empotrado que reproduce o bien el desplazamiento ($L_s$) o bien el momento máximo ($L_m$).}
+\label{fig:fixity}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Voladizo equivalente de un pilote (diapositiva 10; Priestley, Seible y Calvi, 1996).}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{lccc}
+\toprule
+Tipo de suelo & Longitud característica & Para \textbf{rigidez} (desplazamiento) & Para \textbf{momento máximo}\\
+\midrule
+Cohesivo (arcilla), $K_h$ constante & $R=\sqrt[4]{\dfrac{EI}{K_h}}$ & $L_s=1{,}4R$ & $L_m=0{,}44R$\\
+Granular (arena), $n_h$ constante & $R'=\sqrt[5]{\dfrac{EI}{n_h}}$ & $L_s=1{,}8R'$ & $L_m=0{,}78R'$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{idea}[Unidades: la diferencia entre la raíz cuarta y la quinta]
+En suelo cohesivo $K_h$ es un módulo por unidad de longitud de pilote, en kN/m$^2$ (o MPa); como
+$EI$ está en kN·m$^2$, $EI/K_h$ queda en m$^4$ y su raíz cuarta en m. En suelo granular el módulo crece
+con la profundidad, $E_s(x)=n_h\,x$, y $n_h$ está en kN/m$^3$ (o MPa/m); $EI/n_h$ queda en m$^5$ y por
+eso la raíz es quinta. Si al final de la raíz no te quedan metros, revisaste mal las unidades.
+\end{idea}
+
+\begin{table}[H]
+\centering\small
+\caption{Parámetros de suelo de referencia (diapositiva 11).}
+\begin{tabular}{llccccc}
+\toprule
+\multicolumn{2}{l}{Tipo de suelo} & $N$ (golpes/0,3 m) & $c_u$ (kPa) & $\phi'$ & $n_h$ (kN/m$^3$) seco / sumergido & $K_h$ (kN/m$^2$)\\
+\midrule
+Granular & denso & 30--50 & -- & 45° & $15\,000$ / $9\,000$ & --\\
+& suelto & 4--10 & -- & 30° & $2\,000$ / $1\,000$ & --\\
+Cohesivo & duro & 20--60 & 150--250 & -- & -- & $18\,000$\\
+& firme & 8--15 & 50--100 & -- & -- & $6\,000$\\
+& blando & 2--4 & 15--30 & -- & -- & $1\,500$\\
+\bottomrule
+\end{tabular}
+\end{table}
+El módulo de elasticidad del suelo $E_s$ asociado es de \num{25000}, \num{8000} y \num{2000} kN/m$^2$
+para cohesivo duro, firme y blando. El profesor comentó que $n_h\approx\SI{20}{MPa/m}$ es un valor
+posible para suelos de Medellín o Bogotá, y que $\SI{1}{MPa/m}$ es un suelo muy malo.
+
+\subsubsection*{Ejercicio 4 (clase del 23 de noviembre): rigidez de un pilote de 30 cm en arcilla}
+
+\begin{enunciado}
+Pilote de concreto, $E=\SI{24900}{MPa}$, $D=\SI{0,30}{m}$, con \SI{5}{m} libres sobre el terreno y
+\SI{5}{m} embebidos en arcilla dura con $K_h=\SI{18}{MPa}$. Se aplica $P=\SI{1000}{N}$ en la punta libre.
+Calcule la rigidez lateral y el momento máximo con el voladizo equivalente y compare con un modelo de
+SAP2000 con resortes cada \SI{0,50}{m}, que da $\Delta=\SI{7,325}{mm}$ y $M_{\max}=\SI{5000}{N\,m}$.
+\end{enunciado}
+
+\paso{Paso 1. Inercia y rigidez a flexión}
+\[
+I=\frac{\pi D^4}{64}=\frac{\pi(0{,}30)^4}{64}=\SI{3,976e-4}{m^4},\qquad
+EI=24{,}9\times10^9(3{,}976\times10^{-4})=\SI{9,90e6}{N\,m^2}.
+\]
+\paso{Paso 2. Longitud característica (suelo cohesivo)}
+\[
+R=\left(\frac{EI}{K_h}\right)^{1/4}=\left(\frac{9{,}90\times10^6}{18\times10^6}\right)^{1/4}=(0{,}550)^{1/4}=\SI{0,861}{m}.
+\]
+\paso{Paso 3. Longitudes equivalentes}
+\[
+L_s=1{,}4R=\SI{1,21}{m}\ (\text{rigidez}),\qquad L_m=0{,}44R=\SI{0,38}{m}\ (\text{momento}).
+\]
+\paso{Paso 4. Rigidez y momento del modelo simplificado}
+\[
+k=\frac{3EI}{(L_{libre}+L_s)^3}=\frac{3(9{,}90\times10^6)}{(5+1{,}21)^3}=\frac{2{,}970\times10^7}{239{,}5}=\SI{124}{kN/m}=\SI{0,124}{MN/m},
+\]
+\[
+M_{\max}=P(L_{libre}+L_m)=1000(5+0{,}38)=\SI{5379}{N\,m}.
+\]
+\paso{Paso 5. Modelo de Winkler en SAP2000}
+Cada nudo del tramo embebido representa \SI{0,50}{m} de pilote, así que su resorte es
+$k_{nudo}=K_h\,\Delta z=18(0{,}50)=\SI{9}{MN/m}$. El modelo da $\Delta=\SI{7,325}{mm}$:
+$k_{SAP}=1000/0{,}007325=\SI{0,137}{MN/m}$.
+\begin{resultado}
+$k_{simp}/k_{SAP}=0{,}124/0{,}137=0{,}91$ y $M_{simp}/M_{SAP}=5379/5000=1{,}08$. El voladizo
+equivalente da una rigidez un 9\,\% menor (conservador para el periodo) y un momento un 8\,\% mayor
+(conservador para el diseño del pilote). Es suficientemente preciso.
+\end{resultado}
+
+\subsubsection*{Ejercicio 5 (clases del 28 y 30 de noviembre): resorte $k_f$ de dos pilotes de 50 cm}
+\label{sec:kf}
+
+\begin{enunciado}
+La pila del Ejercicio 2 se apoya en un dado sobre \textbf{dos pilotes} de concreto de \SI{0,50}{m} de
+diámetro, $E_c=\SI{25288}{MPa}$, embebidos desde la cabeza en suelo granular con
+$n_h=\SI{20}{MPa/m}$. El dado se supone rígido y sin giro. Calcule el resorte de la cimentación $k_f$.
+\end{enunciado}
+
+\paso{Paso 1. Propiedades del pilote}
+\[
+I=\frac{\pi(0{,}50)^4}{64}=\SI{3,068e-3}{m^4},\qquad EI=25{,}288\times10^9(3{,}068\times10^{-3})=\SI{7,759e7}{N\,m^2}.
+\]
+\paso{Paso 2. Longitud característica (suelo granular)}
+\[
+R'=\left(\frac{EI}{n_h}\right)^{1/5}=\left(\frac{7{,}759\times10^7}{20\times10^6}\right)^{1/5}=(3{,}879)^{1/5}=\SI{1,311}{m}.
+\]
+\paso{Paso 3. Voladizo equivalente para rigidez}
+\[
+L_s=1{,}8R'=1{,}8(1{,}311)=\SI{2,36}{m}\approx\SI{2,4}{m}.
+\]
+Aquí no hay longitud libre: la cabeza del pilote está en la superficie.
+\paso{Paso 4. Rigidez de un pilote y del grupo}
+\porque los pilotes trabajan \textbf{en paralelo} (el dado rígido les impone el mismo desplazamiento), las
+rigideces se suman.
+\[
+k_{pilote}=\frac{3EI}{L_s^3}=\frac{3(7{,}759\times10^7)}{(2{,}36)^3}=\frac{2{,}328\times10^8}{13{,}15}=\SI{17,7e6}{N/m},
+\qquad k_f=2k_{pilote}=\SI{35,4e6}{N/m}=\SI{35400}{kN/m}.
+\]
+\begin{resultado}
+$k_f=\SI{35,4}{MN/m}$ (la hoja dice \SI{35387971}{N/m}). Es unas 27 veces la rigidez de la pila
+($k=\SI{1,334}{MN/m}$): con este suelo la cimentación es casi rígida comparada con la pila.
+\end{resultado}
+
+\begin{ojo}[Sobre el coeficiente 3 en el pilote]
+Se usa $3EI/L_s^3$ porque la tabla de Priestley define $L_s$ para un voladizo con giro libre en la cabeza,
+que es como se calibró. Aunque el dado restrinja el giro, no cambies el 3 por 12: estarías mezclando dos
+modelos distintos.
+\end{ojo}
+
+\subsection{Modelo ``full'' en SAP2000 con resortes en cada pilote}
+
+En una oficina se modelan los pilotes con sus nudos y un resorte horizontal en cada nudo. Las reglas que
+dio el profesor (28 y 30 de noviembre):
+\begin{enumerate}[nosep]
+  \item Dividir cada pilote en tramos (por ejemplo, de \SI{0,50}{m}) y poner un resorte por nudo con su
+        longitud aferente.
+  \item \textbf{Los pilotes enterrados se modelan sin masa}: se mueven con el suelo y no generan fuerzas
+        de inercia propias. La masa que se acelera es la del \textbf{dado} (si queda en superficie).
+  \item El dado se modela muy rígido a flexión (inercia grande), y su masa se reparte entre sus nudos (en
+        clase, un tercio en cada uno de tres nudos).
+  \item En la punta del pilote, una condición de apoyo vertical (que no se hunda); los resortes verticales
+        de fricción por el fuste se omitieron porque casi no afectan la respuesta lateral.
+  \item Separación entre pilotes del orden de 3 diámetros (la define el geotecnista).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\tdplotsetmaincoords{72}{20}
+\begin{tikzpicture}[tdplot_main_coords,scale=0.75,line join=round,font=\footnotesize]
+  % suelo transparente
+  \fill[suelo!25,opacity=0.6] (-2.5,-2,0) -- (2.5,-2,0) -- (2.5,2,0) -- (-2.5,2,0) -- cycle;
+  % pilotes con resortes
+  \foreach \x in {-1,1}{
+    \draw[line width=3pt,concretoosc] (\x,0,0) -- (\x,0,-5);
+    \foreach \z in {-0.5,-1,...,-4.5}{
+      \draw[decorate,decoration={zigzag,amplitude=1.3pt,segment length=3pt},azul] (\x,0,\z) -- (\x+0.75,0,\z);
+      \fill[azul] (\x+0.75,0,\z) circle (1pt);}
+    \draw (\x-0.25,0,-5.25) -- (\x+0.25,0,-5.25) -- (\x,0,-5) -- cycle;}
+  % dado
+  \draw[fill=concreto!80] (-1.6,-0.8,0) -- (1.6,-0.8,0) -- (1.6,-0.8,0.6) -- (-1.6,-0.8,0.6) -- cycle;
+  \draw[fill=concreto!60] (1.6,-0.8,0) -- (1.6,0.8,0) -- (1.6,0.8,0.6) -- (1.6,-0.8,0.6) -- cycle;
+  \draw[fill=concreto!70] (-1.6,-0.8,0.6) -- (1.6,-0.8,0.6) -- (1.6,0.8,0.6) -- (-1.6,0.8,0.6) -- cycle;
+  \foreach \x in {-1,0,1}{\shade[ball color=rojo!70] (\x,-0.8,0.3) circle (0.09);}
+  % columna
+  \draw[fill=concreto!55] (-0.15,-0.3,0.6) -- (0.15,-0.3,0.6) -- (0.15,-0.3,4.85) -- (-0.15,-0.3,4.85) -- cycle;
+  \draw[fill=concreto!40] (0.15,-0.3,0.6) -- (0.15,0.3,0.6) -- (0.15,0.3,4.85) -- (0.15,-0.3,4.85) -- cycle;
+  % tablero franja
+  \draw[fill=concreto!45] (-3,-1,4.85) -- (3,-1,4.85) -- (3,-1,5.35) -- (-3,-1,5.35) -- cycle;
+  \draw[fill=concreto!25] (-3,-1,5.35) -- (3,-1,5.35) -- (3,1,5.35) -- (-3,1,5.35) -- cycle;
+  \draw[fill=concreto!35] (3,-1,4.85) -- (3,1,4.85) -- (3,1,5.35) -- (3,-1,5.35) -- cycle;
+  \node[anchor=west] at (3,0,5.1) {tablero: masa $M$};
+  \node[anchor=west,rojo] at (1.7,-0.8,0.5) {masa del dado $M_f$ (1/3 por nudo)};
+  \node[anchor=west,azul] at (1.9,0,-2.5) {resortes $k_i=n_h\,D\,\Delta z$};
+  \node[anchor=east] at (-1.1,0,-3.5) {pilotes sin masa};
+  \draw[-{Stealth},rojo,very thick] (-4.6,0,5.1) -- (-3.2,0,5.1) node[pos=0,above]{X};
+\end{tikzpicture}
+\caption{Modelo plano ``full'' de clase: dos pilotes de \SI{0,50}{m} separados \SI{2}{m}, resortes cada
+\SI{0,50}{m}, dado rígido con masa y pilotes sin masa.}
+\end{figure}
+
+\textbf{Resorte por nudo usado en clase.} El profesor convirtió el módulo del suelo en un resorte lineal
+multiplicando por el ancho del pilote y la longitud aferente:
+$k_i=n_h\,D\,\Delta z=20(0{,}50)(0{,}50)=\SI{5}{MN/m}$ (con $\SI{1}{MPa/m}$, \SI{0,25}{MN/m}). Con ese
+modelo el primer periodo dio \SI{0,86}{s}, contra \SI{0,85}{s} del resorte único: los dos caminos son
+consistentes.
+
+\begin{ojo}[Matiz si algún día te dan $n_h$ en un proyecto]
+En la teoría de la tabla de Priestley, $n_h$ significa que la rigidez del suelo crece linealmente con la
+profundidad: el resorte del nudo a la profundidad $x$ sería $k_i=n_h\,x\,\Delta z$ (sin multiplicar por
+$D$). El procedimiento de clase (resorte uniforme $n_h D\Delta z$) es el que se espera en el trabajo y da
+resultados parecidos cuando el suelo es rígido, pero no es el mismo modelo. Si el geotecnista te entrega
+un módulo de reacción por estrato, pon el valor de cada estrato en los nudos que caen en él.
+\end{ojo}
+
+\begin{idea}[Suelos estratificados (pregunta de clase)]
+Las fórmulas de $R$ suponen un solo valor de $K_h$ o $n_h$. Si el punto de empotramiento cae dentro del
+primer estrato, usa ese valor: lo de abajo no participa. Si la deformación del pilote atraviesa varios
+estratos, una aproximación aceptable para el curso es promediar los módulos en la zona que se deforma.
+En la práctica se modela con resortes por estrato.
+\end{idea}
+\newpage

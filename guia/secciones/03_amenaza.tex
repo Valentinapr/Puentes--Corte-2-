@@ -1,0 +1,296 @@
+% ================= 3. AMENAZA SÍSMICA CCP-14 =================
+\section{La amenaza sísmica según la CCP-14 (Sección 3.10)}
+
+\subsection{Del mapa al espectro de diseño}
+
+\que el espectro de aceleraciones del sitio, que es la forma estandarizada en la que la norma te entrega
+``el terremoto'' con el que vas a diseñar.
+
+\paso{Paso A. Leer los tres coeficientes en roca (perfil B)}
+De las Figuras 3.10.2.1-1 a 3.10.2.1-3 de la CCP-14 (o de los valores aprobados por la entidad
+contratante) se leen, para un periodo de retorno de unos 1000 años y 5\,\% de amortiguamiento:
+\begin{itemize}[nosep]
+  \item $PGA$: aceleración pico del terreno (periodo cero).
+  \item $S_S$: aceleración espectral para $T=\SI{0,2}{s}$ (periodos cortos).
+  \item $S_1$: aceleración espectral para $T=\SI{1,0}{s}$ (periodos largos).
+\end{itemize}
+Los mapas están en milésimas de $g$: hay que dividir por 1000.
+
+\paso{Paso B. Clasificar el perfil de suelo (Tabla 3.10.3.1-1)}
+A (roca dura) a F (suelos que requieren estudio particular). Lo hace el geotecnista con la velocidad de
+onda de cortante, el número de golpes o la resistencia no drenada. Para perfil F la norma exige un
+estudio particular de sitio (3.10.2.2).
+
+\paso{Paso C. Factores de sitio (Tablas 3.10.3.2-1 a 3.10.3.2-3)}
+\begin{table}[H]
+\centering\small
+\caption{Factores de sitio de la CCP-14 (se interpola linealmente para valores intermedios).}
+\begin{tabular}{c|ccccc|ccccc}
+\toprule
+& \multicolumn{5}{c|}{$F_{pga}$ (con $PGA$) y $F_a$ (con $S_S$)} & \multicolumn{5}{c}{$F_v$ (con $S_1$)}\\
+Perfil & $\le0{,}1$/$\le0{,}25$ & $0{,}2$/$0{,}50$ & $0{,}3$/$0{,}75$ & $0{,}4$/$1{,}00$ & $\ge0{,}5$/$\ge1{,}25$
+& $\le0{,}1$ & $0{,}2$ & $0{,}3$ & $0{,}4$ & $\ge0{,}5$\\
+\midrule
+A & 0,8 & 0,8 & 0,8 & 0,8 & 0,8 & 0,8 & 0,8 & 0,8 & 0,8 & 0,8\\
+B & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0\\
+C & 1,2 & 1,2 & 1,1 & 1,0 & 1,0 & 1,7 & 1,6 & 1,5 & 1,4 & 1,3\\
+D & 1,6 & 1,4 & 1,2 & 1,1 & 1,0 & 2,4 & 2,0 & 1,8 & 1,6 & 1,5\\
+E & 2,5 & 1,7 & 1,2 & 0,9 & 0,9 & 3,5 & 3,2 & 2,8 & 2,4 & 2,4\\
+F & \multicolumn{10}{c}{estudio particular de sitio y análisis de amplificación de onda}\\
+\bottomrule
+\end{tabular}
+\end{table}
+En la tabla de $F_{pga}$ las columnas corresponden a $PGA=0{,}1;\,0{,}2;\,0{,}3;\,0{,}4;\,0{,}5$ y en la
+de $F_a$ a $S_S=0{,}25;\,0{,}50;\,0{,}75;\,1{,}00;\,1{,}25$. En la CCP-14 las dos tablas tienen los mismos
+números.
+
+\paso{Paso D. Parámetros del espectro (3.10.4.2)}
+\[
+A_s=F_{pga}\,PGA,\qquad S_{DS}=F_a\,S_S,\qquad S_{D1}=F_v\,S_1,\qquad
+T_S=\frac{S_{D1}}{S_{DS}},\qquad T_0=0{,}2\,T_S .
+\]
+
+\paso{Paso E. Coeficiente elástico de respuesta sísmica $\Csm$ para el modo $m$}
+\[
+\Csm=
+\begin{cases}
+A_s+(S_{DS}-A_s)\dfrac{T_m}{T_0} & \text{si } T_m<T_0 \quad\text{(Ec. 3.10.4.2-1)}\\[3mm]
+S_{DS} & \text{si } T_0\le T_m\le T_S \quad\text{(Ec. 3.10.4.2-4, meseta)}\\[3mm]
+\dfrac{S_{D1}}{T_m} & \text{si } T_m>T_S \quad\text{(Ec. 3.10.4.2-5, rama descendente)}
+\end{cases}
+\]
+$\Csm$ está en unidades de $g$. La norma aclara que $\Csm$ se aplica al \textbf{peso}: $F=\Csm W$, o lo
+que es lo mismo, $F=m\,(\Csm g)$.
+
+\begin{ojo}[No leas el espectro ``al ojo'' en el parcial]
+El 30 de noviembre, para $T\approx\SI{1}{s}$, se leyó en la gráfica $S_a\approx0{,}35g$. Con la ecuación,
+$\Csm=S_{D1}/T=0{,}3875/1{,}0=0{,}39g$, un 11\,\% más. Si tienes los parámetros, usa la fórmula.
+\end{ojo}
+
+\subsection{Ejercicio 1: espectro de la CCP-14 para Medellín, perfil C}
+\label{sec:espectro}
+
+\begin{enunciado}
+Construya el espectro de diseño usado en todas las clases (``CCP14/Medellín/TipoC''). Use
+$PGA=0{,}20$, $S_S=0{,}50$ y $S_1=0{,}25$ en roca y perfil de suelo C.
+\end{enunciado}
+
+\textbf{Nota de origen de los datos.} Las diapositivas muestran el espectro pero no los coeficientes.
+Los valores $PGA=0{,}20$, $S_S=0{,}50$, $S_1=0{,}25$ reproducen exactamente la meseta de $0{,}60g$, el
+valor $0{,}458g$ en $T=\SI{0,85}{s}$ y $0{,}62g\approx0{,}60g$ en $T=\SI{0,15}{s}$ que aparecen en las
+diapositivas 6 y 10. Verifica los coeficientes del sitio en las Figuras 3.10.2.1-1 a 3.10.2.1-3 antes de
+usarlos en un proyecto real.
+
+\paso{Paso 1. Factores de sitio para perfil C}
+\begin{itemize}[nosep]
+  \item $PGA=0{,}20$ cae justo en una columna: $F_{pga}=1{,}2$.
+  \item $S_S=0{,}50$ cae justo en una columna: $F_a=1{,}2$.
+  \item $S_1=0{,}25$ está entre $0{,}20$ ($F_v=1{,}6$) y $0{,}30$ ($F_v=1{,}5$). Interpolando:
+        \[F_v=1{,}6+(1{,}5-1{,}6)\frac{0{,}25-0{,}20}{0{,}30-0{,}20}=1{,}55.\]
+\end{itemize}
+
+\paso{Paso 2. Parámetros}
+\[
+A_s=1{,}2(0{,}20)=0{,}24;\quad S_{DS}=1{,}2(0{,}50)=0{,}60;\quad S_{D1}=1{,}55(0{,}25)=0{,}3875;
+\]
+\[
+T_S=\frac{0{,}3875}{0{,}60}=\SI{0,646}{s};\qquad T_0=0{,}2(0{,}646)=\SI{0,129}{s}.
+\]
+
+\paso{Paso 3. Zona de desempeño sísmico (Tabla 3.10.6-1)}
+\begin{center}\small
+\begin{tabular}{cc}
+\toprule
+$S_{D1}$ & Zona\\
+\midrule
+$S_{D1}\le0{,}15$ & 1\\
+$0{,}15<S_{D1}\le0{,}30$ & 2\\
+$0{,}30<S_{D1}\le0{,}50$ & 3\\
+$S_{D1}>0{,}50$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con $S_{D1}=0{,}3875$ el puente queda en \textbf{Zona Sísmica 3}. Esto importa para el método de análisis
+mínimo, para el factor $R$ de las cimentaciones (que pasa a ser 1,0) y para el detallado de columnas.
+
+\paso{Paso 4. Valores del espectro}
+\begin{center}\small
+\begin{tabular}{lccccccccc}
+\toprule
+$T$ (s) & 0 & 0,05 & 0,129 & 0,15 & 0,646 & 0,85 & 0,96 & 1,0 & 2,0\\
+\midrule
+Rama & ascend. & ascend. & inicio meseta & meseta & fin meseta & desc. & desc. & desc. & desc.\\
+$\Csm$ ($g$) & 0,240 & 0,379 & 0,600 & 0,600 & 0,600 & 0,456 & 0,404 & 0,388 & 0,194\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ejemplo de la rama ascendente: $\Csm(0{,}05)=0{,}24+(0{,}60-0{,}24)\tfrac{0{,}05}{0{,}129}=0{,}379$.
+Rama descendente: $\Csm(0{,}85)=0{,}3875/0{,}85=0{,}456$ (la diapositiva 6 lee $0{,}458$ en la curva del
+programa y la nota usa $0{,}46$).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=14cm,height=7.6cm,xmin=0,xmax=2.2,ymin=0,ymax=0.75,
+  xlabel={Periodo $T$ (s)},ylabel={$\Csm$ ($g$)},grid=both,grid style={gray!20},
+  /pgf/number format/use comma,legend style={font=\small,at={(0.5,-0.2)},anchor=north,legend columns=2},
+  xtick={0,0.2,0.4,0.6,0.8,1.0,1.2,1.4,1.6,1.8,2.0}]
+  \addplot[azul,very thick,domain=0:0.1292,samples=2] {0.24+(0.60-0.24)*x/0.1292};
+  \addlegendentry{CCP-14, Medellín, perfil C}
+  \addplot[azul,very thick,domain=0.1292:0.6458,samples=2,forget plot] {0.60};
+  \addplot[azul,very thick,domain=0.6458:2.2,samples=120,forget plot] {0.3875/x};
+  % puntos
+  \addplot[only marks,mark=*,mark size=2.5pt,rojo] coordinates {(0.85,0.456)};
+  \addlegendentry{$T_1=\SI{0,85}{s}$, base fija}
+  \addplot[only marks,mark=square*,mark size=2.5pt,verde] coordinates {(0.15,0.60)};
+  \addlegendentry{$T_2=\SI{0,15}{s}$, modo de la cimentación}
+  \addplot[only marks,mark=triangle*,mark size=3pt,naranja] coordinates {(0.955,0.406)};
+  \addlegendentry{$T_1=\SI{0,96}{s}$, suelo blando}
+  \draw[dashed,gray] (axis cs:0.1292,0) -- (axis cs:0.1292,0.60);
+  \draw[dashed,gray] (axis cs:0.6458,0) -- (axis cs:0.6458,0.60);
+  \node[font=\small,anchor=south] at (axis cs:0.1292,0.02) {$T_0$};
+  \node[font=\small,anchor=south] at (axis cs:0.6458,0.02) {$T_S$};
+  \node[font=\small,anchor=west] at (axis cs:0.0,0.215) {$A_s=0{,}24$};
+  \node[font=\small] at (axis cs:0.39,0.63) {$S_{DS}=0{,}60$};
+  \node[font=\small,anchor=west] at (axis cs:1.25,0.42) {$\Csm=S_{D1}/T=0{,}3875/T$};
+  \draw[-{Stealth},rojo,thick] (axis cs:0.87,0.47) -- (axis cs:0.94,0.42);
+\end{axis}
+\end{tikzpicture}
+\caption{Espectro de diseño del ejemplo de clase y ubicación de los periodos que aparecen en la guía.
+Al flexibilizar la base el primer periodo se mueve a la derecha (baja la aceleración), mientras que el
+segundo modo, el de la cimentación, queda en la meseta.}
+\label{fig:espectro}
+\end{figure}
+
+\subsection{Espectros de aceleración, velocidad y desplazamiento}
+
+El ``espectro'' sin apellido es el de \textbf{aceleraciones}. Existen también el de pseudovelocidad y el
+de desplazamiento, ligados por:
+\[
+S_d=\frac{S_a}{\omega^2}=S_a\left(\frac{T}{2\pi}\right)^2,\qquad S_v=\frac{S_a}{\omega}.
+\]
+Diseñamos con el de aceleraciones porque aceleración por masa es fuerza, y la fuerza se combina
+fácilmente con las demás cargas (método de las fuerzas, que es la base de la CCP-14 según C3.10.1). El
+daño, sin embargo, está asociado al desplazamiento; por eso la propia norma recomienda verificar la
+capacidad de desplazamiento en zonas de amenaza alta y existen métodos de diseño por desplazamiento
+(por ejemplo, las \emph{Guide Specifications for LRFD Seismic Bridge Design} de AASHTO).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.8cm},width=7.4cm,height=5.4cm,
+  xmin=0,xmax=3,grid=both,grid style={gray!20},xlabel={$T$ (s)},/pgf/number format/use comma]
+\nextgroupplot[ylabel={$S_a$ ($g$)},ymin=0,ymax=0.7,title={Aceleración}]
+  \addplot[azul,very thick,domain=0:0.1292,samples=2] {0.24+(0.36)*x/0.1292};
+  \addplot[azul,very thick,domain=0.1292:0.6458,samples=2] {0.60};
+  \addplot[azul,very thick,domain=0.6458:3,samples=100] {0.3875/x};
+  \addplot[only marks,mark=*,rojo] coordinates {(0.85,0.456)};
+  \addplot[only marks,mark=*,verde] coordinates {(2.5,0.155)};
+  \node[font=\footnotesize,anchor=south west] at (axis cs:0.9,0.46) {$T_1$};
+  \node[font=\footnotesize,anchor=south] at (axis cs:2.5,0.16) {$T_2$ aislado};
+\nextgroupplot[ylabel={$S_d$ (cm)},ymin=0,ymax=65,title={Desplazamiento}]
+  \addplot[naranja,very thick,domain=0.001:0.1292,samples=30] {(0.24+0.36*x/0.1292)*981*(x/(2*pi))^2};
+  \addplot[naranja,very thick,domain=0.1292:0.6458,samples=30] {0.60*981*(x/(2*pi))^2};
+  \addplot[naranja,very thick,domain=0.6458:3,samples=60] {0.3875/x*981*(x/(2*pi))^2};
+  \addplot[only marks,mark=*,rojo] coordinates {(0.85,8.2)};
+  \addplot[only marks,mark=*,verde] coordinates {(2.5,24.1)};
+  \node[font=\footnotesize,anchor=south east] at (axis cs:0.85,9) {8,2 cm};
+  \node[font=\footnotesize,anchor=south east] at (axis cs:2.5,25) {24 cm};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Idea del aislamiento sísmico (clase del 21 de noviembre). Al alargar el periodo de $T_1$ a
+$T_2$ la aceleración (y la fuerza) baja, pero el desplazamiento crece mucho. Por eso un puente aislado se
+mueve decenas de centímetros y los apoyos normales que no son aisladores no pueden acompañarlo.}
+\end{figure}
+
+\begin{idea}[El PGA está dentro del espectro]
+El valor del espectro en $T=0$ es la aceleración de un cuerpo infinitamente rígido (una ``roca'' que no
+se deforma ni amplifica): es la aceleración máxima del suelo, el $PGA$. En el terremoto artificial de
+clase el máximo del registro fue $0{,}27$--$0{,}28g$, y su espectro, en $T\to0$, tiende a ese mismo
+valor. Ese terremoto se fabricó modificando un registro real para que su espectro fuera
+\textbf{compatible} con el de la CCP-14; por eso las dos curvas de la diapositiva 5 se parecen tanto.
+\end{idea}
+
+\subsection{Cómo se analiza un puente según la CCP-14}
+
+\begin{norma}[CCP-14, 4.7.4 — Requisitos mínimos de análisis sísmico]
+\begin{itemize}[nosep]
+  \item \textbf{Puentes de una sola luz (4.7.4.2):} no requieren análisis sísmico en ninguna zona; basta con
+        diseñar las conexiones para la fuerza mínima de 3.10.9 y cumplir la longitud mínima de apoyo de 4.7.4.4.
+  \item \textbf{Zona 1:} no se requiere análisis sísmico (sí los requisitos mínimos de 4.7.4.4 y 3.10.9).
+  \item \textbf{Puentes de varias luces:} Tabla 4.7.4.3.1-1 (abajo).
+  \item \textbf{Regular (Tabla 4.7.4.3.1-2):} un puente de 2 luces es regular si la relación entre luces no
+        pasa de 3 (y si es curvo, el ángulo subtendido no pasa de 90°).
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{c|cc|cc|cc}
+\toprule
+& \multicolumn{2}{c|}{Otros puentes} & \multicolumn{2}{c|}{Esenciales} & \multicolumn{2}{c}{Críticos}\\
+Zona & regular & irregular & regular & irregular & regular & irregular\\
+\midrule
+1 & -- & -- & -- & -- & -- & --\\
+2 & SM/UL & SM & SM/UL & MM & MM & MM\\
+3 & SM/UL & MM & MM & MM & MM & TH\\
+4 & SM/UL & MM & MM & MM & TH & TH\\
+\bottomrule
+\end{tabular}
+\end{center}
+SM = espectral unimodal; UL = fuerza uniforme; MM = espectral multimodal; TH = respuesta contra el tiempo;
+-- = no se requiere análisis sísmico.
+\end{norma}
+
+Nuestro puente de clase (2 luces iguales, ``otros puentes'', Zona 3) es \textbf{regular} y se puede
+analizar con un método \textbf{unimodal}. Eso es exactamente lo que hacemos a mano.
+
+\begin{itemize}
+ \item \textbf{Método de la fuerza uniforme (4.7.4.3.2c).} Se aplica una carga lateral uniforme
+   arbitraria $p_o$ a lo largo del puente, se calcula el desplazamiento máximo $v_{s,\max}$, la rigidez
+   $K=p_oL/v_{s,\max}$, el peso $W$ y el periodo $T_m=2\pi\sqrt{W/(gK)}$; luego
+   $p_e=\Csm W/L$. Es nuestro cálculo de 1 GDL. La norma advierte que puede sobrestimar el cortante
+   transversal en los estribos hasta en un 100\,\%.
+ \item \textbf{Método espectral unimodal (4.7.4.3.2b).} Usa la forma deformada para calcular los factores
+   $\alpha=\int v_s\,dx$, $\beta=\int w\,v_s\,dx$ y $\gamma=\int w\,v_s^2\,dx$; el periodo
+   $T_m=2\pi\sqrt{\gamma/(p_o g\alpha)}$ y la fuerza $p_e(x)=\beta\,\Csm\,w(x)\,v_s(x)/\gamma$.
+ \item \textbf{Multimodal (4.7.4.3.3).} Modelo tridimensional, al menos 3 veces el número de luces en
+   modos, combinación CQC (SRSS si los modos están bien separados).
+ \item \textbf{Cronológico (4.7.4.3.4).} Registros compatibles con el espectro; se usa el máximo de la
+   respuesta. El espectro es, por definición, el máximo de la respuesta de un oscilador de periodo $T$
+   ante el terremoto.
+\end{itemize}
+
+\begin{norma}[Otros artículos que debes conocer]
+\begin{itemize}[nosep]
+ \item \textbf{C4.7.1.3:} en Zonas 2, 3 y 4 las columnas de concreto se analizan con sección fisurada; se
+   puede usar la mitad de la inercia bruta, $0{,}5I_g$.
+ \item \textbf{C4.7.1.4:} amortiguamiento de 2\,\% para concreto en análisis dinámicos generales; el
+   espectro de diseño de 3.10.4.1 ya está dado para 5\,\% (es el valor que se pone en SAP2000 para el
+   caso espectral).
+ \item \textbf{3.10.7.1:} las fuerzas elásticas de subestructuras se dividen por $R$ (Tabla 3.10.7.1-1);
+   las conexiones usan la Tabla 3.10.7.1-2.
+ \item \textbf{3.10.8:} combinación direccional 100\,\% en una dirección + 30\,\% en la otra, y viceversa.
+ \item \textbf{3.10.9.4.2:} en Zonas 3 y 4 las cimentaciones se diseñan con $R=1{,}0$, o con las fuerzas de
+   rotulación plástica de la columna (3.10.9.4.3), lo que resulte menor.
+\end{itemize}
+\end{norma}
+
+\begin{table}[H]
+\centering\small
+\caption{Factores de modificación de respuesta $R$ para subestructuras (CCP-14, Tabla 3.10.7.1-1).}
+\begin{tabular}{lccc}
+\toprule
+Subestructura & Crítica & Esencial & Otra\\
+\midrule
+Pilares tipo muro (dimensión mayor) & 1,5 & 1,5 & 2,0\\
+Pórticos de pilotes de concreto reforzado, solo pilotes verticales & 1,5 & 2,0 & 3,0\\
+Pórticos de pilotes de concreto reforzado, con pilotes inclinados & 1,5 & 1,5 & 2,0\\
+Columnas solas & 1,5 & 2,0 & 3,0\\
+Pórticos de pilotes de acero o compuestos, solo verticales & 1,5 & 3,5 & 5,0\\
+Pórticos de pilotes de acero o compuestos, con inclinados & 1,5 & 2,0 & 3,0\\
+Pórticos con múltiples columnas & 1,5 & 3,5 & 5,0\\
+\midrule
+\multicolumn{4}{l}{Conexiones (Tabla 3.10.7.1-2): superestructura a estribo 0,8; juntas de expansión 0,8;}\\
+\multicolumn{4}{l}{columna a viga o superestructura 1,0; columna a cimentación 1,0.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\newpage

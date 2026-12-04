@@ -1,0 +1,135 @@
+% ================= PORTADA =================
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\color{azul}\rule{\linewidth}{1.2pt}}\\[0.4cm]
+{\Huge\bfseries\color{azul} Guía de estudio paso a paso\\[0.25cm]
+\LARGE Análisis sísmico de puentes de placa y viga\\[0.15cm]
+con interacción suelo-estructura (CCP-14)}\\[0.3cm]
+{\color{azul}\rule{\linewidth}{1.2pt}}\\[0.6cm]
+{\large Puentes · Segundo corte · Preparación para el parcial}\\[0.2cm]
+{\normalsize Basada en las clases del 7/9, 21, 23, 28 y 30 de noviembre de 2026,\\
+las diapositivas \emph{SSI\_Ejemplo\_09Nov2026} y \emph{SoilStructureInteraction} y las Secciones 1 a 5 de la CCP-14}\\[0.8cm]
+
+% ---- Figura de portada: puente de placa y viga en 3D ----
+\tdplotsetmaincoords{70}{30}
+\begin{tikzpicture}[tdplot_main_coords,scale=0.62,line join=round]
+  % suelo
+  \fill[suelo!35] (-2,-3,0) -- (22,-3,0) -- (22,13,0) -- (-2,13,0) -- cycle;
+  % rio
+  \fill[agua!60] (6,-3,0.01) .. controls (9,2,0.01) and (11,6,0.01) .. (13,13,0.01) -- (17,13,0.01) .. controls (15,6,0.01) and (13,2,0.01) .. (11,-3,0.01) -- cycle;
+  % pilotes (bajo el dado, visibles con transparencia)
+  \foreach \y in {3,5,7}{\foreach \x in {9.2,10.8}{
+     \draw[concretoosc,very thick,dashed] (\x,\y,0) -- (\x,\y,-4);}}
+  % dado
+  \draw[fill=concreto!70] (8.6,2.4,0.8) -- (11.4,2.4,0.8) -- (11.4,7.6,0.8) -- (8.6,7.6,0.8) -- cycle;
+  \draw[fill=concreto!55] (11.4,2.4,0) -- (11.4,7.6,0) -- (11.4,7.6,0.8) -- (11.4,2.4,0.8) -- cycle;
+  \draw[fill=concreto!85] (8.6,2.4,0) -- (11.4,2.4,0) -- (11.4,2.4,0.8) -- (8.6,2.4,0.8) -- cycle;
+  % columnas
+  \foreach \y in {3.5,6.5}{
+    \draw[fill=concreto!60] (9.6,\y-0.4,0.8) -- (10.4,\y-0.4,0.8) -- (10.4,\y-0.4,6.4) -- (9.6,\y-0.4,6.4) -- cycle;
+    \draw[fill=concreto!40] (10.4,\y-0.4,0.8) -- (10.4,\y+0.4,0.8) -- (10.4,\y+0.4,6.4) -- (10.4,\y-0.4,6.4) -- cycle;}
+  % viga cabezal
+  \draw[fill=concreto!75] (9.4,1.6,6.4) -- (10.6,1.6,6.4) -- (10.6,8.4,6.4) -- (9.4,8.4,6.4) -- cycle;
+  \draw[fill=concreto!50] (10.6,1.6,6.4) -- (10.6,8.4,6.4) -- (10.6,8.4,7.4) -- (10.6,1.6,7.4) -- cycle;
+  \draw[fill=concreto!85] (9.4,1.6,6.4) -- (10.6,1.6,6.4) -- (10.6,1.6,7.4) -- (9.4,1.6,7.4) -- cycle;
+  \draw[fill=concreto!65] (9.4,1.6,7.4) -- (10.6,1.6,7.4) -- (10.6,8.4,7.4) -- (9.4,8.4,7.4) -- cycle;
+  % estribos
+  \foreach \x in {-0.6,20}{
+   \draw[fill=concreto!55] (\x,1,0) -- (\x+0.6,1,0) -- (\x+0.6,1,7.4) -- (\x,1,7.4) -- cycle;
+   \draw[fill=concreto!35] (\x+0.6,1,0) -- (\x+0.6,9,0) -- (\x+0.6,9,7.4) -- (\x+0.6,1,7.4) -- cycle;}
+  % vigas I (4)
+  \foreach \y in {2.2,4.07,5.93,7.8}{
+    \draw[fill=concreto!45] (0,\y,7.4) -- (20,\y,7.4) -- (20,\y,8.8) -- (0,\y,8.8) -- cycle;}
+  % neoprenos
+  \foreach \x in {0,9.7,10.3,19.7}{\foreach \y in {2.2,4.07,5.93,7.8}{
+    \fill[neopreno] (\x,\y-0.2,7.4) -- (\x+0.25,\y-0.2,7.4) -- (\x+0.25,\y+0.2,7.4) -- (\x,\y+0.2,7.4) -- cycle;}}
+  % losa
+  \draw[fill=concreto!30] (0,1,8.8) -- (20.6,1,8.8) -- (20.6,9,8.8) -- (0,9,8.8) -- cycle;
+  \draw[fill=concreto!70] (0,1,8.8) -- (20.6,1,8.8) -- (20.6,1,9.3) -- (0,1,9.3) -- cycle;
+  \draw[fill=concreto!20] (0,1,9.3) -- (20.6,1,9.3) -- (20.6,9,9.3) -- (0,9,9.3) -- cycle;
+  % barreras
+  \foreach \y in {1,8.7}{\draw[fill=concreto!60] (0,\y,9.3) -- (20.6,\y,9.3) -- (20.6,\y,10.1) -- (0,\y,10.1) -- cycle;
+     \draw[fill=concreto!40] (0,\y,10.1) -- (20.6,\y,10.1) -- (20.6,\y+0.3,10.1) -- (0,\y+0.3,10.1) -- cycle;}
+  % carriles
+  \draw[white,very thick,dash pattern=on 8pt off 6pt] (0,5,9.31) -- (20.6,5,9.31);
+  % flecha sismo
+  \draw[-{Stealth[length=4mm]},rojo,line width=2.2pt] (2,0,13.5) -- (8,0,13.5) node[pos=0.5,above,black] {\small $\ddot u_g(t)$};
+\end{tikzpicture}
+
+\vfill
+\begin{tcolorbox}[colback=azulclaro,colframe=azul,width=0.92\linewidth,arc=2mm]
+\small Esta guía está pensada para que la leas en orden. Cada paso tiene la misma estructura:
+\textbf{qué se busca}, \textbf{por qué} (la idea física o el artículo de la norma), \textbf{fórmula},
+\textbf{cálculo con números} y \textbf{resultado}. Las cajas \textcolor{azul}{\textbf{azules}} son ideas
+clave, las \textcolor{naranja}{\textbf{naranjas}} son errores típicos o advertencias, las
+\textcolor{verde}{\textbf{verdes}} son resultados y las \textcolor{morado}{\textbf{moradas}} citan la
+norma CCP-14. Todos los números de los ejemplos de clase se recalcularon; donde hay diferencias con las
+diapositivas se explica por qué.
+\end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ================= MAPA =================
+\section*{Mapa del corte y cómo usar esta guía}
+\addcontentsline{toc}{section}{Mapa del corte y cómo usar esta guía}
+
+El segundo corte del curso es el \textbf{análisis sísmico de un puente de placa y viga}. El profesor
+lo construyó alrededor de un único ejemplo (una franja de puente de dos luces con una pila
+intermedia), que se fue sofisticando clase a clase:
+
+\begin{center}
+\begin{tikzpicture}[
+  caja/.style={draw=azul,fill=azulclaro,rounded corners=2mm,align=center,
+     text width=3.6cm,minimum height=1.55cm,font=\small},
+  flecha/.style={-{Stealth[length=3mm]},azul,very thick}]
+\node[caja] (a) at (0,0) {\textbf{7 y 9 nov}\\ 1 GDL, base fija\\ $T=2\pi\sqrt{m/k}$, espectro};
+\node[caja] (b) at (4.3,0) {\textbf{21 nov}\\ Espectro vs. sismo\\ PGA, deriva, neoprenos};
+\node[caja] (c) at (8.6,0) {\textbf{23 nov}\\ ISE: resorte del pilote\\ longitud equivalente};
+\node[caja] (d) at (2.15,-2.4) {\textbf{28 nov}\\ 2 GDL: masa del dado\\ estudio paramétrico};
+\node[caja] (e) at (6.45,-2.4) {\textbf{30 nov}\\ Modelo con pilotes\\ carga axial $N=M/s$};
+\node[caja,draw=verde,fill=verdeclaro] (f) at (10.75,-2.4) {\textbf{Trabajo / parcial}\\ Resistencia I vs.\\ Evento Extremo I};
+\draw[flecha] (a)--(b); \draw[flecha] (b)--(c);
+\draw[flecha] (c.south) -- ++(0,-0.35) -| (d.north);
+\draw[flecha] (d)--(e); \draw[flecha] (e)--(f);
+\end{tikzpicture}
+\end{center}
+
+\begin{idea}[La pregunta que organiza todo el corte]
+El profesor la repitió en varias clases: \emph{¿qué controla el diseño de la cimentación de un puente
+de placa y viga, la combinación de cargas verticales (Resistencia I) o la del sismo (Evento Extremo I)?}
+Para responderla hay que saber: (1) estimar la masa y la rigidez del puente, (2) calcular su periodo,
+(3) leer el espectro de la CCP-14, (4) incluir la flexibilidad de la cimentación (interacción
+suelo-estructura, ISE), (5) convertir la fuerza sísmica en cortante, momento y carga axial en pilotes, y
+(6) combinar con la carga muerta y la carga viva. Esta guía recorre exactamente esa cadena.
+\end{idea}
+
+\textbf{Qué se espera que sepas hacer a mano} (palabras del profesor el 21 y 23 de noviembre):
+\begin{enumerate}[nosep]
+  \item El cálculo de un grado de libertad (1 GDL) con base fija y su comparación con el modelo de SAP2000.
+  \item El resorte equivalente de la cimentación (pilotes + suelo) con la longitud de voladizo equivalente.
+  \item El sistema de 2 GDL (superestructura + cimentación), al menos para el primer modo, y entender qué
+        aporta el segundo modo.
+  \item La carga axial en los pilotes por el vuelco sísmico y la comparación con Resistencia I.
+\end{enumerate}
+Lo que \textbf{no} es alcance (lo dijo explícitamente): resolver superposición modal de muchos grados de
+libertad, el análisis cronológico completo y la modelación con malla de elementos finitos del suelo. Aquí
+se muestran solo para que entiendas de dónde salen los números del programa.
+
+\begin{ojo}[Instrucción de forma que el profesor repitió en el examen anterior]
+Numera cada hoja como \emph{``página X de N''}. El 30 de noviembre dijo que la repitió al menos cuatro
+veces y que varias personas no la siguieron. Es la forma más barata de no perder puntos.
+\end{ojo}
+
+\subsection*{Convenciones de esta guía}
+\begin{itemize}[nosep]
+  \item Unidades SI: kN, m, kg, s. $g=\SI{9,81}{m/s^2}$. Cuando aparece ``tf'' se trata de
+        tonelada-fuerza métrica ($\SI{1}{tf}=\SI{9,81}{kN}$).
+  \item Se usa coma decimal. La CCP-14 y el profesor usan punto; el significado es el mismo.
+  \item ``CCP-14'' es la \emph{Norma Colombiana de Diseño de Puentes LRFD CCP-14}, adoptada por la
+        Resolución 0108 de 2015 del Ministerio de Transporte, cuyos textos (Secciones 1 a 5) están en el
+        repositorio del curso.
+\end{itemize}
+\newpage

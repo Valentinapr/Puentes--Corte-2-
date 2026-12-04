@@ -1,0 +1,115 @@
+% ================= 7. ESTUDIO PARAMÉTRICO =================
+\section{Ejercicio 7: ¿cuándo importa la ISE? Estudio paramétrico}
+\label{sec:param}
+
+\que entender qué pasa con los periodos y con el cortante que llega a los pilotes cuando cambian la
+rigidez del suelo y el tamaño del dado. Es lo que el profesor hizo ``en vivo'' el 28 y el 30 de
+noviembre moviendo números en la hoja y en SAP2000, y lo que resume la diapositiva 12.
+
+\textbf{Procedimiento para cada caso} (todo con las fórmulas de la Sección~\ref{sec:2gdl}):
+(1) calcular $k_f$ con $R'=(EI/n_h)^{1/5}$ y $L_s=1{,}8R'$; (2) resolver la cuadrática; (3) formas
+modales, $\Gamma_n$ y $M^*_n$; (4) $\Csm(T_n)$ con las ecuaciones del espectro; (5) cortante en la base de
+cada modo y SRSS. Aquí se usa $\Csm$ exacto de la ecuación en cada periodo (por ejemplo $0{,}449g$ en $T_1=\SI{0,864}{s}$, no el $0{,}46g$ redondeado de la hoja); por eso el caso base da \SI{16,7}{tf} y no los \SI{16,9}{tf} del Ejercicio 6. Base: $M=\SI{24271}{kg}$, $k=\SI{1,334}{MN/m}$, dos pilotes de \SI{0,50}{m}.
+
+\subsection{Caso A: cambia el suelo, el dado se mantiene ($M_f=\SI{21709}{kg}$)}
+
+\begin{table}[H]
+\centering\small
+\caption{Variación de $n_h$. $\Csm$ calculado con las ecuaciones de la CCP-14.}
+\begin{tabular}{cccccccc}
+\toprule
+$n_h$ (MPa/m) & $k_f$ (MN/m) & $T_1$ (s) & $T_2$ (s) & $M^*_1$ / $M^*_2$ & $V_{b,1}$ (tf) & $V_{b,2}$ (tf) & $V_b$ SRSS (tf)\\
+\midrule
+1 & 5,86 & 0,955 & 0,339 & 72\,\% / 28\,\% & 13,4 & 7,8 & 15,5\\
+5 & 15,4 & 0,886 & 0,226 & 61\,\% / 39\,\% & 12,2 & 10,8 & 16,3\\
+10 & 23,3 & 0,873 & 0,186 & 58\,\% / 42\,\% & 11,9 & 11,6 & 16,6\\
+\textbf{20} & \textbf{35,4} & \textbf{0,864} & \textbf{0,153} & \textbf{56\,\% / 44\,\%} & \textbf{11,6} & \textbf{12,1} & \textbf{16,7}\\
+30 & 45,1 & 0,860 & 0,136 & 56\,\% / 44\,\% & 11,5 & 12,3 & 16,8\\
+\midrule
+Base fija & $\infty$ & 0,847 & -- & 100\,\% / -- & 11,1 & -- & 11,1\\
+\bottomrule
+\end{tabular}
+\end{table}
+Con $n_h=\SI{1}{MPa/m}$ el profesor obtuvo en clase $T_1=0{,}94$--$0{,}96$ s y $T_2=\SI{0,34}{s}$, con masas
+modales de 72\,\% y 28\,\%: coincide con la tabla.
+
+\subsection{Caso B: cambia el dado, el suelo se mantiene}
+
+\begin{table}[H]
+\centering\small
+\caption{Variación de la masa del dado ($n_h=\SI{20}{MPa/m}$, $k_f=\SI{35,4}{MN/m}$).}
+\begin{tabular}{ccccccc}
+\toprule
+$M_f/M_{f,0}$ & $T_1$ (s) & $T_2$ (s) & $M^*_1$ / $M^*_2$ & $V_{b,1}$ (tf) & $V_{b,2}$ (tf) & $V_b$ SRSS (tf)\\
+\midrule
+$\approx0$ & 0,863 & 0,005 & 100\,\% / 0\,\% & 10,9 & 0,0 & 10,9\\
+0,5 & 0,864 & 0,108 & 71\,\% / 29\,\% & 11,3 & 5,4 & 12,5\\
+\textbf{1} & \textbf{0,864} & \textbf{0,153} & \textbf{56\,\% / 44\,\%} & \textbf{11,6} & \textbf{12,1} & \textbf{16,7}\\
+2 & 0,864 & 0,216 & 41\,\% / 59\,\% & 12,4 & 24,0 & 27,0\\
+10 & 0,871 & 0,479 & 21\,\% / 79\,\% & 22,8 & 114,1 & 116,4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Suelo muy blando ($n_h=\SI{1}{MPa/m}$) y dado creciente: los números que se movieron en clase el 28 de noviembre.}
+\begin{tabular}{cccccc}
+\toprule
+$M_f/M_{f,0}$ & $T_1$ (s) & $T_2$ (s) & $M^*_1$ / $M^*_2$ & $\Csm$ modos 1 / 2 & $V_b$ SRSS (tf)\\
+\midrule
+1 & 0,955 & 0,339 & 72\,\% / 28\,\% & 0,406 / 0,600 & 15,5\\
+2 & 0,977 & 0,469 & 67\,\% / 33\,\% & 0,397 / 0,600 & 22,4\\
+10 & 1,319 & 0,777 & 96\,\% / 4\,\% & 0,294 / 0,499 & 68,4\\
+\bottomrule
+\end{tabular}
+\end{table}
+En clase: al duplicar la masa, $T_1$ pasó de 0,96 a 0,98 s (casi nada) y $T_2$ de 0,34 a 0,47 s
+(+40\,\%); con diez veces la masa, $T_1\approx\SI{1,3}{s}$ (+40\,\%) y $T_2$ más que se duplica. La masa
+del dado ``le pega'' sobre todo al segundo modo.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=2cm},width=7.3cm,height=5.8cm,
+  grid=both,grid style={gray!20},/pgf/number format/use comma,legend style={font=\footnotesize}]
+\nextgroupplot[xlabel={$n_h$ (MPa/m)},ylabel={Cortante en la base (tf)},ymin=0,ymax=20,
+  title={\small Caso A: rigidez del suelo},legend pos=south east]
+  \addplot[azul,very thick,mark=*] coordinates {(1,13.41)(5,12.22)(10,11.86)(20,11.62)(30,11.51)};
+  \addplot[verde,very thick,mark=square*] coordinates {(1,7.75)(5,10.83)(10,11.56)(20,12.05)(30,12.26)};
+  \addplot[naranja,very thick,mark=triangle*] coordinates {(1,15.49)(5,16.32)(10,16.56)(20,16.74)(30,16.81)};
+  \addplot[gray,dashed,thick,domain=0:32] {11.10};
+  \legend{Modo 1,Modo 2,SRSS,Base fija}
+\nextgroupplot[xlabel={$M_f/M$},ylabel={Cortante en la base (tf)},ymin=0,ymax=40,xmin=0,xmax=1.9,
+  title={\small Caso B: masa del dado},legend pos=north west]
+  \addplot[azul,very thick,mark=*] coordinates {(0,10.89)(0.447,11.25)(0.894,11.62)(1.789,12.41)};
+  \addplot[verde,very thick,mark=square*] coordinates {(0,0)(0.447,5.44)(0.894,12.05)(1.789,24.01)};
+  \addplot[naranja,very thick,mark=triangle*] coordinates {(0,10.89)(0.447,12.49)(0.894,16.74)(1.789,27.02)};
+  \legend{Modo 1,Modo 2,SRSS}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Resultados del estudio paramétrico (recalculados para esta guía). Izquierda: al ablandar el
+suelo el modo 1 sube algo de fuerza y el modo 2 baja, y el total cambia poco. Derecha: al crecer el dado,
+el segundo modo domina.}
+\end{figure}
+
+\begin{idea}[Conclusiones (diapositivas 12 y 13)]
+\begin{enumerate}[nosep]
+ \item El \textbf{primer periodo} de un puente de placa y viga es poco sensible a la ISE: la pila es mucho
+       más flexible que la cimentación y la masa principal está arriba.
+ \item El \textbf{segundo periodo} es muy sensible a la masa del dado y a la rigidez del suelo.
+ \item Si el suelo es rígido, la ISE se parece a tener la base empotrada; el efecto aparece cuando el suelo
+       es blando \emph{y} el dado es grande. Un suelo malo pide muchos pilotes, muchos pilotes piden un dado
+       grande, y el dado grande es masa.
+ \item La forma del espectro manda: si el segundo periodo cae en la meseta, su aporte no baja aunque cambie
+       la rigidez. Por eso \textbf{no hay una regla general}: hay que ubicar los dos periodos en el espectro.
+ \item El sistema de 2 GDL basta para analizar y entender la ISE de este tipo de puentes.
+\end{enumerate}
+\end{idea}
+
+\begin{ojo}[Diferencias con la gráfica de la diapositiva 12]
+La diapositiva muestra el cortante en la base en toneladas cortas y con la aceleración leída del espectro
+en cada periodo; por eso sus valores (15,5 a 17 ``tonf'') no coinciden exactamente con las tablas de
+arriba. Las tendencias son las mismas.
+\end{ojo}
+\newpage

@@ -1,0 +1,188 @@
+% ================= 1. FUNDAMENTOS =================
+\section{El puente de placa y viga visto como un sistema sísmico}
+
+\subsection{Partes del puente y qué papel cumple cada una ante el sismo}
+
+\que entender qué parte del puente aporta \emph{masa}, qué parte aporta \emph{rigidez} y qué parte
+podemos ignorar con buen criterio. Esa decisión es la que convierte un puente real en un modelo que se
+puede calcular a mano.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.62,line join=round,font=\small]
+  % terreno
+  \fill[suelo!45] (-1.5,0) -- (-1.5,-6.8) -- (21.5,-6.8) -- (21.5,0) -- (13.2,0) .. controls (12,-1.6) and (8,-1.6) .. (6.8,0) -- cycle;
+  \draw[sueloosc,thick] (-1.5,0) -- (6.8,0) .. controls (8,-1.6) and (12,-1.6) .. (13.2,0) -- (21.5,0);
+  % agua
+  \fill[agua!70] (7.25,-0.35) .. controls (8.3,-1.45) and (11.7,-1.45) .. (12.75,-0.35) -- cycle;
+  % socavacion
+  \draw[rojo,thick,dashed] (6.0,-0.3) .. controls (8,-3.0) and (12,-3.0) .. (14.0,-0.3);
+  \node[rojo,align=center,font=\footnotesize] at (15.9,-2.2) {superficie futura\\ tras socavación};
+  \draw[rojo,-{Stealth}] (14.6,-2.0) -- (12.9,-1.7);
+  % estribos
+  \foreach \x in {-0.8,19.8}{\fill[concreto!70] (\x,0.6) rectangle (\x+1.0,4.0); \draw (\x,0.6) rectangle (\x+1.0,4.0);
+     \fill[concreto!70] (\x-0.4,-0.2) rectangle (\x+1.4,0.6); \draw (\x-0.4,-0.2) rectangle (\x+1.4,0.6);}
+  % pilotes
+  \foreach \x in {9.0,10.0,11.0}{\fill[concreto!55] (\x-0.15,-2.6) rectangle (\x+0.15,-6.4); \draw (\x-0.15,-2.6) rectangle (\x+0.15,-6.4);}
+  % dado
+  \fill[concreto!80] (8.4,-2.6) rectangle (11.6,-1.4); \draw (8.4,-2.6) rectangle (11.6,-1.4);
+  % columna
+  \fill[concreto!65] (9.6,-1.4) rectangle (10.4,3.6); \draw (9.6,-1.4) rectangle (10.4,3.6);
+  % cabezal
+  \fill[concreto!80] (8.9,3.6) rectangle (11.1,4.0); \draw (8.9,3.6) rectangle (11.1,4.0);
+  % neoprenos
+  \foreach \x in {0.0,9.35,10.45,19.8}{\fill[neopreno] (\x,4.0) rectangle (\x+0.25,4.25);}
+  % vigas
+  \fill[concreto!45] (0,4.25) rectangle (9.85,5.35); \draw (0,4.25) rectangle (9.85,5.35);
+  \fill[concreto!45] (10.15,4.25) rectangle (20.05,5.35); \draw (10.15,4.25) rectangle (20.05,5.35);
+  % losa continua
+  \fill[concreto!25] (0,5.35) rectangle (20.05,5.8); \draw (0,5.35) rectangle (20.05,5.8);
+  % etiquetas
+  \node[align=center] at (4.9,6.6) {losa continua (tablero)};
+  \draw[-{Stealth}] (4.9,6.3) -- (4.9,5.7);
+  \node[align=center] at (15.2,4.8) {viga I simplemente apoyada};
+  \node[anchor=west] at (12.4,3.1) {neopreno};
+  \draw[-{Stealth}] (12.4,3.1) -- (10.75,4.0);
+  \node[anchor=west] at (12.4,1.6) {pila (columna)};
+  \draw[-{Stealth}] (12.4,1.6) -- (10.5,1.6);
+  \node[align=left] at (4.2,-2.0) {dado (\emph{pile cap})};
+  \draw[-{Stealth}] (5.9,-2.0) -- (8.3,-2.0);
+  \node[align=left] at (4.6,-4.7) {pilotes};
+  \draw[-{Stealth}] (5.5,-4.7) -- (8.8,-4.7);
+  \node[align=center] at (0.1,-1.0) {estribo};
+  \node[align=center] at (20.3,-1.0) {estribo};
+  % masa
+  \draw[-{Stealth[length=3.5mm]},rojo,line width=1.6pt] (14,6.6) -- (18.5,6.6) node[right,black,align=left]{$F=m\,S_a$};
+\end{tikzpicture}
+\caption{Puente de placa y viga de dos luces (clase del 9 de noviembre). Las vigas se diseñan como
+simplemente apoyadas, pero la losa se funde continua sobre la pila (entre otras cosas para que no entre
+agua por la junta). Ante el sismo, todo el tablero se mueve como un cuerpo rígido.}
+\label{fig:elevacion}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Superestructura (losa + vigas + barreras + carpeta).} En esencia es \emph{solo una masa}
+        que se acelera y transmite fuerzas al sistema resistente (diapositiva 2 del ejemplo SSI). Como la
+        losa pasa derecho sobre la pila, el tablero de las dos luces se mueve junto. Por eso no importa
+        mucho, para el sismo, si las vigas son continuas o simplemente apoyadas.
+  \item \textbf{Pila (columna).} Es el sistema que resiste la carga lateral. Se comporta como una viga en
+        voladizo puesta de pie: tiene carga axial, pero su rigidez lateral sigue la fórmula de flexión de
+        una viga.
+  \item \textbf{Estribos con neoprenos.} Los neoprenos normales (caucho vulcanizado con platinas
+        internas) se ponen para que el tablero se dilate y contraiga por temperatura sin empujar los
+        estribos. \emph{No} se diseñan para resistir sismo. Por eso la suposición del profesor es darle
+        \textbf{toda la responsabilidad lateral a la pila intermedia} y modelar los estribos como
+        apoyos de rodillo (\emph{rollers}) que solo sostienen verticalmente.
+  \item \textbf{Dado y pilotes.} El dado conecta la columna con el grupo de pilotes. Tiene masa (que
+        puede acelerarse si el dado queda en superficie) y, junto con el suelo, aporta flexibilidad en la
+        base de la columna. Esto es la \textbf{interacción suelo-estructura}.
+\end{itemize}
+
+\begin{ojo}[¿Y si incluyo la rigidez de los neoprenos?]
+Es una opción válida (hay diseñadores que lo hacen) y reduce la fuerza que va a la pila. Pero solo es
+legítima si verificas que el neopreno resiste el desplazamiento que calcula el análisis. En el ejemplo de
+clase el tablero se mueve unos \SI{8}{cm}; un neopreno típico tiene pocos centímetros de caucho, así que
+se rompería (ver el cálculo del Paso 9 de la Sección~\ref{sec:sdof}). Si se rompe, deja de dar rigidez y
+la pila queda sola. Por eso, la decisión conservadora y la que usa el profesor es ignorarlos.
+El profesor contó el caso de un puente aislado de \SI{200}{m} donde el diseñador contaba con neoprenos
+normales en los estribos mientras el tablero se desplazaba unos \SI{50}{cm}: esos neoprenos iban a
+reventar.
+\end{ojo}
+
+\subsection{Del puente real al modelo de cálculo}
+
+La diapositiva 2 del ejemplo SSI enumera las condiciones de borde que el diseñador puede suponer en la
+base de la pila. Hay que escoger una y justificarla:
+
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item \textbf{Dado masivo sobre el terreno}, susceptible de acelerarse sísmicamente (su masa genera fuerza).
+  \item \textbf{Dado enterrado} que se mueve con el suelo y no genera fuerzas inerciales adicionales.
+  \item \textbf{Masa adicional} concentrada en la base (dado, agua, relleno).
+  \item \textbf{Restricción plena} (empotramiento): equivale a suponer roca o suelo muy rígido.
+  \item \textbf{Interacción suelo-estructura}: se suministra la rigidez del conjunto pilotes + suelo
+        (o dado + suelo si la cimentación es superficial).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8,font=\small,line join=round]
+ % (a) real simplificado
+ \begin{scope}
+  \draw[thick] (0,4) -- (6,4);
+  \fill[concreto!40] (0,4) rectangle (6,4.35); \draw (0,4) rectangle (6,4.35);
+  \draw (0,4) circle (0.12); \draw (-0.25,3.75)--(0.25,3.75); \draw (6,4) circle (0.12); \draw (5.75,3.75)--(6.25,3.75);
+  \draw[very thick] (3,4) -- (3,0.6);
+  \fill[concreto!80] (2.3,0.2) rectangle (3.7,0.6); \draw (2.3,0.2) rectangle (3.7,0.6);
+  \foreach \x in {2.5,3.0,3.5}{\draw[thick] (\x,0.2)--(\x,-1.6);}
+  \fill[pattern={Lines[angle=45,distance=4pt]},pattern color=sueloosc] (1.6,0.25) rectangle (4.4,-1.8);
+  \node at (3,-2.3) {(a) Puente real simplificado};
+  \node[align=center,font=\footnotesize] at (3,4.85) {rodillos en estribos};
+ \end{scope}
+ % (b) 1 GDL base fija
+ \begin{scope}[xshift=7.3cm]
+  \fill[concreto!40] (1.8,4) rectangle (4.2,4.35); \draw (1.8,4) rectangle (4.2,4.35);
+  \draw[very thick] (3,4) -- (3,0.4);
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (2.3,0.4) rectangle (3.7,0.1); \draw (2.3,0.4)--(3.7,0.4);
+  \node at (3,4.7) {$m$};
+  \node[right] at (3.05,2.2) {$k=\dfrac{3EI}{h^3}$};
+  \node at (3,-2.3) {(b) 1 GDL, base fija};
+ \end{scope}
+ % (c) 2 GDL con ISE
+ \begin{scope}[xshift=13cm]
+  \fill[concreto!40] (1.8,4) rectangle (4.2,4.35); \draw (1.8,4) rectangle (4.2,4.35);
+  \draw[very thick] (3,4) -- (3,1.0);
+  \fill[concreto!80] (2.5,0.7) rectangle (3.5,1.0); \draw (2.5,0.7) rectangle (3.5,1.0);
+  \draw[decorate,decoration={zigzag,amplitude=2.5pt,segment length=5pt},thick] (2.5,0.85) -- (1.2,0.85);
+  \draw[thick] (1.2,0.5)--(1.2,1.2);
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (1.2,0.5) rectangle (0.95,1.2);
+  \draw (2.6,0.7) circle (0.08); \draw (3.4,0.7) circle (0.08); \draw (2.4,0.6)--(3.6,0.6);
+  \node at (3,4.7) {$M$};
+  \node[right] at (3.05,2.4) {$k$};
+  \node[right] at (3.55,0.85) {$M_f$};
+  \node[above] at (1.85,0.95) {$k_f$};
+  \node at (3,-2.3) {(c) 2 GDL con ISE};
+ \end{scope}
+\end{tikzpicture}
+\caption{Tres niveles de modelo usados en el curso. En (c) el dado está restringido al giro (los pilotes
+y el dado rígido impiden que rote) y apoyado verticalmente; el resorte $k_f$ representa pilotes + suelo.}
+\label{fig:modelos}
+\end{figure}
+
+\begin{idea}[Por qué en puentes la base \emph{no} se supone fija]
+En edificios casi siempre se supone la base empotrada, porque con muchos apoyos la interacción con el
+suelo suele ser pequeña (la NSR-10 solo la obliga en perfiles de suelo F). En puentes es al revés: el
+Artículo \textbf{4.5.4 de la CCP-14} pide que las condiciones de cimentación representen las propiedades
+del suelo, la interacción suelo-pilotes y las propiedades elásticas de los pilotes. Además hay pocos
+apoyos, la pila puede quedar desenterrada por socavación y el dado puede tener una masa comparable con la
+del tablero.
+\end{idea}
+
+\begin{norma}[CCP-14, 4.5.4 — Condiciones de borde de los modelos]
+Las condiciones de borde deben representar las características reales de apoyo y continuidad. Las
+condiciones de cimentación se deben modelar de forma que representen las propiedades del suelo bajo el
+puente, la interacción suelo-pilotes y las propiedades elásticas de los pilotes. \emph{(Texto
+parafraseado del artículo.)}
+\end{norma}
+
+\subsection{Periodos de retorno: estructural vs. hidráulico}
+
+\begin{itemize}[nosep]
+  \item \textbf{Sismo de diseño (CCP-14, 3.10.1):} movimiento con 7\,\% de probabilidad de ser excedido
+        en 75 años. El periodo de retorno es
+        \[
+          T_R=\frac{-75}{\ln(1-0{,}07)}=\frac{75}{0{,}0726}\approx\SI{1033}{años}\approx\SI{1000}{años}.
+        \]
+        En clase se mencionaron ``975 años'' (la cifra clásica de AASHTO) y ``1064''. La norma dice
+        ``aproximadamente mil años''; cualquiera de esas cifras indica el mismo orden de magnitud.
+  \item \textbf{Socavación (CCP-14, 2.6.4.4.2):} la inundación de diseño por socavación es la más severa
+        hasta la de 100 años, y la de verificación no excede la de 500 años. Son periodos menores porque
+        los define el ingeniero hidráulico con otro criterio probabilístico.
+\end{itemize}
+
+\begin{ojo}[Socavación y sismo]
+Si el río socava el suelo alrededor del dado, el dado y parte de los pilotes quedan expuestos: se alarga
+la longitud libre (baja la rigidez) y la masa del dado pasa a acelerarse. El ingeniero estructural debe
+pedirle al hidráulico la profundidad de socavación y al geotecnista recomendaciones para el suelo que
+quedará trabajando (clase del 9 de noviembre).
+\end{ojo}
+\newpage
