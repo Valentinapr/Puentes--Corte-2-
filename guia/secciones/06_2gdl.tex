@@ -1,0 +1,285 @@
+% ================= 6. SISTEMA DE 2 GDL =================
+\section{Ejercicio 6 (clases del 23 al 30 de noviembre): el puente como sistema de 2 GDL con ISE}
+\label{sec:2gdl}
+
+\subsection{Planteamiento}
+
+\que el periodo, los modos y las fuerzas cuando la base de la pila deja de ser fija. Ahora hay dos masas
+que se mueven lateralmente:
+\begin{itemize}[nosep]
+  \item GDL 1, \textbf{cimentación} (dado): masa $M_f$, conectada al suelo por el resorte $k_f$
+        (pilotes + suelo, Ejercicio 5).
+  \item GDL 2, \textbf{superestructura} (tablero): masa $M$, conectada al dado por la rigidez de la pila
+        $k$ (Ejercicio 2).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9,font=\small,line join=round]
+ % esquema rotado (horizontal)
+ \begin{scope}
+  \fill[pattern={Lines[angle=45,distance=3pt]}] (-0.3,0) rectangle (0,2); \draw[thick] (0,0)--(0,2);
+  \draw[thick] (0,0.05)--(8.4,0.05);
+  \draw[decorate,decoration={zigzag,amplitude=3pt,segment length=6pt},thick] (0,1.1)--(2.2,1.1);
+  \node[above] at (1.1,1.25) {$k_f$};
+  \fill[concreto!80] (2.2,0.35) rectangle (3.6,1.85); \draw (2.2,0.35) rectangle (3.6,1.85);
+  \node at (2.9,1.1) {$M_f$};
+  \draw (2.45,0.22) circle (0.13); \draw (3.35,0.22) circle (0.13);
+  \draw[decorate,decoration={zigzag,amplitude=3pt,segment length=6pt},thick] (3.6,1.1)--(5.8,1.1);
+  \node[above] at (4.7,1.25) {$k$};
+  \fill[azul!60] (5.8,0.35) rectangle (7.4,1.85); \draw (5.8,0.35) rectangle (7.4,1.85);
+  \node[white] at (6.6,1.1) {$M$};
+  \draw (6.05,0.22) circle (0.13); \draw (7.15,0.22) circle (0.13);
+  \draw[-{Stealth}] (2.9,2.1)--(3.8,2.1) node[right]{$u_1=u_f$};
+  \draw[-{Stealth}] (6.6,2.1)--(7.5,2.1) node[right]{$u_2=u_s$};
+  \node[align=center] at (4.2,-0.7) {Modelo matemático (rotado 90°)};
+ \end{scope}
+ % esquema fisico
+ \begin{scope}[xshift=11.2cm]
+  \fill[suelo!40] (-1.6,0) rectangle (1.6,-1.4); \draw[sueloosc,thick](-1.6,0)--(1.6,0);
+  \fill[concreto!80] (-0.8,0) rectangle (0.8,0.5); \draw (-0.8,0) rectangle (0.8,0.5);
+  \foreach \x in {-0.5,0.5}{\draw[line width=2pt,concretoosc] (\x,0)--(\x,-1.3);}
+  \fill[concreto!60] (-0.12,0.5) rectangle (0.12,3.6); \draw (-0.12,0.5) rectangle (0.12,3.6);
+  \fill[azul!50] (-1.4,3.6) rectangle (1.4,4.0); \draw (-1.4,3.6) rectangle (1.4,4.0);
+  \node[anchor=west] at (1.5,3.8) {$M$};
+  \node[anchor=west] at (0.9,0.25) {$M_f$};
+  \node[anchor=west] at (0.2,2.0) {$k=3EI/h^3$};
+  \node[anchor=west] at (1.7,-0.7) {$k_f=\sum k_{pilote}$};
+  \node[align=center] at (0,-2.0) {Sistema físico};
+ \end{scope}
+\end{tikzpicture}
+\caption{Sistema de 2 GDL de la diapositiva 3 del ejemplo SSI.}
+\end{figure}
+
+\paso{Paso 1. Matrices de rigidez y de masa}
+\porque si se desplaza solo el dado una unidad ($u_1=1$, $u_2=0$), lo resisten el resorte $k_f$ y la pila
+$k$, y la pila jala al tablero con $-k$. Si se desplaza solo el tablero ($u_1=0$, $u_2=1$), la pila
+reacciona con $k$ en el tablero y $-k$ en el dado. Las masas están concentradas, así que $[M]$ es diagonal:
+\[
+[K]=\begin{bmatrix}k_f+k & -k\\ -k & k\end{bmatrix},\qquad
+[M]=\begin{bmatrix}M_f & 0\\ 0 & M\end{bmatrix}.
+\]
+
+\paso{Paso 2. Problema de valores propios}
+Las frecuencias salen de $\left|[K]-\omega^2[M]\right|=0$:
+\[
+\begin{vmatrix}k_f+k-\omega^2M_f & -k\\ -k & k-\omega^2M\end{vmatrix}=0
+\ \Longrightarrow\
+(k_f+k-\omega^2M_f)(k-\omega^2M)-k^2=0 .
+\]
+Desarrollando, queda una ecuación \textbf{cuadrática en $\omega^2$}:
+\[
+\underbrace{M\,M_f}_{a}\,(\omega^2)^2\;\underbrace{-\,(k_fM+kM+kM_f)}_{b}\,\omega^2+\underbrace{k_f\,k}_{c}=0,
+\qquad
+\omega^2=\frac{-b\mp\sqrt{b^2-4ac}}{2a}.
+\]
+
+\paso{Paso 3. Datos}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$M=\SI{24271}{kg}$ & masa de la superestructura (Ejercicio 2) & \\
+$M_f=\SI{21709}{kg}$ & masa del dado (dato de la hoja) & $M_f/M=0{,}89$\\
+$k=\SI{1,334e6}{N/m}$ & rigidez de la pila & \\
+$k_f=\SI{35,39e6}{N/m}$ & dos pilotes de 50 cm, $n_h=\SI{20}{MPa/m}$ (Ejercicio 5) & $k_f/k=26{,}5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Paso 4. Coeficientes y raíces}
+\[
+a=24271(21709)=\SI{5,269e8}{kg^2},
+\]
+\[
+b=-\big[35{,}39\times10^6(24271)+1{,}334\times10^6(24271)+1{,}334\times10^6(21709)\big]=\SI{-9,202e11}{kg\,N/m},
+\]
+\[
+c=35{,}39\times10^6(1{,}334\times10^6)=\SI{4,721e13}{N^2/m^2}.
+\]
+\[
+\omega_1^2=\SI{52,91}{rad^2/s^2},\qquad \omega_2^2=\SI{1693,6}{rad^2/s^2}.
+\]
+\[
+T_1=\frac{2\pi}{\sqrt{52{,}91}}=\SI{0,864}{s}\ (f_1=\SI{1,16}{Hz}),\qquad
+T_2=\frac{2\pi}{\sqrt{1693{,}6}}=\SI{0,153}{s}\ (f_2=\SI{6,5}{Hz}).
+\]
+SAP2000 (diapositiva 9): $T_1=\SI{0,858}{s}$ y $T_2=\SI{0,156}{s}$.
+
+\paso{Paso 5. Formas modales}
+De la segunda fila de $([K]-\omega^2[M])\{\phi\}=0$: $-k\,\phi_f+(k-\omega^2M)\,\phi_s=0$. Normalizando
+el tablero a $\phi_s=1$:
+\[
+\phi_f=\frac{k-\omega^2M}{k}.
+\]
+\[
+\text{Modo 1: }\phi_f=\frac{1{,}334\times10^6-52{,}91(24271)}{1{,}334\times10^6}=0{,}0375
+\ \Rightarrow\ \{\phi_1\}=\begin{Bmatrix}0{,}0375\\1\end{Bmatrix}
+\]
+\[
+\text{Modo 2: }\phi_f=\frac{1{,}334\times10^6-1693{,}6(24271)}{1{,}334\times10^6}=-29{,}8
+\ \Rightarrow\ \{\phi_2\}=\begin{Bmatrix}-29{,}8\\1\end{Bmatrix}\equiv\begin{Bmatrix}-1\\0{,}034\end{Bmatrix}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9,font=\small,line join=round]
+ \foreach \i/\df/\ds/\tit in {0/0.08/1.2/{Modo 1: $T_1=\SI{0,86}{s}$},1/1.6/-0.06/{Modo 2: $T_2=\SI{0,15}{s}$}}{
+ \begin{scope}[xshift=\i*7.5cm]
+  \fill[suelo!40] (-1.6,0) rectangle (2.4,-0.9); \draw[sueloosc,thick] (-1.6,0)--(2.4,0);
+  \draw[gray,dashed] (0,0.4)--(0,4.2);
+  \fill[concreto!25] (-0.7,0) rectangle (0.7,0.5); \draw[gray] (-0.7,0) rectangle (0.7,0.5);
+  \fill[concreto!80] (-0.7+\df,0) rectangle (0.7+\df,0.5); \draw (-0.7+\df,0) rectangle (0.7+\df,0.5);
+  \draw[line width=2.2pt,concretoosc] (\df,0.5) .. controls (\df,2.0) and (\ds,2.8) .. (\ds,3.8);
+  \fill[azul!60] (-1.2+\ds,3.8) rectangle (1.2+\ds,4.2); \draw (-1.2+\ds,3.8) rectangle (1.2+\ds,4.2);
+  \draw[gray] (-1.2,3.8) rectangle (1.2,4.2);
+  \node at (0.4,-1.4) {\tit};
+ \end{scope}}
+ \node[align=left,font=\footnotesize,anchor=west] at (2.7,2.2) {todo se mueve\\ hacia el mismo lado;\\ el dado casi no se mueve};
+ \node[align=left,font=\footnotesize,anchor=west] at (10.0,2.2) {se mueve sobre todo\\ el dado; el tablero\\ casi quieto y en contrafase};
+\end{tikzpicture}
+\caption{Formas modales del sistema de 2 GDL (amplitudes exageradas). Un sistema de 2 GDL tiene
+exactamente 2 modos; el modelo de computador tiene tantos como nudos le pongas, pero los que importan en X
+son estos dos.}
+\end{figure}
+
+\paso{Paso 6. Factor de participación y masa efectiva de cada modo}
+\que cuánta masa ``activa'' cada modo cuando el suelo se acelera. Con el vector de influencia
+$\{r\}=\{1,1\}^T$ (el sismo mueve las dos masas por igual):
+\[
+L_n=\{\phi_n\}^T[M]\{r\},\qquad \mathcal M_n=\{\phi_n\}^T[M]\{\phi_n\},\qquad
+\Gamma_n=\frac{L_n}{\mathcal M_n},\qquad M^*_n=\frac{L_n^2}{\mathcal M_n}.
+\]
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+& Modo 1 & Modo 2\\
+\midrule
+$L_n=M_f\phi_f+M\phi_s$ (kg) & $21709(0{,}0375)+24271=\num{25085}$ & $21709(-29{,}8)+24271=\num{-622900}$\\
+$\mathcal M_n=M_f\phi_f^2+M\phi_s^2$ (kg) & $21709(0{,}0375)^2+24271=\num{24302}$ & $21709(29{,}8)^2+24271=\num{19317000}$\\
+$\Gamma_n=L_n/\mathcal M_n$ & $1{,}032$ & $-0{,}0322$\\
+$M^*_n=L_n^2/\mathcal M_n$ (kg) & \num{25894} & \num{20086}\\
+$M^*_n/(M+M_f)$ & \textbf{56\,\%} & \textbf{44\,\%}\\
+\bottomrule
+\end{tabular}
+\end{center}
+La suma de masas efectivas es $M+M_f=\SI{45980}{kg}$, como debe ser. SAP2000 da 55\,\% y 45\,\%
+(diapositiva 9). La hoja usa modos normalizados a masa ($\phi/\sqrt{\mathcal M_n}$), con lo que el factor
+de participación sale $\gamma_1=\SI{160,9}{kg^{0,5}}$ y $M_1^*=\gamma_1^2$; es la misma información.
+
+\begin{idea}[Lectura física]
+Sin ISE el modo 1 tenía el 97\,\% de la masa. Con ISE y un dado pesado, casi la mitad de la masa total
+participa en el \textbf{segundo modo}, que es el del dado. Ignorar el segundo modo sería ignorar casi
+toda la inercia de la cimentación.
+\end{idea}
+
+\paso{Paso 7. Aceleración espectral de cada modo}
+\begin{itemize}[nosep]
+ \item Modo 1, $T_1=\SI{0,864}{s}$: rama descendente. La hoja usa $\Csm=0{,}46g$ (el mismo valor de base
+       fija, porque el periodo casi no cambió). Con la ecuación, $0{,}3875/0{,}864=0{,}449g$.
+ \item Modo 2, $T_2=\SI{0,153}{s}$: está en la meseta ($T_0=0{,}129<T_2<T_S=0{,}646$):
+       $\Csm=S_{DS}=0{,}60g$.
+\end{itemize}
+
+\paso{Paso 8. Fuerzas modales en cada masa}
+La fuerza estática equivalente del modo $n$ en la masa $j$ es
+\[
+f_{jn}=\Csm(T_n)\,g\;\Gamma_n\;m_j\;\phi_{jn}.
+\]
+Ejemplo, tablero en el modo 1: $f_{s1}=0{,}46(9{,}81)(1{,}032)(24271)(1)=\SI{113,1}{kN}$.
+Dado en el modo 2: $f_{f2}=0{,}60(9{,}81)(-0{,}0322)(21709)(-29{,}8)=\SI{122,8}{kN}$.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+& Modo 1 ($0{,}46g$, $\Gamma_1=1{,}032$) & Modo 2 ($0{,}60g$, $\Gamma_2=-0{,}0322$)\\
+\midrule
+Fuerza en el tablero $f_{s}$ & \SI{113,1}{kN} & \SI{-4,6}{kN}\\
+Fuerza en el dado $f_{f}$ & \SI{3,8}{kN} & \SI{122,8}{kN}\\
+\midrule
+Cortante en la columna $V_c=f_s$ & \SI{113,1}{kN} & \SI{-4,6}{kN}\\
+Cortante a los pilotes $V_b=f_s+f_f$ & \SI{116,8}{kN} & \SI{118,2}{kN}\\
+\bottomrule
+\end{tabular}
+\end{center}
+La hoja presenta estas mismas fuerzas en toneladas cortas: 12,7 y 0,4 (modo 1); $-0{,}5$ y 13,8 (modo 2).
+
+\paso{Paso 9. Combinación modal (SRSS)}
+\porque los máximos de cada modo no ocurren al mismo tiempo. Los periodos están muy separados
+($T_1/T_2=5{,}6$), así que la raíz cuadrada de la suma de cuadrados es adecuada (para modos cercanos la
+CCP-14 pide CQC, 4.7.4.3.3). Se combinan \textbf{respuestas} (cortantes, momentos), no fuerzas sueltas:
+\[
+V_{columna}=\sqrt{113{,}1^2+4{,}6^2}=\SI{113,2}{kN}=\SI{11,5}{tf},\qquad
+M_{columna}=V_{columna}\,h=113{,}2(4{,}25)=\SI{481}{kN\,m}=\SI{49,0}{tf\,m},
+\]
+\[
+V_{pilotes}=\sqrt{116{,}8^2+118{,}2^2}=\SI{166,2}{kN}=\SI{16,9}{tf}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=12cm,height=6cm,bar width=16pt,ymin=0,ymax=190,
+  symbolic x coords={Columna,Pilotes},xtick=data,ylabel={Cortante (kN)},
+  legend style={at={(0.5,1.04)},anchor=south,font=\small,legend columns=2},nodes near coords,
+  every node near coord/.append style={font=\footnotesize},enlarge x limits=0.45,
+  /pgf/number format/use comma,/pgf/number format/precision=0]
+ \addplot[fill=gray!40] coordinates {(Columna,109.5) (Pilotes,109.5)};
+ \addplot[fill=azul!50] coordinates {(Columna,113.1) (Pilotes,116.8)};
+ \addplot[fill=verde!50] coordinates {(Columna,4.6) (Pilotes,118.2)};
+ \addplot[fill=naranja!60] coordinates {(Columna,113.2) (Pilotes,166.2)};
+ \legend{Base fija (1 GDL),Modo 1 con ISE,Modo 2 con ISE,SRSS con ISE}
+\end{axis}
+\end{tikzpicture}
+\caption{Efecto de la ISE en el ejemplo de clase. La columna casi no se entera (de 110 a \SI{113}{kN}),
+pero el cortante que llega a los pilotes sube un 52\,\% por la inercia del dado en el segundo modo.}
+\end{figure}
+
+\paso{Paso 10. Desplazamientos}
+$S_{d,n}=\Csm g/\omega_n^2$ y $\{u_n\}=\Gamma_n\{\phi_n\}S_{d,n}$:
+\begin{itemize}[nosep]
+ \item Modo 1: $S_{d1}=0{,}46(9{,}81)/52{,}91=\SI{8,53}{cm}$; tablero $1{,}032(8{,}53)=\SI{8,80}{cm}$,
+       dado $1{,}032(0{,}0375)(8{,}53)=\SI{0,33}{cm}$.
+ \item Modo 2: $S_{d2}=0{,}60(9{,}81)/1693{,}6=\SI{0,35}{cm}$; dado $(-0{,}0322)(-29{,}8)(0{,}35)=\SI{0,33}{cm}$,
+       tablero $\approx\SI{-0,01}{cm}$.
+ \item SRSS: tablero \SI{8,8}{cm}; dado \SI{0,47}{cm}; deriva de la pila
+       $\approx(8{,}80-0{,}33)/425=2{,}0\%$.
+\end{itemize}
+
+\begin{resultado}[Resumen del Ejercicio 6]
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+& A mano 2 GDL & Hoja (convertida a tf) & SAP2000 espectral\\
+\midrule
+$T_1$ / $T_2$ (s) & 0,864 / 0,153 & 0,864 / 0,15 & 0,858 / 0,156\\
+Masa efectiva modo 1 / 2 & 56\,\% / 44\,\% & 56\,\% / 44\,\% & 55\,\% / 45\,\%\\
+Cortante en la columna (tf) & 11,5 & -- & 11,19\\
+Momento en la base de la columna (tf·m) & 49,0 & -- & 47,57\\
+Cortante en la base (pilotes) (tf) & 16,9 & $18{,}7\times0{,}907=17{,}0$ & 17,09\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con un modelo de 20 modos (diapositiva 11) SAP2000 da $T_1=0{,}850$, $T_2=0{,}156$, masas 55/45\,\%,
+cortante en la base \SI{17,16}{tf} y cortante en la pila \SI{11,25}{tf}: el modelo de 2 GDL basta para
+estudiar y, sobre todo, entender la ISE de este puente.
+\end{resultado}
+
+\subsection{Atajos para estimar a mano sin resolver la cuadrática}
+
+Cuando $k_f\gg k$ (cimentación mucho más rígida que la pila), los dos modos casi se desacoplan:
+\begin{itemize}
+ \item \textbf{Modo 1 $\approx$ tablero sobre pila y cimentación en serie:}
+   $k_{serie}=\left(\tfrac1k+\tfrac1{k_f}\right)^{-1}=\SI{1,286e6}{N/m}$, y
+   $T_1\approx2\pi\sqrt{M/k_{serie}}=\SI{0,863}{s}$ (exacto: 0,864).
+ \item \textbf{Modo 2 $\approx$ dado sobre los dos resortes en paralelo, con el tablero quieto:}
+   $T_2\approx2\pi\sqrt{M_f/(k_f+k)}=2\pi\sqrt{21709/36{,}72\times10^6}=\SI{0,153}{s}$ (exacto: 0,153).
+ \item \textbf{Fuerza del modo 2 en la base:} $V_2\approx\Csm(T_2)\,g\,M^*_2\approx0{,}60(9{,}81)(20086)=\SI{118}{kN}$;
+   y como $M^*_2\approx0{,}93M_f$, una cota rápida es $\Csm(T_2)\,g\,M_f$.
+\end{itemize}
+
+\begin{ojo}[Error típico: quedarse solo con el primer modo]
+Con solo el modo 1 obtienes bien la columna (\SI{113}{kN}), pero en la cimentación tendrías
+\SI{117}{kN} en lugar de \SI{166}{kN}: te faltaría el 30\,\%. El 30 de noviembre se vio el mismo efecto en
+la carga axial de los pilotes: SAP2000 daba 34 tf con todos los modos y 27 tf forzándolo a un solo modo.
+Si hay un dado con masa, el segundo modo no se puede ignorar al diseñar la cimentación.
+\end{ojo}
+\newpage

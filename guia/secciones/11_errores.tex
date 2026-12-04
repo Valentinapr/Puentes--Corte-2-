@@ -1,0 +1,49 @@
+% ================= 11. ERRORES DETECTADOS =================
+\section{Errores e inconsistencias detectados en el material}
+
+Se recalculó cada número de las diapositivas y de lo dicho en clase. La mayoría está bien; esta tabla
+reúne lo que conviene saber, ordenado por impacto. Sigue el procedimiento del profesor (es el que
+califica), pero si en el parcial usas un valor corregido, escribe una línea explicando por qué.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\# & Dónde & Qué dice & Lo correcto & Impacto\\
+\midrule
+\endhead
+1 & Diap. 4 y 10, unidades de la hoja & ``12 t'', ``52 t·m'', ``18,7 tonf'' & Son toneladas cortas de Mathcad
+(\SI{8,90}{kN}). En tf métricas: 11,2; 47,4; 17,0 & Alto: explica casi toda la diferencia con SAP2000
+(que se atribuyó a la masa de la pila)\\
+2 & Diap. 8, módulo de cortante & $G=E_s/[2(1-\nu)]=\SI{15,6}{MPa}$ & $G=E_s/[2(1+\nu)]=\SI{10,4}{MPa}$ & Medio:
+$K_x$ baja 33\,\% (de 434 a \SI{288}{MN/m})\\
+3 & Diap. 8, rigidez en serie & $k_{ssi}=\SI{817,8}{kN/m}$ & $1/(1/1334+1/433\,700)=\SI{1330}{kN/m}$ & Medio: el
+valor de la hoja no se reproduce; el texto (``se redujo ligeramente'') sí es correcto\\
+4 & Clase del 21 nov, neopreno & $0{,}08/0{,}30$ ``casi 3\,\%'' & 27\,\%; con 5 a 8 cm de caucho, más de 100\,\% &
+Bajo: refuerza la conclusión de no contar con el neopreno\\
+5 & Clase del 30 nov, espectro & $S_a(\SI{1}{s})\approx0{,}35g$ leído al ojo & $S_{D1}/T=0{,}39g$ & Bajo a medio:
+11\,\% menos de fuerza\\
+6 & Diap. 4, masa & $m=(w_{total}+w_{pila}/2)/g$ & $w_{total}$ ya incluye la pila: $m=(w_{sup}+\Delta W+w_{pila}/2)/g=\SI{24920}{kg}$ &
+Bajo (2,6\,\%), y se compensa con el error 1\\
+7 & Diap. 8, reacción & $R_{vert}=\SI{9,4}{tf}$ & $[13{,}2(0{,}625)+1{,}84](0{,}9)=\SI{9,1}{tf}$ & Bajo\\
+8 & Clase del 30 nov, axial en pilote con suelo blando & SAP: $M\approx46$ tf·m y $N\approx40$ tf & Por
+equilibrio $N\approx M/s\approx21$ tf; el profesor dejó la conciliación como tarea & Medio: revisa el
+modelo antes de usar ese número\\
+9 & Todo el ejemplo & Inercia bruta de la pila & CCP-14 C4.7.1.3: $0{,}5I_g$ en Zonas 2 a 4 & Medio: $T$ sube
+41\,\%, la fuerza baja 30\,\% y el desplazamiento sube 40\,\%\\
+10 & Resortes de Winkler en arena & $k_i=n_hD\Delta z$ uniforme & En la teoría de $n_h$, $k_i=n_h\,x\,\Delta z$
+(crece con la profundidad) & Bajo en el ejemplo (suelo rígido); úsalo como criterio\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{idea}[Qué escribir en el parcial para demostrar dominio]
+\begin{itemize}[nosep]
+ \item ``Trabajo en kN y kg; convierto a tf métricas solo al final.''
+ \item ``Tomo la cabeza de la pila con giro libre ($3EI/h^3$) y la mitad de la masa de la pila.''
+ \item ``Con ISE combino los dos modos por SRSS porque $T_1/T_2>1{,}5$; en la cimentación el segundo modo no
+       se puede omitir.''
+ \item ``Cimentación en Zona 3: fuerzas elásticas ($R=1$) o de rótula plástica, la menor.''
+\end{itemize}
+\end{idea}
+\newpage

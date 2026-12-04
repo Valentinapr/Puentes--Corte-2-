@@ -1,0 +1,117 @@
+% ================= 9. COMBINACIONES DE CARGA =================
+\section{Combinaciones de carga: Resistencia I contra Evento Extremo I}
+\label{sec:combos}
+
+\subsection{La ecuación de diseño LRFD}
+
+\begin{norma}[CCP-14, 1.3.2.1]
+\[
+\sum\eta_i\,\gamma_i\,Q_i\le\phi R_n=R_r,\qquad
+\eta_i=\eta_D\,\eta_R\,\eta_I\ \ (\ge0{,}95\text{ cuando aplica el }\gamma\text{ máximo}).
+\]
+$\gamma_i$: factor de carga; $\phi$: factor de resistencia; $\eta_D$, $\eta_R$, $\eta_I$: ductilidad,
+redundancia e importancia operativa (1.3.3 a 1.3.5). Para los estados límite de evento extremo los
+factores de resistencia se toman como 1,0, con excepciones (por ejemplo, columnas de concreto en Zonas 2 a
+4, 5.10.11.4.1b, usan $\phi=0{,}90$ en flexión). En los ejercicios de esta guía se toma $\eta=1{,}0$.
+\end{norma}
+
+\subsection{Las dos combinaciones que compara el trabajo final}
+
+\begin{table}[H]
+\centering\small
+\caption{Extracto de la Tabla 3.4.1-1 de la CCP-14.}
+\begin{tabular}{lcccccc}
+\toprule
+Combinación & $DC$, $DW$ & $LL+IM$ & $WA$ & $FR$ & $TU$ & $EQ$\\
+\midrule
+Resistencia I & $\gamma_p$ & 1,75 & 1,00 & 1,00 & 0,50/1,20 & --\\
+Evento Extremo I & $\gamma_p$ & $\gamma_{EQ}$ & 1,00 & 1,00 & -- & 1,00\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+
+\begin{tabular}{lcc}
+\toprule
+Carga permanente (Tabla 3.4.1-2) & $\gamma_p$ máximo & $\gamma_p$ mínimo\\
+\midrule
+$DC$: componentes y accesorios & 1,25 & 0,90\\
+$DW$: superficie de rodadura e instalaciones & 1,50 & 0,65\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+ \item \textbf{Resistencia I} es la combinación del uso vehicular normal sin viento:
+       $1{,}25DC+1{,}50DW+1{,}75(LL+IM)$.
+ \item \textbf{Evento Extremo I} es la combinación con sismo: $\gamma_pDC+\gamma_pDW+\gamma_{EQ}LL+1{,}0EQ$.
+       Para máxima compresión se usa $\gamma_p$ máximo; para tracción, vuelco o deslizamiento, $\gamma_p$
+       mínimo (en la diapositiva 7, el caso de SAP2000 combina $0{,}9\,DEAD+1{,}0\,$espectro).
+ \item \textbf{$\gamma_{EQ}$:} la CCP-14 dice que se determina para cada proyecto. El comentario C3.4.1
+       explica que antes se usaba 0,0, que la regla de Turkstra sugiere que 0,5 es razonable y que debe
+       considerarse una carga viva parcial. En clase el profesor describió Evento Extremo I como ``terremoto
+       más carga muerta''; en el parcial indica qué $\gamma_{EQ}$ usas y por qué.
+ \item El efecto $EQ$ ya viene combinado en dirección (100\,\%--30\,\%, 3.10.8) y dividido por $R$ (para
+       columnas) o con $R=1$ (para cimentaciones en Zonas 3 y 4).
+\end{itemize}
+
+\subsection{Carga viva vehicular de la CCP-14}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85,font=\small]
+ \begin{scope}
+  \draw[thick,fill=azul!15] (0,0.6) rectangle (9.2,2.0);
+  \draw[thick,fill=azul!30] (-1.3,0.6) rectangle (0,1.7);
+  \foreach \x/\p in {-0.8/40,4.3/160,8.6/160}{\draw[fill=gray] (\x,0.35) circle (0.3);
+     \draw[-{Stealth},rojo,very thick] (\x,3.2)--(\x,2.1) node[pos=0,above]{\SI{\p}{kN}};}
+  \draw[{Stealth}-{Stealth}] (-0.8,-0.3)--(4.3,-0.3) node[midway,below]{\SI{4,3}{m}};
+  \draw[{Stealth}-{Stealth}] (4.3,-0.3)--(8.6,-0.3) node[midway,below]{\SI{4,3}{m} a \SI{9,0}{m}};
+  \node at (3.9,-1.2) {Camión de diseño CC-14 (Figura 3.6.1.2.2-1)};
+ \end{scope}
+ \begin{scope}[xshift=11.5cm]
+  \draw[thick,fill=azul!15] (0,0.6) rectangle (3,2.0);
+  \foreach \x in {0.9,2.1}{\draw[fill=gray] (\x,0.35) circle (0.3);
+     \draw[-{Stealth},rojo,very thick] (\x,3.2)--(\x,2.1);}
+  \node[rojo,above] at (1.5,3.2) {$2\times\SI{125}{kN}$};
+  \draw[{Stealth}-{Stealth}] (0.9,-0.3)--(2.1,-0.3) node[midway,below]{\SI{1,2}{m}};
+  \node at (1.5,-1.2) {Tándem de diseño};
+ \end{scope}
+\end{tikzpicture}
+\caption{Vehículos de diseño de la CCP-14. Se combinan con la carga de carril de \SI{10,3}{kN/m}
+(distribuida transversalmente en \SI{3}{m}). La separación transversal entre ruedas es \SI{1,8}{m}.}
+\end{figure}
+
+\begin{norma}[Reglas que necesitas para la reacción en una pila]
+\begin{itemize}[nosep]
+ \item \textbf{3.6.1.3.1:} el efecto extremo es el mayor entre tándem + carril y camión + carril. Para
+       \emph{reacción en apoyos internos} se usa también el 100\,\% de \textbf{dos camiones} separados al
+       menos \SI{15}{m} (entre el primer eje de uno y el último del otro, con \SI{4,3}{m} entre ejes de
+       \SI{160}{kN}) más el 100\,\% del carril, o dos tándems separados entre 8 y \SI{12}{m} más carril.
+       (AASHTO usa el 90\,\% en ese caso; la CCP-14 usa el 100\,\%.)
+ \item \textbf{3.6.2.1:} amplificación dinámica $IM=33\%$ sobre camión o tándem; \textbf{no} sobre el carril.
+ \item \textbf{3.6.1.1.2:} factor de presencia múltiple $m=1{,}20$ (1 carril), 1,00 (2), 0,85 (3), 0,65 (más de 3).
+\end{itemize}
+\end{norma}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.38,font=\small]
+  \draw[thick] (-20,0)--(20,0);
+  \fill[azul!15] (-20,0) -- (0,5) -- (20,0) -- cycle; \draw[azul,thick] (-20,0) -- (0,5) -- (20,0);
+  \draw[dashed] (0,0)--(0,5); \node[right,azul] at (2,5.1) {ordenada máxima 1,0 en la pila};
+  \foreach \x in {-20,0,20}{\draw (\x,0) -- (\x-0.6,-0.9) -- (\x+0.6,-0.9) -- cycle;}
+  \node[below] at (-20,-1) {estribo}; \node[below] at (0,-1) {pila}; \node[below] at (20,-1) {estribo};
+  \draw[{Stealth}-{Stealth}] (-20,-2.6)--(0,-2.6) node[midway,below]{\SI{20}{m}};
+  \draw[{Stealth}-{Stealth}] (0,-2.6)--(20,-2.6) node[midway,below]{\SI{20}{m}};
+  % tandems
+  \foreach \x in {0,1.2,-8,-9.2}{\draw[-{Stealth},rojo,very thick] (\x,8.5)--({\x},{5.5-abs(\x)/4});}
+  \node[rojo,font=\footnotesize,anchor=south] at (0.6,8.6) {tándem 1};
+  \node[rojo,font=\footnotesize,anchor=south] at (-8.6,8.6) {tándem 2};
+  \draw[{Stealth}-{Stealth}] (-8,10.6)--(0,10.6) node[midway,above]{\SI{8}{m}};
+\end{tikzpicture}
+\caption{Línea de influencia de la reacción en la pila de un puente de dos luces simplemente apoyadas
+(cada luz entrega su reacción a la pila). En el Ejercicio 9 gobiernan los dos tándems a \SI{8}{m} del
+Artículo 3.6.1.3.1. Ordenadas bajo los ejes: 1,00 y 0,94 (tándem 1); 0,60 y 0,54 (tándem 2).}
+\label{fig:li}
+\end{figure}
+\newpage

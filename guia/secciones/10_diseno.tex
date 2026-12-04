@@ -1,0 +1,267 @@
+% ================= 10. EJERCICIO INTEGRAL DE DISEÑO =================
+\section{Ejercicio 9 de diseño: ¿qué controla la cimentación de la pila?}
+\label{sec:diseno}
+
+\begin{enunciado}[Enunciado (ejercicio propuesto por la guía, con la estructura del trabajo final)]
+Puente de placa y viga de \textbf{dos luces de \SI{20}{m}}, vigas simplemente apoyadas y losa continua
+sobre la pila, en Medellín (espectro de la Sección~\ref{sec:espectro}, Zona 3, categoría ``otros
+puentes''). Los estribos tienen neoprenos normales y se modelan como rodillos. La pila central es un
+\textbf{pórtico de dos columnas circulares} sobre un dado con \textbf{seis pilotes}. Determine, en la
+dirección longitudinal, la carga axial máxima y mínima por pilote para Resistencia I y para Evento
+Extremo I, y diga cuál controla.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Tablero & ancho \SI{10,4}{m}; 2 carriles; losa de \SI{0,20}{m}; 4 vigas I de área \SI{0,45}{m^2}\\
+Otras cargas $DC$ & diafragmas \SI{3,0}{kN/m}; 2 barreras de \SI{5,0}{kN/m}\\
+$DW$ & carpeta de \SI{75}{mm}, $\gamma=\SI{22}{kN/m^3}$, sobre \SI{9,0}{m} de calzada\\
+Columnas & 2, $D=\SI{1,0}{m}$, altura libre $h=\SI{6,0}{m}$, $f'_c=\SI{28}{MPa}$\\
+Viga cabezal & $1{,}2\times1{,}2\times\SI{9,0}{m}$\\
+Dado & $4{,}0\ (\text{long.})\times6{,}4\ (\text{transv.})\times\SI{1,5}{m}$, en superficie\\
+Pilotes & 6, $D=\SI{0,80}{m}$, 2 filas en X a $\pm\SI{1,2}{m}$ (3 pilotes por fila a \SI{2,4}{m})\\
+Suelo & granular medio, $n_h=\SI{10}{MPa/m}$ (\SI{10000}{kN/m^3})\\
+Concreto & $\gamma_c=\SI{24}{kN/m^3}$; $E_c=4800\sqrt{f'_c}=\SI{25400}{MPa}$ (C5.4.2.4)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{enunciado}
+
+\begin{figure}[H]
+\centering
+\tdplotsetmaincoords{68}{32}
+\begin{tikzpicture}[tdplot_main_coords,scale=0.62,line join=round,font=\footnotesize]
+  % suelo
+  \fill[suelo!30] (-4,-5.5,0) -- (4,-5.5,0) -- (4,5.5,0) -- (-4,5.5,0) -- cycle;
+  % pilotes
+  \foreach \x in {-1.2,1.2}{\foreach \y in {-2.4,0,2.4}{
+     \draw[concretoosc,line width=3pt] (\x,\y,0) -- (\x,\y,-7);}}
+  % dado
+  \draw[fill=concreto!85] (-2,-3.2,0) -- (2,-3.2,0) -- (2,-3.2,1.5) -- (-2,-3.2,1.5) -- cycle;
+  \draw[fill=concreto!60] (2,-3.2,0) -- (2,3.2,0) -- (2,3.2,1.5) -- (2,-3.2,1.5) -- cycle;
+  \draw[fill=concreto!72] (-2,-3.2,1.5) -- (2,-3.2,1.5) -- (2,3.2,1.5) -- (-2,3.2,1.5) -- cycle;
+  % columnas (cilindros aproximados)
+  \foreach \y in {-2.2,2.2}{
+    \draw[fill=concreto!55] (-0.5,\y,1.5) -- (0.5,\y,1.5) -- (0.5,\y,7.5) -- (-0.5,\y,7.5) -- cycle;
+    \shade[left color=concreto!80,right color=concreto!40] (-0.5,\y,1.5) -- (0.5,\y,1.5) -- (0.5,\y,7.5) -- (-0.5,\y,7.5) -- cycle;}
+  % viga cabezal
+  \draw[fill=concreto!80] (-0.6,-4.5,7.5) -- (0.6,-4.5,7.5) -- (0.6,-4.5,8.7) -- (-0.6,-4.5,8.7) -- cycle;
+  \draw[fill=concreto!55] (0.6,-4.5,7.5) -- (0.6,4.5,7.5) -- (0.6,4.5,8.7) -- (0.6,-4.5,8.7) -- cycle;
+  \draw[fill=concreto!68] (-0.6,-4.5,8.7) -- (0.6,-4.5,8.7) -- (0.6,4.5,8.7) -- (-0.6,4.5,8.7) -- cycle;
+  % ejes
+  \draw[-{Stealth},rojo,very thick] (-5.5,0,9.8) -- (-2.0,0,9.8) node[pos=0,above]{sismo en X (longitudinal)};
+  \node[anchor=west] at (2,3.2,0.8) {dado $4{,}0\times6{,}4\times1{,}5$};
+  \node[anchor=west] at (0.6,4.5,8.1) {viga cabezal};
+  \node[anchor=west] at (1.4,2.4,-5) {6 pilotes $\phi\,0{,}80$};
+\end{tikzpicture}
+\hspace{4mm}
+\begin{tikzpicture}[scale=0.62,font=\footnotesize]
+  \draw[thick,fill=concreto!40] (-2,-3.2) rectangle (2,3.2);
+  \foreach \x/\c in {-1.2/A,1.2/B}{\foreach \y/\n in {-2.4/1,0/2,2.4/3}{
+     \draw[fill=concreto!80] (\x,\y) circle (0.4); \node at (\x,\y) {\c\n};}}
+  \draw[{Stealth}-{Stealth}] (-1.2,-3.8)--(1.2,-3.8) node[midway,below]{\SI{2,4}{m}};
+  \draw[{Stealth}-{Stealth}] (2.5,-2.4)--(2.5,0) node[midway,right]{\SI{2,4}{m}};
+  \draw[-{Stealth},thick] (-2.6,-4.6)--(-1.4,-4.6) node[right]{X};
+  \draw[dashed] (0,-3.4)--(0,3.4);
+  \node at (0,4.0) {Planta del grupo};
+\end{tikzpicture}
+\caption{Pila del Ejercicio 9 y planta del grupo de pilotes. Con sismo en X, la fila A y la fila B
+toman el par de vuelco con brazo de \SI{2,4}{m}.}
+\end{figure}
+
+\subsection*{Parte 1. Cargas permanentes}
+
+\paso{Paso 1. Carga muerta del tablero por metro}
+\[
+DC_{losa}=0{,}20(10{,}4)(24)=\SI{49,9}{kN/m},\quad DC_{vigas}=4(0{,}45)(24)=\SI{43,2}{kN/m},
+\]
+\[
+DC=49{,}9+43{,}2+3{,}0+2(5{,}0)=\SI{106,1}{kN/m},\qquad DW=0{,}075(22)(9{,}0)=\SI{14,9}{kN/m}.
+\]
+
+\paso{Paso 2. Reacción de la superestructura en la pila}
+Cada luz simplemente apoyada entrega la mitad de su carga a la pila; dos luces entregan una longitud
+tributaria de $2(20/2)=\SI{20}{m}$:
+\[
+DC_{sup}=106{,}1(20)=\SI{2122}{kN},\qquad DW_{sup}=14{,}9(20)=\SI{297}{kN}.
+\]
+
+\paso{Paso 3. Peso propio de la pila}
+\[
+W_{cab}=1{,}2(1{,}2)(9{,}0)(24)=\SI{311}{kN},\quad
+W_{col}=2\,\frac{\pi(1{,}0)^2}{4}(6{,}0)(24)=\SI{226}{kN},\quad
+W_{dado}=4{,}0(6{,}4)(1{,}5)(24)=\SI{922}{kN}.
+\]
+Carga muerta total en las cabezas de los pilotes: $DC=2122+311+226+922=\SI{3581}{kN}$.
+
+\subsection*{Parte 2. Carga viva en la pila}
+
+\paso{Paso 4. Reacción por carril (línea de influencia de la Figura~\ref{fig:li})}
+\begin{itemize}[nosep]
+ \item Un camión CC-14 con ejes de \SI{160}{kN} sobre la pila y a \SI{4,3}{m}, y el de \SI{40}{kN} a \SI{8,6}{m}:
+   $160(1{,}0)+160(0{,}785)+40(0{,}57)=\SI{317}{kN}$.
+ \item Un tándem centrado: $125(1{,}0)+125(0{,}94)=\SI{242,5}{kN}$.
+ \item Dos camiones a \SI{15}{m} (3.6.1.3.1, misma dirección): \SI{324}{kN}.
+ \item \textbf{Dos tándems a \SI{8}{m}} (3.6.1.3.1): $125(1{,}0)+125(0{,}94)+125(0{,}60)+125(0{,}54)=\SI{385}{kN}$.
+ \item Carril: $10{,}3\times(\text{área de la línea de influencia})=10{,}3\cdot\tfrac12(40)(1{,}0)=\SI{206}{kN}$.
+\end{itemize}
+Gobiernan los dos tándems: $LL+IM=385(1{,}33)+206=\SI{718}{kN}$ por carril.
+
+\paso{Paso 5. Presencia múltiple}
+Dos carriles: $2(1{,}00)(718)=\SI{1436}{kN}$. Un carril: $1{,}20(718)=\SI{862}{kN}$. Gobiernan dos carriles.
+
+\subsection*{Parte 3. Resistencia I}
+
+\paso{Paso 6. Carga total y por pilote}
+\[
+P_{u}=1{,}25(3581)+1{,}50(297)+1{,}75(1436)=4477+446+2513=\SI{7435}{kN},
+\qquad N_{u}=\frac{7435}{6}=\SI{1239}{kN}\text{ por pilote}.
+\]
+(Se considera la carga centrada en el grupo; el frenado y la excentricidad transversal de los carriles,
+que agregarían algo de momento, no se incluyen en este ejercicio.)
+
+\subsection*{Parte 4. Análisis sísmico longitudinal con ISE (2 GDL)}
+
+\paso{Paso 7. Masa de la superestructura}
+\porque con rodillos en los estribos y la losa continua, todo el tablero (las dos luces, \SI{40}{m}) se
+apoya lateralmente en la pila. A eso se suma el cabezal y la mitad de las columnas:
+\[
+W_{sup}=(106{,}1+14{,}9)(40)+311+\tfrac12(226)=4840+311+113=\SI{5263}{kN}\ \Rightarrow\ M=\frac{5263}{9{,}81}=\SI{536,5}{t}.
+\]
+La masa del dado más la otra mitad de las columnas: $M_f=(922+113)/9{,}81=\SI{105,5}{t}$ ($M_f/M=0{,}20$).
+
+\paso{Paso 8. Rigidez de la pila (dos columnas en voladizo en X)}
+\[
+I=\frac{\pi(1{,}0)^4}{64}=\SI{0,0491}{m^4},\qquad
+k=2\cdot\frac{3E_cI}{h^3}=2\cdot\frac{3(25{,}4\times10^6)(0{,}0491)}{6{,}0^3}=\SI{34630}{kN/m}.
+\]
+\paso{Paso 9. Resorte de los seis pilotes}
+\[
+I_p=\frac{\pi(0{,}8)^4}{64}=\SI{0,0201}{m^4},\quad E_cI_p=\SI{5,107e5}{kN\,m^2},\quad
+\]
+\[
+R'=\left(\frac{5{,}107\times10^5}{10\,000}\right)^{1/5}=\SI{2,20}{m},\qquad L_s=1{,}8R'=\SI{3,95}{m},
+\]
+\[
+k_{pilote}=\frac{3(5{,}107\times10^5)}{3{,}95^3}=\SI{24810}{kN/m},\qquad k_f=6(24810)=\SI{148800}{kN/m}\quad(k_f/k=4{,}3).
+\]
+
+\paso{Paso 10. Periodo con base fija (referencia)}
+$T=2\pi\sqrt{536{,}5/34630}=\SI{0,782}{s}$; $\Csm=0{,}3875/0{,}782=0{,}496g$.
+
+\paso{Paso 11. Sistema de 2 GDL}
+\[
+a=MM_f=\num{56590}\ \text{t}^2,\quad
+b=-(k_fM+kM+kM_f)=\num{-1,021e8},\quad c=k_fk=\num{5,155e9}\ \ (\text{kN, m, t}).
+\]
+\[
+\omega_1^2=\SI{51,99}{s^{-2}}\Rightarrow T_1=\SI{0,871}{s};\qquad
+\omega_2^2=\SI{1752}{s^{-2}}\Rightarrow T_2=\SI{0,150}{s}.
+\]
+La ISE alarga el primer periodo un 11\,\% (de 0,782 a 0,871 s): aquí la cimentación es solo 4,3 veces más
+rígida que la pila, mucho menos que en el ejemplo de clase.
+
+\paso{Paso 12. Modos, participación y fuerzas}
+Con $\phi_s=1$, la segunda fila da $\phi_f=(k-\omega^2M)/k$ y la primera $\phi_f=k/(k+k_f-\omega^2M_f)$;
+las dos dan lo mismo. Modo 1: $\phi_f=(34630-51{,}99\cdot536{,}5)/34630=0{,}195$.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+& Modo 1 & Modo 2\\
+\midrule
+$T_n$ (s) & 0,871 & 0,150\\
+$\Csm$ ($g$) & $0{,}3875/0{,}871=0{,}445$ & 0,600 (meseta)\\
+$\{\phi_f;\ \phi_s\}$ & $\{0{,}195;\ 1\}$ & $\{-26{,}1;\ 1\}$\\
+$\Gamma_n$ & 1,031 & $-0{,}0306$\\
+$M^*_n/(M+M_f)$ & 89\,\% & 11\,\%\\
+Fuerza en el tablero $f_s$ (kN) & \num{2412} & $-97$\\
+Fuerza en el dado $f_f$ (kN) & 92 & 496\\
+Cortante en las columnas $V_c=f_s$ (kN) & \num{2412} & $-97$\\
+Cortante a los pilotes $V_b=f_s+f_f$ (kN) & \num{2504} & 400\\
+Momento en las cabezas de los pilotes (kN·m) & \num{18159} & $-352$\\
+\bottomrule
+\end{tabular}
+\end{center}
+El momento en las cabezas de los pilotes es $f_s(h+t_{dado})+f_f\,t_{dado}/2$.
+Ejemplo de una celda: $f_s=0{,}445(9{,}81)(1{,}031)(536{,}5)(1)=\SI{2412}{kN}$. El brazo del tablero
+respecto a las cabezas de los pilotes es $h+t_{dado}=6{,}0+1{,}5=\SI{7,5}{m}$, y la fuerza del dado actúa
+en su centro, a \SI{0,75}{m}.
+
+\paso{Paso 13. Combinación SRSS y desplazamientos}
+\[
+V_c=\sqrt{2412^2+97^2}=\SI{2414}{kN},\quad M_c=V_c\,h=\SI{14480}{kN\,m}\ (\text{dos columnas}),
+\]
+\[
+V_b=\sqrt{2504^2+400^2}=\SI{2536}{kN},\qquad M_{cab}=\sqrt{18159^2+352^2}=\SI{18160}{kN\,m}.
+\]
+Desplazamientos: tablero \SI{8,6}{cm}, dado \SI{1,7}{cm}; deriva de las columnas $6{,}97/600=1{,}2\%$.
+
+\begin{norma}[Verificación $P$-$\Delta$ (4.7.4.5)]
+$\Delta=R_d\,\Delta_e$ con $R_d=1$ si $T\ge1{,}25T_S$. Aquí $1{,}25(0{,}646)=\SI{0,807}{s}<T_1=\SI{0,871}{s}$,
+así que $R_d=1$ y $\Delta=\SI{6,97}{cm}$. Debe cumplirse $\Delta P_u\le0{,}25\phi M_n$. Con una axial por
+columna de Evento Extremo I del orden de $[1{,}25(2122+311)+1{,}5(297)]/2=\SI{1743}{kN}$:
+$\Delta P_u=0{,}0697(1743)=\SI{121}{kN\,m}$, así que basta con $\phi M_n\ge\SI{486}{kN\,m}$ por columna,
+muy por debajo del momento de diseño (ver Paso 14). Cumple.
+\end{norma}
+
+\subsection*{Parte 5. Fuerzas de diseño según la norma}
+
+\paso{Paso 14. Columnas: fuerza elástica dividida por $R$}
+Pórtico con múltiples columnas, ``otros puentes'': $R=5{,}0$ (Tabla 3.10.7.1-1; 3.10.7.2 pide usar el $R$
+de la subestructura en las dos direcciones). Por columna:
+\[
+M_{u,col}=\frac{14480/2}{5{,}0}=\SI{1448}{kN\,m},\qquad V_{u,col}=\frac{2414/2}{5{,}0}=\SI{241}{kN}.
+\]
+Si se tratara cada columna como ``columna sola'' en la dirección longitudinal ($R=3$), el momento sería
+\SI{2414}{kN\,m}. Escoger el $R$ es una decisión de criterio que se debe justificar.
+
+\paso{Paso 15. Cimentación: Zona 3, $R=1{,}0$ (3.10.9.4.2)}
+Carga axial sísmica por pilote con el grupo de la planta ($x=\pm1{,}2$ m, tres pilotes por fila):
+\[
+\sum x^2=6(1{,}2)^2=\SI{8,64}{m^2},\qquad
+N_{EQ}=\frac{M_{cab}\,x}{\sum x^2}=\frac{18160(1{,}2)}{8{,}64}=\SI{2523}{kN}.
+\]
+Cortante por pilote: $2536/6=\SI{423}{kN}$.
+
+\paso{Paso 16. Evento Extremo I por pilote}
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+Caso & $P/n$ (kN) & $N_{\max}=P/n+N_{EQ}$ (kN) & $N_{\min}=P/n-N_{EQ}$ (kN)\\
+\midrule
+$1{,}25DC+1{,}50DW+0\cdot LL+EQ$ & $(4477+446)/6=820$ & \textbf{3343} & $-1703$\\
+$0{,}90DC+0{,}65DW+EQ$ & $(3223+193)/6=569$ & 3092 & $\mathbf{-1953}$\\
+$1{,}25DC+1{,}50DW+0{,}5LL+EQ$ & 940 & 3463 & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{resultado}[Conclusión del Ejercicio 9]
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+& Resistencia I & Evento Extremo I (fuerzas elásticas, $R=1$)\\
+\midrule
+Compresión máxima por pilote & \SI{1239}{kN} & \SI{3343}{kN} ($\gamma_{EQ}=0$) a \SI{3463}{kN} ($\gamma_{EQ}=0{,}5$)\\
+Tracción máxima por pilote & no hay & \SI{1953}{kN}\\
+Cortante por pilote & $\approx0$ & \SI{423}{kN}\\
+\bottomrule
+\end{tabular}
+\end{center}
+En Zona 3, con fuerzas elásticas en la cimentación, \textbf{el sismo controla} el diseño de los pilotes:
+la compresión es 2,7 veces la de Resistencia I y además aparecen tracción y cortante que Resistencia I no
+produce. Para reducir esas fuerzas el diseñador puede (a) usar las fuerzas de rotulación plástica de las
+columnas (3.10.9.4.3), que suelen ser menores que las elásticas; (b) aumentar el brazo del grupo
+(separar las filas o agregar pilotes); o (c) revisar la rigidez de la pila para mover el periodo.
+\end{resultado}
+
+\begin{ojo}[Lo que faltaría en un diseño real]
+\begin{enumerate}[nosep]
+ \item El análisis \textbf{transversal} (pórtico: $k\approx2\cdot12EI/h^3$, sin contar la flexibilidad del
+       cabezal) y la combinación 100\,\%--30\,\% de 3.10.8. En la dirección transversal el brazo del grupo
+       es de $\pm2{,}4$ m con $\sum y^2=4(2{,}4)^2=\SI{23,0}{m^2}$.
+ \item La sección fisurada de las columnas ($0{,}5I_g$), que alarga el periodo.
+ \item La capacidad geotécnica a compresión y a tracción de los pilotes, que la da el geotecnista.
+ \item El frenado, la temperatura y la excentricidad transversal de la carga viva en Resistencia I.
+\end{enumerate}
+\end{ojo}
+\newpage
