@@ -1,0 +1,2103 @@
+TRANSCRIPCIÓN 21-11 
+0:02
+Listo. A partir de este momento estamos grabando. Muy bien. Entonces, siguiendo
+0:07
+con el repaso de lo que hemos hecho, yo les entregué a ustedes una información
+0:12
+para que construyeran el modelo, ¿no?, que está en el ejercicio que vamos a
+0:17
+seguir haciendo. Les había entregado
+0:21
+el terremoto en esa información, información de la clase que yo lo cuelgo
+0:28
+todo acá. Mirar, aquí
+0:34
+yo les había entregado creo que este archivo que dice SP14 100
+0:40
+SPS. SPS samples per secondas por segundo. Es la manera como se
+0:47
+etiquetan los registros de terremotos en cualquier lugar. Eso hace referencia a
+0:52
+que cada segundo se toman 100 muestras. es la recolección digital del aparato,
+0:57
+el acelerómetro que mide cosas y y graba en alguna computadora.
+1:03
+Y eso es así de práctico porque si le sacan el inverso a 100 les da punto01.
+1:08
+Lo que quiere decir que los datos en ese archivo, se los voy a mostrar en un
+1:11
+segundo, están cada 0.01 segundos. Es esto, algo como esto. Este es el
+1:18
+terremoto que está en la presentación que yo les compartí, el terremoto con el
+1:23
+que se hizo el análisis, con el que hice el análisis para este puente,
+1:29
+el terremoto, este que está aquí, miren el la escala
+1:34
+de aceleración más.3, la misma gráfica.
+1:39
+Y si a este terremoto yo le saco el espectro, pues esa línea
+1:44
+azul. Pero antes déjenme terminar de concretar.
+1:47
+Les había entregado el terremoto que es este y también les estoy entregando. Lo
+1:52
+colgué hoy. Ah, perdón, al revés la cosa. Yo les
+1:56
+había entregado el espectro. Yo les había entregado el espectro.
+2:01
+Ahora les entregué el terremoto. Ahí están las dos cosas. Es el resumen.
+2:06
+Este es el terremoto. Sí. Este es el terremoto. El terremoto no una sola
+2:11
+columna de datos, datos de aceleración que indican que hay lecturas cada punto
+2:18
+01 segundos, o sea, el inverso de 100 samples per second.
+2:23
+Y este es el espectro que tiene dos columnas de periodo de vibración y
+2:27
+aceleración. Ese espectro pues yo lo tengo acá dibujado.
+2:32
+Aquí tengo dibujado lo mismo que está en en
+2:36
+la presentación y vamos a volver allá. Entonces tienen todo para hacer este
+2:39
+ejercicio para replicarlo porque lo van a necesitar.
+2:42
+Lo van a necesitar para el trabajo final.
+2:46
+El trabajo final, para que se vayan haciendo una idea, consiste en lo
+2:49
+siguiente. Ustedes van a determinar la fuerza
+2:54
+máxima en la base de la subestructura o la cimentación. Ya veremos dónde.
+3:01
+Por dos estados de carga. Uno carga vertical, que será streng one o
+3:07
+resistencia uno, y el otro por sismo. Y si lo hacen bien, aprenderán algo
+3:14
+superútil de la práctica de diseño de puentes. Superútil, ¿no? Estoy hablando
+3:19
+de nuevo carga vertical, reacción vertical en la base de la columna o en
+3:24
+la cabeza de los pilotes. Suponiendo que que esto sea
+3:31
+hoy estamos a 21 de noviembre, suponiendo que esto sea algo así como
+3:44
+el proyecto que yo les voy a entregar va a ser algo así, trabajo final, pues, o
+3:49
+como lo quieran llamar. Aquí va a estar un neopreno, otro neopreno.
+3:54
+Aquí va a estar un sistema de pórticos, por ejemplo.
+3:59
+¿Por qué? Porque pues no siempre las cosas se resuelven con la misma
+4:02
+cimentación. Ustedes ven diferentes tipos de apoyos en en los puentes y aquí
+4:07
+en este particular pues que vamos a usar es con un sistema de pórticos, o sea,
+4:10
+esto que estoy pintando aquí como una columna es un par de columnas, por
+4:14
+ejemplo, un pórtico que apoya el puente allí.
+4:18
+Y vamos a a determinar el proyecto
+4:24
+consistirá en que ustedes determinen la reacción máxima,
+4:30
+sea en esa columna o en o en los pilotes. Vamos a considerar pilotes
+4:37
+de dos estados de carga. Uno strend one o resistencia resistencia uno y el
+4:46
+otro extreme extreme son dos estados de carga. Está en la tabla
+4:52
+stream asociado al al terremoto que creo que es stream one. No hay pérdida. Hay
+4:57
+dos stream. Uno es colisión de un vehículo, el otro es el terremoto. El
+5:00
+terremoto. Y y vamos a determinar cuál es mayor de los
+5:06
+dos estados de carga. Esto tiene unas combinaciones de carga.
+5:10
+Y vamos a comparar. ¿Ustedes cuál creen que es mayor?
+5:15
+Si me han entendido la pregunta. ¿A qué va? ¿A qué voy con todo esto? ¿Qué
+5:18
+controla el diseño de de un puente? ¿Qué controla el diseño de un puente? ¿Qué
+5:24
+controla? Bueno, está clara el proyecto. Creo que
+5:32
+ya se los expliqué. Lo otro es escribirles ahí una la geometría del
+5:37
+puente y lo demás. Pero está ya escrito.
+5:43
+¿Tienen preguntas de eso? ¿Está claro o o piensan que está muy general? Lo
+5:50
+vuelvo y les digo, lo que me falta entregarles es la geometría
+5:54
+del trabajo final del puente. ¿Cómo lo vamos a seleccionar? Si vamos a
+5:58
+seleccionar las mismas tipologías que teníamos, ¿no? Cada uno con su su luz de
+6:03
+puente y las columnas. Pero por lo demás el concepto es ese, que ustedes estimen
+6:10
+la primera parte de Strend One es una combinación de cargas verticales,
+6:13
+básicamente carga muerta y carga viva, siendo muerta pues el peso propio o la
+6:19
+carpeta o las barreras y carga vida en los vehículos. Y
+6:24
+segundo, y segundo, el sismo, que es lo que
+6:29
+estamos abordando en este capítulo del del curso. Bien, ahora ustedes tienen
+6:34
+claro que ahí hay carga axial debida al sismo, ¿no? Por si las dudas.
+6:41
+¿Tienen claro o no tienen claro? Hay una carga axial. Cuando esto se mueve
+6:45
+lateralmente a la cimentación van cargas axiales. ¿Sí o no? Sí, lo ven o no lo
+6:51
+ven Sí, profe.
+6:55
+Bueno, bien.
+6:59
+Entonces, sigamos con este ejemplo. Voy a a a terminar el repaso acá de lo
+7:06
+que habíamos visto la clase pasada,
+7:13
+en el que vamos a convertir el sistema de un puente a un sistema de dos grados
+7:18
+de libertad, no de uno. Uno es el primer paso, suponiendo que la cimentación es
+7:24
+rígida, o sea, que estuviera en roca el el puente. Pero el código exige que
+7:29
+ustedes consideren interacción suelo estructura. Se los
+7:34
+dice en otros términos. Les dice, consideren su modelo
+7:38
+la representación del suelo. ¿Sí o no? Por ahí más o menos algo dice. Lo que se
+7:44
+hace en la práctica es meter un resorte o un grupo de resortes o muchos resortes
+7:49
+o un entorno, pues si es un un programa con otras versatilidades,
+7:56
+una malla. que representa la rigidez del suelo. Ese
+8:00
+es el resorte que está aquí representado y que venimos hablando.
+8:03
+Y esto en en términos manuales, el lo que quiero que ustedes hagan
+8:09
+manual, además de hacerlo con el con el programa de elementos finitos, es este
+8:14
+cálculo de este sistema dinámico. Este sistema dinámico
+8:18
+es dos grados de libertad, uno para la superestructura y otro para la
+8:23
+cimentación. siendo la cimentación, el punto físico
+8:28
+donde se conecta la columna, la base de la columna o los pilotes con el suelo.
+8:35
+Eso es la cimentación. Cimentación es es toda esa interacción. Por eso el resorte
+8:39
+que que uno estima para representar esa cimentación no es un resorte
+8:44
+exclusivamente función del concreto del pilote, por ejemplo, sino que es un
+8:50
+resorte que depende del pilote, del concreto, de la geometría del pilote, si
+8:54
+es de concreto, pues y el suelo circundante, por eso se llama
+8:58
+interacción suelo, estructura. No es lo mismo que ese pilote esté apoyado en
+9:02
+barro o que esté apoyado en una roca competente. Claramente tiene una rigidez
+9:08
+diferente. Y la cimentación tiene también una masa porque como ya deja uno
+9:12
+de considerar que la base del puente, la base de la columna del puente o de las
+9:17
+columnas del puente está fija, esa masa que está concentrada y a nivel del dado
+9:23
+se mueve y genera fuerzas sísmicas. Entonces aparece un segundo grado de
+9:27
+libertad. Hay dos grados de libertad en este sistema dinámico, uno y dos. Y lo
+9:32
+que está en esta presentación, que vamos a seguir eh avanzando con esto, es cómo
+9:36
+se hace esto en la versión más sofisticada, si se quiere llamar.
+9:42
+Ustedes pueden aprender a hacerlo en este curso si lo quieren. Yo no tengo
+9:46
+esa expectativa, tengo una expectativa superior, que es que ustedes aprendan a
+9:51
+hacer el cálculo manual. Bien, entonces lo que veníamos viendo es
+9:59
+que esa hay alguna pregunta más del modelo o alguien tiene más preguntas del
+10:05
+modelo hicieron el modelo o están dejando eso para el trabajo final porque
+10:11
+necesita ir haciendo el modelo de este, por ejemplo, para comparar con los
+10:15
+resultados que están allí y que ustedes vayan entendiendo cosas.
+10:23
+Bueno, en este modelo, en esta simplificación de puente, la decisión
+10:29
+que tomé como diseñador de puentes es que a pesar de que hay alguna rigidez
+10:35
+aquí en los apoyo a través del no freno conectado a las silletas,
+10:39
+si bien no es esta otra condición, es otro puente,
+10:46
+pues cada puente es un una estructura, una configuración, como tenga que ser.
+10:52
+Si bien no es esto en donde pues hay dos columnas, sino que el
+10:57
+modelo que venimos trabajando es esto, donde hay solo una columna, en la
+11:01
+decisión de criterio de ingeniero, digo, yo no le voy a dar responsabilidad
+11:06
+como sistema lateral sísmico a lo que haya en los apoyos. Ahí hay un neopreno
+11:11
+que le va a pasar cargas a la silleta y algo va a [ __ ] cuando esto intente
+11:15
+moverse lateralmente, algo de fuerza, pero una manera simplista, conservadora,
+11:21
+es decir, hay mucha complejidad en esas suposiciones de cuánto va a [ __ ] ¿no?
+11:27
+En el sentido de que si va a [ __ ] es a través del neopreno, pero el neopreno
+11:31
+que está allí tiene una un desplazamiento limitado. En general, un
+11:36
+preno no se pone ahí para cargas sísmicas,
+11:39
+eso se hace para apoyos más especializados. Los prenos, los
+11:43
+normalitos que son calcho caucho vulcanizado con unas placas intermedias
+11:49
+como estos. Buscarlos aquí. Preno. Preno. Preno. Vamos a ver cómo qué sale
+11:57
+acá. En general un freno para ah neoppreno de
+12:03
+puente pollo, algo así. Estos neoprenos que ustedes
+12:09
+ven en general, estos esto luce aparentemente como un caucho. En esencia
+12:16
+es caucho, caucho vulcanizado con un tratamiento especial que les da unas
+12:20
+propiedades de formabilidad importantes. Y dentro tiene unas
+12:25
+platinas, aunque ustedes no las vean, aquí se ve tal vez más representado. Ahí
+12:30
+está el neopreno. Ese nopreno al que me refiero, el de los puentes de de placa,
+12:35
+que no es el tipo de apoyo más especializado como como un bening pot o
+12:39
+como un como un aislador, es otra cosa. Eso es otro comportamiento. Es el
+12:46
+neopreno normal que ustedes ven regularmente en un puente de 30 m o
+12:50
+menos, incluso hasta de 70 m. Un puente es un nupreno que es solo el caucho.
+12:57
+Lateralmente tiene una capacidad, mírenlo aquí. un movimiento horizontal.
+13:02
+Esos neuprenos se colocan, se suministran en los puentes para el
+13:05
+efecto térmico, para que esto se dilate, se contraiga, no empujan los estribos,
+13:09
+no genere fisuras y el puente se mantenga en condiciones de durabilidad.
+13:16
+Pero cuando viene el sismo, ese neopreno engrana movimiento y ese neopreno induce
+13:21
+flexibilidad porque el neopreno es un un elemento que está allí.
+13:26
+Entonces, en la discusión de lo que estamos hablando para este modelo que
+13:30
+hemos construido, una decisión es decir, yo sé que el neopreno va a transmitir
+13:36
+algo a este apoyo cuando se distorsione, pues porque la viga va a distorsionar en
+13:42
+una forma similar a F. tal vez ese neuropreno ni le va a llevar carga, pero
+13:46
+no voy a contar con esa contribución y eso en general es una buena decisión o
+13:52
+razonable, pues porque el noeno no está para eso. El neopreno no fue esos
+13:57
+noprenos no están diseñados para resistir sismo.
+14:03
+Entonces, pues uno de manera simplista no le da esa responsabilidad.
+14:07
+Hay gente que piensa diferente y dice, "No, yo incluyo la flexibilidad del
+14:12
+modelo en mi modelo, la la flexibilidad del
+14:16
+neoprenio en mi modelo." Sí. Entonces, en lugar de poner unos rollers aquí para
+14:23
+que toda la carga sísmica vaya a la pila central, en el caso de este puente,
+14:27
+ponen el resorte del del meopremio. Sí. Entonces, coge carga sísmica. Eso,
+14:36
+eso es otra opinión. Lo cierto es que si uno va a hacer eso,
+14:40
+en mi opinión, les recomiendo que verifiquen si eso es
+14:44
+válido. ¿En qué sentido? que cuando hagan el cálculo del puente y estimen
+14:48
+cuál es el desplazamiento lateral, llegan a la conclusión de que
+14:54
+ese neopreno es capaz de resistir ese desplazamiento lateral, porque si no lo
+14:58
+es, se va a reventar y entonces no es válido suponer que va a [ __ ]
+15:04
+carrera. Es un proceso mentalativo en todas estas decisiones de cómo modelar.
+15:10
+No hay una única posición, ¿no? Esto va en gusto, esto va
+15:15
+en opiniones y ahí se sienten ustedes un rato con el con el diseñador estructural
+15:20
+de la revisión a cada uno a tener opiniones distintas. Pero bueno, lo que
+15:25
+sí es verdad y y no es y está más allá de opiniones es que esto es un sistema
+15:30
+en general de dos grados de libertad porque la cimentación es flexible en
+15:34
+general, quiere decir que hay interacción sobre la estructura, que la
+15:37
+base de la pila no es rígida o o fija, perdón, como a menudo se supone en el
+15:43
+diseño de un de un edificio y ustedes terminan con por lo menos un sistema de
+15:48
+dos grados de libertad. Lo que habíamos hecho la clase pasada
+15:53
+era este cal, entendiendo que que el modelo que estamos
+15:59
+usando para este ejemplo es esto. Todo esto tiene una masa, una sección de la
+16:03
+viga, un pedacito de losa. Esto es un en la costa dirían esto es un parapeto
+16:10
+ahí, pues una un invento ahí simplificado de modelo. Cuando hagamos
+16:15
+el el trabajo, vamos a hacer el el puente completo, ¿no? una columna y un
+16:20
+pedacito de de puente, digamos, de superestructura, pero es suficiente para
+16:25
+para hacer el ejercicio. Esa viga y esa losa tienen esas
+16:30
+dimensiones. Estimo un peso de la superestructura y asimismo estimo la
+16:36
+rigidez. ¿Y por qué la rigidez? La rigidez de qué cosa? ¿Qué tiene rigidez
+16:41
+en ese en ese puente? ¿Qué es lo que en función de la suposición de de diseño?
+16:48
+¿A qué le estamos dando la responsabilidad
+16:50
+en ese puente lateral, sísmica? ¿A qué cosa?
+16:58
+¿Qué elemento le estamos dando la responsabilidad sísmica?
+17:02
+Lo acabo de decir varias veces, estoy esperando solo confirmar que usted es
+17:07
+a la pila. A la columna. Bien.
+17:12
+Entonces necesito por el hecho de que todo en ingeniería
+17:19
+sísmica depende de ¿qué? Del periodo de vibración. Ese es el
+17:24
+parámetro. El parámetro. Bueno, ya no tengo aquí la
+17:28
+fórmula, pero creo que ustedes se acuerdan. Aquí está.
+17:32
+Solía estar aquí, no se se perdió la fórmula, pero saben de qué les hablo. El
+17:38
+periodo de vibración de una estructura que es el parámetro fundamental en
+17:42
+análisis sísmico, es algo de este estilo. 2 pi raíz de la masa entre la
+17:49
+rigidez. Y estos dos parámetros masa y rigidez
+17:54
+son bastante entendibles, bastante acotados,
+17:58
+pero hay que calcularlos con cuidado. Para esta condición de apoyo, lo que
+18:03
+habíamos dicho es si esto está envoladizo,
+18:06
+¿no? Si esto está envoladizo, que no es este dibujo de la formada, sino que en
+18:11
+voladizo la rotación es diferente de cero, entonces utilizamos 3i sobre h³.
+18:16
+Eso es la rigidez de una pila lateral. Y si esto limitado a la rotación
+18:22
+parcialmente, por ejemplo, esto que intenté, si lo
+18:26
+recuerdan, lo que traté de mencionar en en la clase fue que este puente se
+18:31
+construye así. Cada viga que llega aquí tiene su neopreno. Hay una carga axial,
+18:35
+una restricción que no deja girar la cabeza
+18:39
+de esta pila libremente y es posible que se llegue a aparecer más a un 12. Cuando
+18:46
+tengo una columna doblemente empotrada, la rigidez es 12i sobre h³.
+18:52
+Y para todo lo demás, un valor en en la mitad.
+18:57
+De esos valores en la mitad, ¿dónde lo sacan? Pues de un modelo de elementos
+19:00
+finitos en donde conectan todos los elementos y llegan a la conclusión de
+19:04
+que según el resultado parece ser que hay una rigidez entre 3 y 12 o que es
+19:09
+que ese número equivalente sería siete o que ese número equivalente sería seis.
+19:13
+Pero para todo lo demás hacemos suposiciones a mano y las suposiciones o
+19:18
+son un tres o un 12 en general. Esos son los dos espectros de comparación.
+19:24
+Y en este puente lo que estamos haciendo en esta suposición es un tres, que es
+19:30
+este número acá. La rigidez lateral de la fila es un tres. Y cuando calculo el
+19:35
+periodo de vibración, producto de sacarle la raíz cuadrada a la masa, la
+19:41
+masa total, en este ejemplo es la masa de la superestructura más una porción de
+19:46
+la pila, porque la pila tiene masa. Y cuando este sistema esté vibrando
+19:53
+sísmicamente, hay una porción
+19:58
+de la masa de la pila que se engrana o se excita sísmicamente. ¿Cuánto?
+20:05
+Lo que les había dicho es y el ejemplo, el experimento que les mostré de una
+20:09
+clase que yo hago es que la masa equivalente de una viga en voladizo,
+20:15
+refiriéndome a la columna, estoy utilizando la palabra viga para hablarle
+20:19
+la columna, porque en ese comportamiento lateral, lo que llamamos columna, y en
+20:23
+efecto es una columna, se comporta como una viga para efectos de rigidez.
+20:28
+Lateralmente hablando, esa columna
+20:32
+envoladizo que es una viga, ¿vale? Básicamente
+20:36
+tiene una masa equivalente en el experimento aquel, si lo recuerdan, del
+20:39
+orden del 40%. Con eso daba el experimento. Cuando les comparé
+20:45
+en la fórmula más especializada de de de los libros de de dinámica estructural
+20:51
+dice que del orden de punto 25.30. Bueno, por ahí está el número.
+20:56
+Lo que yo usé para este cálculo, si lo ven, fue la mitad de la pila.
+21:03
+No es un número exacto, no. Yo no estoy vendiéndoles una metodología exacta. Yo
+21:08
+les estoy tratando de convencer de lo útil que es una
+21:14
+metodología razonable, pragmática, con buen criterio. Para lo exacto, pues hay
+21:20
+cursos más especializados, pero en la práctica y su diseño
+21:23
+estructural necesitan es lo razonable, lo exacto. Pocas veces lo van a tener a
+21:28
+la mano y si lo tuvieran no tienen el tiempo
+21:32
+para usarlo. en la ingeniería práctica en la
+21:38
+realidad. Entonces, cuando calculo una masa equivalente, que es toda el 100% de
+21:43
+la masa de la superestructura, porque eso se mueve como un cuerpo rigido ahí
+21:47
+arriba, ¿no? El tablero, y le pongo una porción de la masa y
+21:53
+calculo el módulo de elasticidad y calculo la rigidez de la pila y entro
+21:58
+aquí con esta fórmula. Me da un periodo de vibración calculado a mano. Ese es
+22:01
+punto 85. punto 85 que cuando comparo con este
+22:06
+modelo si volvemos a volver a la versión
+22:12
+estas en esta cosita. Voy a mostrarlo aquí
+22:17
+este es el modelo que que tenemos acá y voy a mostrar el primer modo de
+22:22
+vibración. en vibraciones así pues como ustedes se lo imaginen, uno por ahí
+22:30
+y lo que hay en los códigos de tanto de edificios como de puentes en
+22:36
+general a través del concepto de la fuerza horizontal equivalente está
+22:40
+basado en este modo, en estimar el primer modo de alguna manera en el
+22:44
+código de edificios en la NSR10 hay una fórmula empírica, sea un sistema
+22:49
+depórtico, sea un sistema de muros y ustedes calculan cuánto es el periodo. y
+22:53
+con ese periodo estiman una aceleración del espectro. Sí. Así que este primer
+22:58
+periodo debe ser algo importante. ¿Cómo uno sabe que el primer periodo es algo
+23:03
+importante? No es solo importante por ser el número uno, sino por ser el
+23:08
+fundamental. ¿Qué significa que sea el fundamental?
+23:12
+En los programas este tipo de información está reportada así,
+23:16
+por un aspecto que se llama masa masa modal. masa modal. Masa modal
+23:24
+enap es esta columna. Estoy hablando de la dirección X, que es la dirección
+23:28
+lateral del puente en la que estamos haciendo la dirección horizda derecha en
+23:34
+la que estamos haciendo el análisis. Y esta columna dice dice quién es quién
+23:40
+en términos de importancia de modo. El que tenga el número más alto en esa
+23:45
+columna de la dirección X, que es la que estamos interesados, no en la Y ni en la
+23:49
+Z. Miren que la y son ceros porque el análisis no lo corríen y, pero aquí dice
+23:53
+que el primer modo, que es el número uno y no siempre es el número uno, pero a
+23:57
+menudo es de los primeros. El número es solo un número que se abusa cuando
+24:03
+resuelve su sistema de autovalores y autovectores. Aquí está diciendo, el
+24:07
+modo número uno tiene el 97% de la masa. Luego ustedes pueden imaginarse que es
+24:13
+el modo fundamental y cuando lo miran, pues definitivamente no había mucho que
+24:17
+inventárselo. Esto es casi que una masa, una masa por allí arriba concentrada
+24:22
+para la dirección lateral no hay mucho más. Y en general esos son los puentes
+24:26
+de placa vida en general, un sistema casi que de un grado de libertad. Miren
+24:31
+que les estoy diciendo, les estoy en tres líneas diciéndole,
+24:36
+esto es muy bien representado como un sistema de un grado de libertad, pero
+24:42
+solo porque hasta allí estoy diciendo que la columna está fije, está en roca,
+24:46
+lo cual en general no es cierto. una suposición para hacer un primer cálculo
+24:52
+y el modelo valida esa eso que les estoy diciendo que se comporta con el 97% de
+25:01
+la masa activada en ese modo número uno. Luego ese primer modo es fundamental.
+25:06
+El periodo de vibración es pun83 y a mano da85. O sea, ahí estamos
+25:15
+mejor no podríamos estar. Ustedes pueden preguntarse, ¿por qué esos dos números
+25:19
+no son idénticos? Y pues afinan, ecualizan la masa. De
+25:27
+pronto le puse mucho, ¿no? No le puse mucho masa, le puse la
+25:34
+mitad, debería ser el la tercera parte. También noten aquí que hay una
+25:41
+físicamente en el modelo. Estoy tratando de representar que la columna termina
+25:46
+aquí. y y y físicamente arriba está el puente.
+25:52
+Entonces, la rigidez de la columna si viene
+25:58
+está asociada a su altura, pues noten que
+26:02
+que hay una cosa particular ahí, o sea, la viga esta no está no está justo a ras
+26:07
+de la cabeza de la columna. Y esos detallitos pues causan pequeñas
+26:11
+diferencias, pero para la diferencia que tenemos creo
+26:16
+que que es suficiente. Punto 85, lo calculamos a
+26:20
+mano. 85. Lo que ustedes hacen en un análisis
+26:25
+sísmico con con de oficina para entregar un reporte para diseño es seguramente
+26:31
+algo como esto. Miren, ustedes definen, perdón,
+26:36
+ustedes definen un espectro. Ese espectro lo sacan el código, es algo es
+26:41
+algo así. Entonces van a la a la tabla del código,
+26:46
+en este caso de puentes, y todos esos numeritos que están allí los buscan con
+26:50
+cuidado según la zona donde estén y construyen esa línea. Ese espectro es
+26:55
+este mismo que tengo acá dibujado y es este que al programa, a este modelo, yo
+27:01
+ya le dije, le introduje a través de de la opción que tiene este
+27:07
+programa que se llama response spectrum. Entonces, ahí hay una
+27:12
+función que le puse CCP14, que es uno de los puentes que diseñamos
+27:17
+para Medellín, el espectro, creo que es el espectro de ahí al frente
+27:21
+de la universidad, de la facultad y así luce el espectrum. Ustedes saben
+27:30
+seguir ese tipo de procedimientos es similar a los de la NSR.
+27:34
+Buscar el lugar, mirar el tipo de suelo. Un geotecnista les clasifica el suelo,
+27:39
+¿no? Según el la velocidad de corte y demás. Y ustedes construyen el espectro.
+27:44
+Y eso que llamamos el espectro, así sin apellido, en términos de ingeniería, es
+27:50
+el espectro de aceleración, porque hay dos espectros más. No sé si lo han visto
+27:56
+en sus clases de ingeniería sísmica o dinámica estructural. ¿Cuáles son los
+28:00
+otros dos espectros que hay en ingeniería cívica?
+28:10
+¿Nadie sabe el de umbral de daño?
+28:14
+Bueno, pero en términos de parámetro, sí, yo estoy hablando de aceleración.
+28:18
+Umbral de daño es claramente otro aspecto, pero en en la clasificación a
+28:22
+la que estoy tratando de referirme, además de aceleración, hay un espectro
+28:26
+de velocidad y otro de Si van a la NSR10 lo van a encontrar
+28:34
+fácil. un espectro de desplazamiento.
+28:39
+Esos espectros están definidos por la ingeniería sísmica,
+28:45
+Newmar y un montón de de investigadores
+28:51
+hace muchísimos años acotaron el problema de análisis sísmico
+28:57
+para todos nosotros. Dijeron, "Vea, hágala así, es simple, piense en
+29:01
+términos de espectro." Ya hay el espectro de aceleración, el de
+29:05
+velocidad y el de desplazamiento con el que diseñamos de manera estandarizada en
+29:11
+nuestros códigos es el de aceleración.
+29:16
+Todo porque el espectro de aceleración es una
+29:21
+gráfica, estoy mostrando la NSR10 como esta, a la que ustedes entran con el
+29:26
+periodo de vibración de su estructura y sacan una aceleración. Por eso se llama
+29:30
+espectro de aceleración. Y esa aceleración la multiplican por la
+29:34
+masa de la estructura y ya les da la fuerza. Esa es la conveniencia de de
+29:39
+trabajar así con el espectro de aceleración. Es razonable, es útil,
+29:43
+opera porque ustedes estiman la fuerza, representan el sismo como una fuerza y
+29:48
+como ya la tienen en el lenguaje de fuerza el sismo, entonces la combinan
+29:52
+con otros estados de carga que ya estaban en términas.
+29:57
+Eso es muy conveniente y opera muy bien, funciona,
+30:01
+pero no en vano la gente ha estudiado los otros espectros de aquí creo que
+30:06
+mostré justo el de umbral de daño, no sé si algo así,
+30:10
+pero en general estoy hablando de los tres, aceleración, velocidad y
+30:13
+desplazamiento. Es que lo encuentro aquí a la mano y se los muestro o por lo
+30:17
+menos si ustedes saben de que estoy hablando. Estoy muy abajo.
+30:22
+Un segundo. Ahora me pasé.
+30:31
+Ah, bueno, ustedes saben de que Ah, ya. Aquí sí voy a llegar. Mírenlo. Acá hay
+30:37
+un primer espectro que es el de aceleración, es este. Luego una espectro
+30:42
+de velocidad y luego un espectro de desplazamiento. Y ellos, esos otros dos
+30:46
+espectros no están en la norma por nada.
+30:50
+están porque son valiosos, solo que no los usamos. Desde lo práctico, el diseño
+30:55
+práctico de inginería sísmica, todo lo hacemos con el espectro de
+30:59
+aceleraciones, porque aceleración multiplicaba por más
+31:03
+una fuerza. Pero a la luz de otras metodologías de
+31:07
+diseño como el diseño por desempeño o diseño por desplazamiento, ya se
+31:11
+imaginarán ustedes cuál es el espectro que usan. Ya no usan el de aceleración,
+31:15
+sino el de desplazamiento, pero eso no está realmente estandarizado en nuestros
+31:20
+códigos, así que es más opcional y para usar cosas.
+31:25
+En este ejemplo, así como introduje el espectro en el en
+31:31
+el modelo, también introduje el terremoto, que es
+31:36
+este. Eso si ustedes creo que también saben
+31:39
+hacerlo. dice, "Mira, aquí le voy a meter un time history,
+31:43
+que es esto, y le definen, por ejemplo, entre otras
+31:49
+cosas, además de la dirección, en esta casilla ustedes le definen cada cuánto
+31:55
+están los datos. En este, en este caso, como les dije, 100 muestras por segundo
+32:00
+o 100 SPS o 100 samples per second, 100 samples per second,
+32:06
+significa que el delta 3.01 segundos y ahí está el terremoto. Entonces, uno ya
+32:10
+se lo introdujo al al modelo. Luego necesita uno decir el programa,
+32:15
+¿ahora qué hago con ese terremoto? ¿no? Así como con el aspecto y lo que uno le
+32:20
+dice en ambos casos es pues considérelo para
+32:25
+un análisis la dirección X que es la que estamos estudiando. Aquí está la
+32:30
+dirección X y le digo que ese terremoto es
+32:35
+aceleración. Le podía decir que es otra cosa también un desplazamiento,
+32:40
+pero ese es un terremoto medido en aceleraciones
+32:44
+en la dirección U1, que es la dirección X. por defecto el modelo y multiplico
+32:50
+por 9.81 porque estos valores que yo les entregué están en unidades de G de gato
+32:57
+de aceleración de la gravedad. Entonces, para convertirlos a unidades,
+33:04
+¿qué puedo operar? Pues tiene que estar en este caso el si miran en la parte
+33:08
+derecha de la pantalla, la fuerza está en Newton, luego la aceleración está en
+33:13
+metros por segundo cuadrado. Por eso multiplico por el valor de la gravedad
+33:18
+en esas unidades. Y ahí ya le dije al programa con esa
+33:23
+función de terremoto que le entregué, entienda que le voy a aplicar el
+33:27
+terremoto a este modelo en la dirección X.
+33:30
+Y lo que hace los programas es que en todos los grados de libertad
+33:36
+que encuentren fijos en la dirección X le introduce ese terremoto. Eso es lo
+33:44
+que sucede internamente de forma matemática.
+33:49
+Esta columna es la única fijación o la única restricción lateral que tiene el
+33:54
+modelo. Entonces allí va a aplicar salvo esa precisión.
+34:00
+Creo que ustedes ni lo notan, pues, pero es así. Y en la otra definición del
+34:06
+modelo function response spectrum,
+34:10
+ah, ya se les había mostrado. Este es la función del espectro, pero con esa
+34:15
+función de espectro, esa grafiquita no más, necesito definir un estado de carga
+34:20
+que se llama espectral, del tipo response spectrum.
+34:25
+Nuevamente le digo, tome ese espectro que es esta función, multiplíquelo por
+34:30
+9.81 81 porque cada valor que sale de aceleración estaba en unidades de G,
+34:35
+pero yo necesito operar en unidades de metro por segundo cuadrado.
+34:40
+Es más, si yo si yo cambiara estas unidades, por ejemplo, a a Kips o a una
+34:46
+de esas unidades raras del de los ingleses
+34:51
+y vuelvo a mostrar esto, esta constante de la gravedad pues ya me la actualiza
+34:55
+el programa internamente. están en pulgadas por por segundo
+34:59
+cuadrado. ¿Qué es lo que vale la gravedad en esas unidades? Y imponga ese
+35:06
+espectro en la dirección U1. Entonces, nuevamente hay una claridad
+35:11
+y particularmente ustedes tienen que especificar cuál es el amortiguamiento.
+35:20
+Eso es relevante porque
+35:25
+la manera como el programa calcula internamente fuerzas es a través del
+35:28
+desplazamiento que estiman de ese aspecto y ahí aparece en ese cálculo
+35:34
+cuánto es el amorteamiento en la estructura.
+35:37
+Bueno, hay que ponerle 5% es el número que está estandarizado.
+35:42
+Y bien, ahí están los dos análisis. Están los el análisis por el método
+35:48
+o o ahí están definidos, por lo menos el análisis por el método de Time History
+35:52
+cronológico, que no es el que se usa en general en un diseño, que se puede usar,
+35:57
+está permitido por la norma y está el análisis que si es el
+36:02
+estandarizado de un diseño sísmico, que es a través de un espectro.
+36:08
+Esos dos propiedades son estas, es la misma gráfica. Miren, este es el
+36:12
+terremoto que yo le estoy introduciendo al al programa.
+36:16
+El terremoto. Aquí vamos a repasar. Voy a a calcular unas
+36:24
+a calcular el máximo del terremoto.
+36:29
+Me dice que el máximo es punto 27. Estoy solamente calculando en lado está punto
+36:34
+27. y que sucede en en este instante. Entonces, solo para efectos gráficos en
+36:40
+el terremoto, que es la representación en términos de
+36:46
+aceleraciones de cómo se mueve el suelo, que soporta el puente, eh, es eso. Y hay
+36:54
+entre otras cosas una propiedad muy importante. Solo solo dibujemos esta
+37:01
+que es la siguiente. Y ustedes deberían decirme qué estoy
+37:05
+dibujando allí. Acaban de ver el máximo ahí que lo puse
+37:09
+como marcado en el terremoto y lo hice así. Levanté sus ojos con la intención
+37:14
+de que de que me siga más en la Esto es el terremoto
+37:20
+y este esta bolita, ¿qué representa? Tienen que saberlo y recordarlo y
+37:27
+entenderlo porque esa es la la representación física. ¿Qué es esa
+37:33
+bolita? Ese valor de aceleración que estoy a punto de darle un nombre, ¿qué
+37:37
+nombre debería ponerle? PGA.
+37:41
+El PGA. Esa es la máxima aceleración. La máxima aceleración que experimenta el
+37:47
+suelo con el terremoto de diseño. PGA, Pit Ground acceleration. Entonces, aquí
+37:52
+debería colocarle PGA. ¿Qué relevancia tiene eso? Bueno, todas
+37:57
+las que quieran en ingeniería sismic, todos nuestros códigos actuales de
+38:03
+Colombia, por lo menos, y muchos de Estados Unidos, aunque ya han migrado
+38:07
+mucho a al diseño por desplazamiento, están basados en el método de la fuerza.
+38:12
+El método de la fuerza es calcular aceleraciones de un espectro de
+38:16
+aceleración, multiplicar por la masa y obtener fuer fuerzas. Eso le llaman
+38:20
+método de la fuerza. y todo ese lenguaje, todas las
+38:24
+definiciones de ese método aparece recurrentemente el concepto de
+38:30
+PGA. Le damos todo una relevancia durante años.
+38:36
+Ya hace muchos años muchos investigadores se dieron cuenta de que
+38:40
+eso no es tan representativo, que la aceleración está bien, que Newton tenía
+38:46
+razón, fuerza igual a masa por aceleración, pero que eso no representa
+38:51
+de manera razonable o que podría representarse de mejor
+38:57
+manera el comportamiento sísmico de nuestras estructuras, mirando el
+39:01
+desplazamiento. Y hasta ahí les dejo el comentario que
+39:05
+les he hecho varias veces, porque este curso no cubre todo eso más
+39:10
+especializado, solo para que cuando lo escuchen diga, "Ah, de esto creo que me
+39:14
+han hablado antes." El diseño por desplazamiento
+39:18
+hace un lado al concepto de la aceleración. Se enfoca en el
+39:21
+desplazamiento. Se enfoca en el desplazamiento
+39:26
+porque el daño en una estructura está asociada al desplazamiento, no a la
+39:30
+aceleración. Lo que le duele a una estructura, por
+39:34
+decirlo de cierta manera, en términos de daño, es cuánto desplazamiento
+39:39
+experimenta. No, no le duele más o le duele menos
+39:44
+dependiendo de a qué frecuencia o o con qué aceleración experimenta ese
+39:48
+desplazamiento. Entonces, si lo experimento muy rápido o
+39:52
+muy corto como estructura, refiriéndome a la aceleración ahí en ese
+39:58
+entre líneas, es una frase medio medio compleja,
+40:02
+es irrelevante para la estructura. Lo que es relevante para la estructura es
+40:06
+cuánto se desplazó la deriva. Pero eso es lo que no hay en los
+40:10
+códigos. Lo que hay en los códigos es el PGA. Y el PGA es ese valor, durante todo
+40:15
+el terremoto, ¿cuál fue el valor máximo de aceleración que experimentó el suelo?
+40:20
+Y ese valor me dio, como lo vieron aquí, calculado con el máximo de de todo el
+40:25
+terremoto, punto 27 o pun28. Este valor, miren,
+40:31
+esa bolita le pongo ahí el el da punto 28 punto 28. Ese es el PGA de ese
+40:37
+terremoto. Si yo voy al espectro o si cojo ese
+40:43
+terremoto y le calculo el espectro, ¿no?, es algo que hago a través de un
+40:47
+código como este, que ustedes deben tener varios recursos para hacerlo.
+40:52
+El espectro de este terremoto, el espectro de ese terremoto se convierte
+41:00
+en esas líneas en esa línea negra. Entonces, en esta gráfica, así como está
+41:05
+en la presentación que les compartí, está el espectro del del código
+41:13
+CSP14, por ejemplo, y está el espectro del terremoto.
+41:21
+¿De cuál terremoto? Pues del que les del que les di.
+41:28
+Y no es coincidencia, por supuesto, de que se parezca mucho.
+41:34
+Ese terremoto lo creé intencionalmente y de manera artificial y manipulando el
+41:40
+contenido de frecuencias de otro terremoto que sucedió en alguna parte
+41:44
+del mundo para que dicho en buen puertorriqueño,
+41:49
+me macheara, me macheara el espectro del código match para que me eh resultara
+41:58
+compatible con el espectro del del código. Por eso se parecen tanto esos
+42:02
+dos aspectos, pero la intención de hacer ese ejercicio es que ustedes terminen de
+42:06
+visualizar, si no me han si no me podido entender antes, no me he podido explicar
+42:10
+antes, que el espectro que está en el código es
+42:15
+otra forma de decirles a ustedes como diseñadores de manera estandarizada cuál
+42:21
+es el terremoto con el que van a diseñar. Entonces, el espectro de un
+42:26
+terremoto que sea representativo del lugar da como producto algo que se
+42:31
+parece al espectro del de diseño que está en el y ahí están los
+42:36
+dos. Esto es lo que está acá en nuestra presentación. Voy a cerrar esta
+42:43
+y voy a seguir acá. Entonces, aquí están los dos. Yo le introduje al al modelo
+42:49
+ambos. Entonces tiene que seguir adelante con este con el modelo. Si no
+42:53
+lo han hecho, no necesitan.
+43:00
+Y después sacan resultados, pues ahí no
+43:05
+hay mucho más que inventarse. Miren este, por ejemplo, esta gráfica
+43:11
+que está ahí es esta misma con otros colores invertidos, pero es la misma.
+43:15
+Mira aquí, punto 7.8. Entonces yo entro a
+43:21
+entro al al espectro. Este es el concepto de diseño
+43:27
+sísmico. Así es como se opera. Yo ya conozco el
+43:30
+periodo de vibración de mi estructura. Estoy hablando de mi cálculo manual,
+43:33
+¿no? El cálculo del computador. Ese periodo me dio punto 85. No, lo calculé
+43:38
+manual, me da parecido al del computador, entonces tengo la certeza de
+43:42
+que estoy haciendo un buen cálculo y busco punto 85 por aquí, ya sea en la
+43:49
+curva negra o en azul, que parecen, ambas parecen entre ellos, ¿no?
+43:54
+Punto 85. Voy a buscar punto 85
+44:00
+de periodo. Ahí está. Ese punto 85 tiene esta aceleración de punto 458. G, no,
+44:08
+eso está en unidades de la gravedad para punto 85 segundos de periodo de
+44:14
+vibración que tiene mi puente de periodo fundamental que lo estimé a mano y que
+44:19
+lo confirma mi modelo de computadora que me da punto 83,
+44:24
+la aceleración espectral es punto 45. Como es punto 45, tomo esa aceleración
+44:33
+su A está definida quién antes y la definida acá y la pueden ver. Bueno,
+44:40
+aquí le puse punto 46, es lo mismo, aproximado a dos decimales
+44:46
+y entonces convierto esa aceleración en una fuerza. Newton me dice que
+44:51
+multiplique por la masa de la estructura. ¿Cuánto es la masa de la
+44:53
+estructura? Miren acá la masa de mi tablero más
+44:59
+la masa frente de las columnas. Tengo que meter algo de la columna.
+45:04
+En los puentes de placa y viga. La contribución de la masa de la
+45:09
+superestructura es muy grande y la columna es es poquito. ¿Sí? O sea, todo
+45:15
+está concentrado en la superestructura. tiene gran concentración en la
+45:20
+superestructura, pero hay otro tipo de puentes de donde la masa de la columna
+45:24
+no es despreciada, todo es relativo, pero la la rigurosidad
+45:29
+técnica es que como todo esto está virando ya como un cuerpo rígido, el
+45:34
+tablero, le pongo el 7% y algo de más equivalente de la columna. Cuando hago
+45:39
+ese número que consiste en tomar la aceleración espectral, que es punto 46 y
+45:45
+multiplicar por la masa total, me da 12 toneladas.
+45:49
+Y eso es lo que debería darme aquí más o menos. Yo
+45:53
+busco en este análisis que voy a correr ahora lo
+46:00
+que se llama el análisis espectral y en el análisis está en mi historia para
+46:06
+ponerlos a la mano. En este modelo voy a correr esos dos análisis que ya están
+46:11
+aquí en esta presentación. Vamos a comparar
+46:16
+el cálculo manual. Entonces es calcular la fuerza sísmica.
+46:22
+que es sencillamente masa por aceleración. Aquí estoy implícitamente
+46:27
+calculando todo con solo el primer modo de vibración.
+46:31
+¿Y qué tan preciso o impreciso será eso? pues poco, a veces un poquito más
+46:38
+impreciso porque un puente de esta tipología de
+46:42
+placa y villa que es la que estamos haciendo para el proyecto y que también
+46:46
+aplica este concepto para otros puentes, pero dentro del contexto más acotado que
+46:51
+es el el de la clase de placa y viga, el sistema de un grado de libertad opera
+46:57
+superb, super bien, es bastante razonable.
+47:00
+Acuérdense que en el modelo cuando veíamos la masa modal daba el orden del
+47:05
+90% 97, perdón. O sea, el primer modo en mi modelo de
+47:13
+elementos finitos sofisticado indica que el primer modo activa el 97% de la masa,
+47:20
+o sea, que le queda un 3% de la masa para los otros modos.
+47:26
+Eso quiere decir que con el primer modo, que considere solo el primer modo de mi
+47:30
+cálculo manual, debería estar bastante bien en en el estimado.
+47:35
+Entonces, voy a pedirle al programa que me muestre el
+47:39
+cortante, por ejemplo, cortante del análisis símbico, cortante 22,
+47:45
+como es un análisis espectral, pues muestra
+47:50
+el valor así. ¿Cuánto es ese cortante? Voy a colocarlo en en
+47:55
+toneladas y y
+48:01
+estáis viendo que es relativamente el mismo en todo en toda la altura de la
+48:04
+columna del orden de 11 toneladas. Esto le da el programa 11 toneladas. A mí a
+48:10
+mano me da 12.
+48:15
+Y el momento, el diagrama momento flector, miren que
+48:19
+miren que el cortante 11.15 115 toneladas. Sí. Y no sé si notan la
+48:25
+pequeñita variación que hay de cortante en la altura de la de la columna. Debe
+48:29
+ser pequeñita porque casi toda la masa está concentrada arriba. Así que lo que
+48:35
+hace variar la el cortante en la columna es la masa de la misma columna.
+48:41
+Está casi 11 arriba, un poquito menos de 11.
+48:45
+Y el otro cálculo que está para una viga
+48:50
+en voladizo, que es la columna. La columna se comporta como una viga en
+48:53
+voladizo para efectos de carga lateral. Es el momento. En ese mismo estado de
+48:58
+carga del espectro, el momento es sencillamente la misma fuerza por la
+49:03
+altura, ¿no? En el modelo me dice ese momento desde el orden de voy a colocar
+49:09
+aquí toneladas, 47
+49:13
+toneladas metro. Y en mi cálculo manal, eso da 52.
+49:18
+Yo ya tenía un estimado de fuerza sísmica más alta y bueno,
+49:23
+pero ahí está comparable. Ese es el cálculo que ustedes harían en su diseño.
+49:26
+Cuando vayan a diseñar su cuenta, construyen todo el modelo de computadora
+49:31
+sofisticado y hacen este cálculo independiente para saber que están bien.
+49:40
+¿Cuál número van a reportar o van a colocar en su reporte? pues el del
+49:44
+modelo, ¿no? Si no no les pagan, van a reportar el más sofisticado, el
+49:50
+más refinado, pero eso tendrá valor en su experiencia
+49:54
+profesional o será válido este modelo sofisticado
+49:59
+solo si pueden tener esta tranquilidad con un cálculo manual de que eso está
+50:03
+bien. Si no hacen un cálculo manual independiente, cuidado. Y se equivocan
+50:07
+ahí en la construcción del modelo y no tienen ni idea si el número salió bien.
+50:14
+Hay un desplazamiento que que tiene la estructura,
+50:21
+hay un desplazamiento que tiene la estructura. Entonces,
+50:24
+en este modelo voy a decirle, muéstreme cuánto es el desplazamiento.
+50:30
+A ver, el desplazamiento en el del del estado de carga espectral que se llama
+50:36
+este sismic spectrum. Así le puse en inglés para que quede bien cotizado
+50:42
+y que me lo dibuja. Entonces, muestra. Bueno, tiene un factor de escala ahí tal
+50:46
+vez muy grande. Vamos a ponerle acá esto, algo así.
+50:50
+y me dice, "Vea, el desplazamiento máximo en la cabeza de la columna,
+50:56
+estamos hablando en centímetros, están estas unidades, es 8.1 cm, no sé si lo
+51:02
+ven. Usu 1, lo mismo que acá. Básicamente se mueven
+51:07
+juntos 8.1 8.1. Hay un constrain entre estos dos puntos y entre el tablero y la
+51:12
+columna en este momento. 8.1 cm. Y ese número, ¿cómo sé que
+51:19
+está bueno, no? Bueno, lo lo puedes hacer de dos
+51:25
+maneras. Una es sacar el espectro de desplazamiento
+51:29
+del código y entrar con el periodo de vibración y
+51:32
+leer ahí el desplazamiento. O alternativamente, como ya tienes la
+51:36
+aceleración, la pseudoaceleración la divides por
+51:42
+omega cuadrado, la dividen ustedes por omega cuadrado.
+51:46
+Omega cuadrado es 2 pi sobre el periodo y da el desplazamiento. Ahí está 8.2
+51:54
+calculado a mano. Yo había colocado que el software me decía 8.2 cm. No, no sé.
+52:01
+Aquí dice 8.1. Puede ser una aproximación,
+52:05
+pero es comparable. El número da similar.
+52:09
+Ahora, piensen por un momento. Este análisis sísmico me está diciendo que
+52:13
+cuando venga el terremoto, el tablero en este puente sencillito se va a mover 8
+52:19
+cm. 8 cm. 8 cm
+52:25
+en la altura de la columna. Entre otras cosas, deberían
+52:29
+acostumbrarse para análisis cívico y pensar en términos de deriva siempre.
+52:35
+Si yo tomo 8 cm y lo divido por la altura de la columna, que es cuánto, no
+52:41
+sé de cuánto quedó aquí esta columna. Aquí estáura
+52:45
+de la pila. A ver, ¿dónde?
+52:52
+La Bitud del puente, altura de la pila 4 m 4.25.
+53:00
+Yo tomo 8 cm,
+53:04
+¿no? Es punto08, lo divido entre 4.25.
+53:11
+Eso me da del orden de 2% de deriva. No es una deriva pequeña.
+53:18
+Esto no es un puente muy realista. Esto es una franquita inventada de cualquier
+53:22
+puente, no es muy realista como para decir ese diseño creó mal,
+53:28
+pero cosas por encima de 1% debería uno preocuparse, están muy flexibles
+53:35
+y ustedes me deberían decir, pero 1% no es para edificios y sí, pero en general
+53:41
+es para pilas. Ese 1% es un orden de magnitud de cuánto es mucho.
+53:47
+Entonces, en un puente que les esté dando una deriva de ese orden, el código
+53:51
+no les dice explícitamente que tiene que ser 1% del código de puentes, dice el
+53:55
+código de edificios, pero debería servir de referencia para que ustedes digan esa
+54:01
+columna está muy debila, me está quedando muy flexible, pero esos son
+54:05
+aspectos más de diseño sísmico. Por otro lado, lo que quiero con este número
+54:10
+decirles es si esto es el 2% de la altura de la
+54:18
+columna, cuando yo comparo ese número, que es lo que se va a distorsionar el
+54:22
+neopreno, neopreno puede tener, ¿qué altura tiene el neopreno para un puente
+54:27
+de eso? Ustedes lo han visto en la calle, ¿no? Puente placa y diga qué
+54:31
+espesor tiene el neopreno. Seguramente tiene 20 cm, 25 cm.
+54:37
+Así que si hago ese mismo estimado, solo para hacerme una idea,
+54:42
+pues este no es un número super
+54:47
+refinado de algo. Lo que estoy diciendo es
+54:52
+para volver al tema de la modelación, aprovechando aquí este neopreno que está
+54:58
+aquí, estoy diciendo que este neopreno tiene el orden de,
+55:02
+voy a decir, 30 cm y resulta que el sismo, porque el
+55:06
+tablero está apoyado y cuando se mueva todo ese sistema
+55:13
+le va a imponer una distorsión así bastante así bastante
+55:19
+Unopreno no se comporta así, no sé si notan la diferencia, sino que
+55:25
+se comporta así. es un sistema bastante
+55:32
+de de de rigidez de de cortante, de formaciones
+55:37
+por cortante, pero también se le puede calcular lo que
+55:42
+llamamos deriva. Entonces, esto es08 met. ¿Cuánto daría esa deriva para un
+55:50
+elemento de caucho? derivaces el cálculo sería08
+55:55
+divido entre pun 3. Casi 3%.
+56:02
+Es difícil convencerlos, pero deberían tomar esta información más como
+56:07
+referencia, ¿no? Tener un poco de fe en el número que les va a decir, pero ese
+56:10
+número es enorme para un sistema. 3% de formación unitaria en nuestras
+56:18
+estructuras, en nuestros elementos. Seguramente implica que ese neopreno se
+56:23
+se rompa. Sí, esa es la comparación que ustedes harían si deciden involucrar la
+56:28
+rigidez de sus neoprenos en la modelación de su puente. Y si
+56:33
+llegan a la conclusión de que se va a romper el neopreno
+56:37
+con el desplazamiento que va a tener el puente, pues lo más lógico es evitarse
+56:42
+la fatiga y no incluir la contribución del neopreno en su estimado. Ese
+56:47
+neopreno le quitaría fuerza. o o responsabilidad de de le quitaría
+56:53
+demanda a la pila o a las pilas. En este en este caso, perdón,
+56:59
+en este caso si hay neoprenos aquí, esto es neoprenos en los puntos amarillos, le
+57:05
+bajaría la fuerza que va a resistir la columna. Entonces
+57:12
+terminarían en este caso en un escenario no tan conservador. Pero todo esto es de
+57:16
+eso que yo les digo, pensar un poco en términos de criterio de cómo modelar.
+57:22
+Preguntas, preguntas hasta allí. No hay preguntas.
+57:34
+Todo está claro. No puede ser.
+57:39
+Ni siquiera yo entiendo cómo que ustedes no tienen preguntas.
+57:43
+Profe, tengo una pregunta. En el modelo que debemos de diseñar,
+57:49
+pues debemos o queda en configuración de nosotros incluir los neoprenos.
+57:55
+Ah, ustedes quieren que yo les diga qué es lo que van a hacer, ¿no es cierto?
+58:00
+La clase es distinta. Denme un segundo.
+58:05
+Yo también pasé por ahí, ¿saben? Yo creo que todos
+58:10
+Bueno, despídete de la clase. Dile a todos adiós.
+58:13
+Adiós. Que se porten bien y presten atención.
+58:18
+Pórtense bien y presten atención y hagan preguntas
+58:21
+que para eso vino papi. Que hagan preguntas. Hagan preguntas.
+58:28
+¿Vieron? Pues María José, no sé.
+58:36
+Yo lo mejor que puedo es tratar de de de ponerles en contexto, porque si
+58:43
+les digo, "Pónganle prenos, entonces ustedes solo hacen eso." Es
+58:49
+confírmenme que que entienden la discusión que les estoy poniendo acerca
+58:53
+de la contribución de los neutremos y luego tomen una decisión con base en
+58:57
+eso. Luego puedo decirles, "Hagan esto y no
+59:02
+piensen, pero pero no. Yo quiero que que ustedes lo lo procesen un ratico para
+59:08
+que se equivoquen o para que acierten y luego confirmen conmigo qué es lo que
+59:12
+están haciendo. No hay no hay decisión universal. Por lo que les digo, yo
+59:19
+estaba en discusiones y esto se los digo desde la práctica, yo estaba en
+59:22
+discusiones de puentes, no de placa de viga, sino un puente
+59:26
+de 200 m de luz en donde el diseñador decidió incluir el neopreno, ¿no? Eso es
+59:33
+una ventajita, digamos, que que puede tener en algunos casos. ¿Por qué? Porque
+59:39
+el neopreno facilita que la carga vaya a los otros apoyos. Entonces, yo
+59:43
+distribuyo toda la fuerza sísmica y las pilas que iban a quedar más cargadas
+59:47
+quedan un poquito menos cargadas. Y eso para efectos de diseño, de lo que
+59:52
+llamamos optimizar o reducir cuantías de refuerzo, suena atractivo, ¿no? Y hasta
+59:58
+ahí pues uno trata de ayudarle al constructor, ¿no? Pero entonces la
+1:00:03
+siguiente pregunta que yo hice en alguna de esas discusiones en ese puente
+1:00:07
+grandotote, oiga, eh, su suleo aguanta ese desplazamiento?
+1:00:14
+resultaba que no era un entre otras cosas, fíjate queé qué tipo de puente
+1:00:19
+era que que hoy me estuvieron
+1:00:23
+hoy mencioné de nuevo la conversación, era un puente aislado.
+1:00:27
+¿Cuánto desplazamiento creen ustedes que tiene un puente aislado? ¿Mucho o poco?
+1:00:32
+¿Qué se les ocurre? ¿Qué se les ocurre así de primera
+1:00:38
+impresión? Ya han escuchado cuando yo aíslo un sistema, o sea, pongo mi puente
+1:00:44
+encima de unos neoprenos, entre comillas especiales, unos patines, o sea, ya no
+1:00:49
+está el neopreno tradicional, sino que está la viga,
+1:00:54
+el aislador y la columna de ahí para abajo. Si yo pongo el puente encima de
+1:00:58
+esos aisladores, ¿qué se les ocurre? que el desplazamiento es más grande o más
+1:01:01
+pequeño de lo que iba a ser lateralmente hablando cuando tenía unos apoyos o unos
+1:01:07
+neoprenos más normales. Mucho menor,
+1:01:16
+mucho menor que cosa, Santiago. O sea, que pues los desplazamientos
+1:01:21
+deberían ser menores en dicho puente que los que ya estábamos evaluando con los
+1:01:26
+otros neopremios más sencillos, ¿no? Bueno, todo lo contrario, el
+1:01:30
+desplazamiento va a ser mucho mayor. ¿Han escuchado eso? Esa el concepto del
+1:01:36
+sistema deamiento. Lo que va a ser mucho menor, lo que se espera que que si
+1:01:41
+funciona bien el sistema que sea mucho menor es la distorsión interna, los
+1:01:45
+esfuerzos internos en tu cuenta. ¿Okay? Pero esto se va a comportar como un
+1:01:50
+sistema sobre patines, donde esos patines son los aisladores.
+1:01:54
+Entonces, físicamente el puente que antes era sobre neoprenos
+1:02:02
+normales, pues va a ser la comparación así muy generalizada. Ahora se va a
+1:02:06
+mover la superestructura, se va a mover mucho más. En aquella discusión el
+1:02:10
+puente era aislado y solo un par y solo los apoyos de los
+1:02:15
+estribos. Es casi esta misma figura que yo les estoy pintando acá.
+1:02:21
+Casi esta misma figura. Supongan por un momento que ese es el puente del que
+1:02:25
+estoy hablando. Y ese neopreno verde que es el contexto de nuestra clase,
+1:02:30
+supongan que es un aislador. Ese aislador hace que ese puente se
+1:02:36
+mueva mucho. ¿Saben cuánto es mucho? 50 cm.
+1:02:41
+50 cm. Porque los aisladores están basados en un principio, entre
+1:02:47
+otras cosas, entre otras cosas como este.
+1:02:51
+Voy a a colocarles aquí. Esto es esto un paréntesis de la clase, pero
+1:02:59
+pero relevante. ¿Qué es un aislador? Un aislador sísmico. Estoy hablando.
+1:03:04
+Aislador sísmico. ¿Qué es un aislador sísmico?
+1:03:11
+Un aislador sísmico es un aditamento, una cosa ahí especial construida que
+1:03:16
+tiene, por ejemplo, hay algunos que se llaman de de péndulo y acá arriba viene
+1:03:21
+la estructura, el puente, por ejemplo, y aquí abajo está la pila. Voy a dejarla
+1:03:28
+más sencilla. Ups.
+1:03:32
+¿Están viendo mi pantalla? No. Sí, profe.
+1:03:36
+Lo pasó aquí. A ver. ¿Ya? Entonces, esta es la pila, esta es la fila de ahí para
+1:03:42
+abajo. Esta es la superestructura y esto es el sistema de aislamiento, el
+1:03:49
+aislador. Entonces, es es una configuración especial diferente, son
+1:03:54
+sistemas que se tienen que probar en el laboratorio para cada puente que se vaya
+1:03:57
+a instalar y eso permite que la cosa tenga unos recorridos enormes y eso en
+1:04:05
+términos matemáticos o físicos, ¿a qué corresponde? A esto. Miren, recuerden
+1:04:09
+que estamos diseñando con un espectro de aceleraciones que es algo así,
+1:04:14
+¿sí o no? Y si yo
+1:04:20
+paso de un periodo de vibración en la estructura original a un periodo de
+1:04:25
+vibración por acá T2 mucho mayor, pues miren que la aceleración baja. ¿Ust?
+1:04:31
+baja la aceleración con la que tengo que diseñar
+1:04:36
+y hace que la fuerza con la que tengo que diseñar la la estructura es mucho
+1:04:40
+menor, pero el costo que debo pagar a costa de eso, el costo que debo pagar,
+1:04:47
+valga la redundancia, por eso es que si dibujo el espectro de
+1:04:52
+desplazamiento al que usted no le paran muchas bolas, es algo así.
+1:04:57
+Entonces, a medida que yo paso de un periodo uno a un periodo dos por ahí la
+1:05:01
+estructura, el desplazamiento que va a experimentar la estructura es mucho más
+1:05:05
+grande. La palabra es mucho, mucho más grande. En aquel caso era 50 cm
+1:05:12
+y solo uno de los estribos de ese puente o o los dos estribos de de ese puente
+1:05:18
+que les estoy hablando de aquella discusión, similar a este esquema, pues
+1:05:22
+gráficamente no iban sobre aisladores. Las otras 10
+1:05:27
+pilas, bueno, no recuerdo el número, las otras cinco pilas intermedias
+1:05:31
+tenían aisladores, pero los estribos exteriores ya para salir del puente,
+1:05:36
+perdón, los apoyos exteriores o los estribos para salir o para entrar al
+1:05:40
+puente tenían apoyos normalitos, pues también para lograr una eficiencia de
+1:05:44
+costos, porque vale mucho plata. Y resulta que en el modelo el diseñador
+1:05:49
+estaba considerando la rigidez de ese neopreno y eso reducía la fuerza que iba
+1:05:55
+a otras cosas. Y cuando se veía cuál era el desplazamiento queaba el orden de 50
+1:06:00
+cm, pues eso ya iba a reventar ese ese otro neutro. Yo no sé si me siguen en
+1:06:06
+todo esto, yo los estoy enredando con con información que no es estricta de la
+1:06:11
+clase, pero vale la pena que aprovechar el momento. Sí, está claro eso.
+1:06:20
+Sí, profe. Bueno, pero entonces resumen, María
+1:06:24
+José, haz el modelo, piensa un poco cómo vas a a incluir, si vas qué vas a
+1:06:28
+decidir acerca del no premio y vienes y hablas conmigo y yo te y yo te termino
+1:06:33
+de guiar. Pero hace el ejercicio, no hay una respuesta única. Yo creo que ya les
+1:06:37
+he dado mi opinión en esto y ustedes pueden tener la la suya
+1:06:43
+propia. Bien, entonces seguimos con esta con este con este ejemplo de cálculo
+1:06:51
+sísmico del puente. El cálculo sísmico de un puente por
+1:06:56
+normativa se puede hacer tanto a través del código, perdón, tanto a través del
+1:07:01
+espectro como a través de un un
+1:07:08
+análisis cronológico, un histórico. Eso es lo que está en la pantalla y eso es
+1:07:11
+lo que está en las notas que les compartí.
+1:07:14
+Y intencionalmente para que ustedes visualicen cuál hay,
+1:07:21
+cuál es el concepto que hay detrás y que comparemos con el cálculo manual, el
+1:07:26
+terremoto y el espectro que les entregué son compatibles.
+1:07:31
+¿Qué significa eso? que cuando al terremoto le calculo el espectro, me da
+1:07:35
+un espectro muy parecido al espectro del código. Eso significa que sean
+1:07:40
+compatibles. Entonces, es de esperar que por las dos
+1:07:44
+metodologías en el modelo de computadora yo obtenga cosas similares calculado a
+1:07:49
+mano. Ya sé que obtuve una importante en la columna y un momento flector en la
+1:07:53
+columna. No hay mucho más que diseñar la columna. Lo otro para efectos de de
+1:07:58
+diseño o el otro efecto en una columna sería la carga axial, que es relevante.
+1:08:03
+Una columna es un elemento flexo compresión
+1:08:06
+y que diseña la cortante también. Entonces ahí está carga axial, momento y
+1:08:11
+cortante. Es el diseño de una columna, un puente. Y ahí ya están
+1:08:16
+dos de los tres efectos calculados a mano
+1:08:20
+y validados con el modelo computadora. Ya nos dijo aquí el modelo que esto da
+1:08:24
+del mismo orden 12 toneladas o 40 toneladas metro en comparación con con
+1:08:30
+estos valores. Y
+1:08:37
+todo esto que viene a continuación es el andamiaje ya interno a nivel más
+1:08:43
+sofisticado de de dinámica estructural. Ahí lo tienen,
+1:08:48
+lo lo pueden usar, lo pueden mirar, no es esto de aquí en
+1:08:53
+adelante, no es el alcance de la clase, no es objetivo
+1:08:59
+de la de la clase. y lo quieren aprender y quieren verificarlo yarlo conmigo, con
+1:09:04
+mucho gusto, pero sirve para mostrarles
+1:09:10
+cómo es la metodología y cómo llega el software internamente a los resultados
+1:09:15
+que llega a través de la superposición moral.
+1:09:22
+Hasta allí estoy hablando de un sistema de un grado
+1:09:26
+de libertad. Yo calculo un sistema de un grado de libertad
+1:09:31
+con esta fórmula y hasta allí es un sistema de un grado de libertad porque
+1:09:36
+estoy suponiendo la base fija mi puente, la columna. Es lo único que tiene este
+1:09:41
+puente en una columna de sistema lateral de resistencia.
+1:09:45
+Y cuando calculo el periodo de duración con la fórmula clásica, calculo con
+1:09:50
+cuidado a la masa, con cuidado a la rigidez, le saco la raíz cuadrada,
+1:09:54
+multiplico por 2 pi, entro al espectro, obtengo
+1:09:58
+unas fuerzas que son similares a las que me reporta el programa.
+1:10:02
+La comparación que no he hecho dentro del programa es
+1:10:08
+la que la misma que hicimos para el espectral, pero
+1:10:13
+para el análisis cronológico, que es este. Primero miremos el cortante. El
+1:10:18
+cortante máximo. Bueno, aquí me muestra paso a paso
+1:10:22
+porque el terremoto es un historial de tiempo, pero yo también le puedo decir,
+1:10:27
+muéstrme la envolvente. Sí, miren que aquí está la opción de paso a paso. Yo
+1:10:31
+le puedo colocar cualquiera los instantes hasta qué sé yo, cuánto dura
+1:10:35
+el terremoto, dura más de 40 segundos. Yo ya le pudiera poner 40 segundos.
+1:10:40
+¿Cuál es el desplazamiento o el cortante a los 40 segundos? Pero para efectos
+1:10:47
+prácticos de diseño, uno en un análisis cronológico, lo único
+1:10:51
+que le interesa es el máximo. Entonces, cajamos esta opción que es la que
+1:10:55
+compara con la del espectro. El espectro reporta únicamente el máximo porque el
+1:11:02
+espectro va con el periodo de vibración a la ordenada espectral y esa es la
+1:11:07
+aceleración que experimenta el sistema durante todo el terremoto.
+1:11:15
+Le estoy metiendo mucha información, pero
+1:11:18
+ya ha entrado en gasto. Lo que les estoy diciendo es cuando yo saco una ordenada
+1:11:22
+espectral de aquí, de aquí
+1:11:27
+para mi estructura, eso es equivalente al cálculo. Esa línea
+1:11:32
+negra es el espectro de correrle el el terremoto de 40 segundos a una
+1:11:38
+estructura y calcular el máximo. Ese es el concepto de espectro. Pero bueno,
+1:11:43
+déjemlo hasta ahí para no enredar. Voy a mirar el time history, los
+1:11:47
+resultados del time history, del análisis cronológico de cortante y voy a
+1:11:51
+escoger entonces ahí está el máximo. Voy a
+1:11:55
+preguntar el programa. Aquí me muestro más menos porque la la convención de
+1:12:02
+esto es positivo o negativo. Miren, aquí están los valores máximo y mínimo. No sé
+1:12:06
+si los ven. En términos de cortante, el valor máximo y mínimo en la base de la
+1:12:11
+columna es 9 y -1 toneladas. ¿Cuál es el máximo para diseñar la
+1:12:17
+columna? Pues 11, 11 toneladas en las dos direcciones. El terremoto yo lo
+1:12:25
+supuse positivo hacia la derecha o lo que sea, pero pudiera ser positivo hacia
+1:12:30
+la izquierda. Entonces, uno en términos sísmicos diseña simétricamente, no le
+1:12:35
+pone más barras de refuerzo en un lado de la columna, sino que se hace
+1:12:40
+simétrico. Pero lo relevante de esta comparación es
+1:12:43
+que miren, el programa me está diciendo que el 40 cm
+1:12:50
+es 9 toneladas y el mínimo es 11 toneladas. Luego el máximo absoluto es
+1:12:54
+11 toneladas. es el mismo valor que salió del espectral y que compara con
+1:12:59
+estos 12 toneladas que calculé a mano. Cuando ustedes obtengan esa diferencia
+1:13:04
+entre el resultado del computador y el cálculo en la mano,
+1:13:09
+dense por bien servidos. Están ya a punto, ya ese diseño es confiable, ya lo
+1:13:13
+entienden, el número está validado y en términos de momento lo mismo. En
+1:13:19
+toneladas metro, acá hay un máximo y un mínimo, 47 toneladas metro. El número
+1:13:25
+que habíamos calculado a mano era del orden de 50. Por ahí está, por ahí está
+1:13:31
+el Bien, hasta ahí todo lo que hemos hecho es un sistema de un grado de
+1:13:35
+libertad de uno que consiste o consistió en despreciar
+1:13:42
+la flexibilidad del suelo. O sea, en este modelo la columna está fija. Ahí
+1:13:48
+hay un resortico que ustedes ven ahí que es el que voy a utilizar ahora, pero la
+1:13:53
+columna estaba fija. Le puse un restrain, así que se resorte nuevo
+1:13:56
+trabajo hasta el momento. Preguntas.
+1:14:07
+Hay un aspecto aquí importante que olvidé mencionar y que es este.
+1:14:13
+Todos escuchamos, hablamos del PGA. Les dije que esa es la el lenguaje
+1:14:20
+actual de los códigos basados en el método de la fuerza, basados en
+1:14:24
+aceleraciones. Por eso el concepto de PGA es un concepto muy relevante todavía
+1:14:29
+hoy en día. Cada vez que se habla de terremotos,
+1:14:34
+los sismólogos o los que registran el lugar o los que van a hacer
+1:14:37
+levantamiento, como el terremoto reciente en Cali,
+1:14:42
+hablan en términos de PGA. dice, "En el PGA en este lugar fue tanto, el PGA en
+1:14:46
+este otro lugar fue tanto." ¿Dónde está el PGA en el espectro? Miren, yo les
+1:14:51
+dije que había calculado el espectro de ese terremoto, que es la línea negra.
+1:14:56
+Si ustedes se van aquí derechito y buscan cuánto es el valor espectral para
+1:15:01
+un periodo cero, pues aquí ya se pueden imaginar que esto
+1:15:06
+esto eh procede, ¿no? Esto tiende
+1:15:11
+a este valor, miren acá, está cerquita del mismo espectro. punto 28,
+1:15:17
+que fue el valor máximo del terremoto medido en el suelo. Si ustedes ponen un
+1:15:22
+acelerómetro en el suelo donde está el puente, el valor máximo que va a
+1:15:26
+reportar esa gráfica medido con el acelerómetro es punto 28 y ese valor de
+1:15:32
+punto 28 está en su mismo aspecto. O sea, es un concepto importante
+1:15:38
+para periodo cero, que físicamente corresponde a la aceleración que
+1:15:43
+experimentaría una roca en el suelo. Una roca no se distorsiona, entonces no
+1:15:48
+tiene amplificación. Por eso la aceleración es la misma que tiene el
+1:15:51
+suelo. Luego, ¿cuál es la máxima aceleración que experimenta esa roca?
+1:15:55
+Pues es la máxima aceleración que experimenta el suelo. ¿Y cuál es ese
+1:15:58
+valor? El PGA. ¿Y cuánto es? Pun 28. ¿Qué periodo de vibración tiene esa
+1:16:03
+roca? cero en términos simplistas, ¿no? Un sistema
+1:16:08
+muy rígido, una roca es extremadamente rígida, no vibra o vibra con una
+1:16:13
+frecuencia muy alta, perdón, infinita, un periodo de vibración cero y
+1:16:18
+por eso la el valor espectral para ese periodo cero es el mismo PGA del
+1:16:23
+terremoto que es punto 28. Bien, lo que vamos a adentrarnos ahora en con
+1:16:32
+este mismo número para completar lo que está aquí en las diapositivas es,
+1:16:40
+bueno, este es el sistema sin interacción sobre la estructura. Es el
+1:16:43
+mismo que acabamos de hacer. Reisen las notas. Aquí hay una superposición modal,
+1:16:49
+un tema matemático, porque aquí a mano todos los cálculos
+1:16:54
+que pude hacer fueron considerando un grado de libertad, uno solo.
+1:17:01
+Se puede hacer a manos, considerando a mano, considerando más de un grado de
+1:17:04
+libertad, pero pues entonces me tendrían que aguantar un semestre más o si ya lo
+1:17:09
+están viendo en dinámica estructural para explicarles cómo. Así que para
+1:17:13
+efectos del análisis sísmico de este puente del proyecto, los cálculos a
+1:17:18
+manos lo van a hacer considerando un sistema o de un grado de libertad o de
+1:17:23
+dos grados de libertad, pero considerando un único modo de vibración.
+1:17:28
+Hasta ahora hemos visto un grado de libertad sin interacción solo
+1:17:32
+estructura, o sea, con la base fija. Vamos a ver un sistema de dos grados de
+1:17:36
+libertad también para estimar el primer modo,
+1:17:39
+considerando la flexibilidad del suelo a mano. Y eso lo vamos a comparar con los
+1:17:44
+resultados del computador, del modelo que van a hacer. Y de ahí van a sacar la
+1:17:48
+fuerza sísmica para meterla en la combinación de carga y comparar qué
+1:17:53
+controla el diseño de una columna, si es streng one o extreme
+1:18:00
+one, creo que es el del terremoto, si es resistencia uno o evento extremo uno
+1:18:07
+para el para el caso de de de un puente. Lo que está aquí es todavía el sistema
+1:18:14
+sin interacción sobre la estructura. Quiere decir que la base de la fila está
+1:18:18
+fija, pero sí están considerándose mal modos de vibración. Cada modo de
+1:18:23
+vibración tiene su máximo en un instante específico y luego se superponen y
+1:18:28
+bueno, quieren seguir ahí un poco. Esta diapositiva es más o menos como un
+1:18:35
+semestre. esta solo diapositiva un semestre de de
+1:18:39
+de sus clases de dinámica estructural, de ingeniería sísmica
+1:18:44
+y aplicablo, pero es lo que está en el modelo, como
+1:18:48
+como opera internamente un modelo de computadora por superposición modal. Ese
+1:18:52
+es el concepto que se utiliza en análisis sísmico de nuestros de la
+1:18:57
+ingeniería estructural, superposición modal, que es calcular la respuesta para
+1:19:01
+cada modo y luego ver cómo se suma. Eso lo hice
+1:19:06
+alternativamente con con Matlab, pero vuelvo y les digo, esta diapositiva es
+1:19:13
+es solo una ventana al universo, si se le quiere hablar, se le quiere llamar
+1:19:16
+así, pero no hace parte de la clase. Hasta
+1:19:20
+allí fue todo sin interacción solo estructura, es decir, la base fija.
+1:19:27
+Pero lo que vamos a hacer para el curso es con interacción sobre la estructura.
+1:19:32
+con interacción supestructiva, es decir, lo que pide entre otras cosas
+1:19:38
+el código. Voy a volver aquí a esto. Miren, aquí
+1:19:44
+el código les dice, "En un puente
+1:19:50
+considera la interacción entre suelo y pilotos
+1:19:54
+y las propiedades elásticas de los pilotos. Eso se llama interacción solo
+1:19:58
+estructiva. Eso es lo que vamos a hacer con este modelito manual de un sistema
+1:20:04
+de dos grados de libertad. Uno para la superestructura lateralmente, es como se
+1:20:09
+mueve esto en en el sentido sísmico relevante y otro para la cimentación. Y
+1:20:15
+hay un resorte en este caso que ya lo estimamos, el resorte de la pilla, este
+1:20:20
+caso puntual, pero habrá otro resorte tenemos que
+1:20:25
+que ver cómo lo estimamos considerando el suelo circundante. Ahí
+1:20:30
+aparecen muchas metodologías para representar la flexibilidad o
+1:20:36
+rigidez, como se le quiera citar, de la cimentación y el suelo
+1:20:42
+circundante. Como ya no es roca fija, en general no lo es, pues la cimentación
+1:20:47
+también se va a mover. La base de la columna se va a mover en la en el
+1:20:52
+cálculo que completamos hasta ahora. La suposición es que la base de la columna
+1:20:56
+no se mueve, se mueve todo ahí para arriba. Pero ahora, adicionalmente,
+1:21:00
+consistente con lo que se hacen puentes a diferencia edificios, vamos a
+1:21:04
+introducir esa flexibilidad en la base. ¿Cómo la ve?
+1:21:13
+Preguntas hasta allí. ¿Quién me explica que hemos visto? ¿Quién me dice yo para
+1:21:19
+tener tranquilidad mental que estamos avanzando
+1:21:22
+o quieren que yo escoja un nombre? ¿Quién me quién me explica? Por favor.
+1:21:36
+Sí, ustedes les gusta que un listo,
+1:21:42
+voy a dar gusto. Miren aquí todas las
+1:21:56
+versiones de listados que tengo, 12 de septiembre, 20 de septiembre, 3 de
+1:22:00
+octubre, 11 9 de noviembre, siempre se la pasan cancelando ustedes clases,
+1:22:07
+no les cobran, no no los penalizan si cancelan clases.
+1:22:12
+Ah, Daniel Isaac no viene. Jerónimo tampoco.
+1:22:17
+Bueno, aquí algo aquí. Pues Carolina, explícame, por favor, hazme un resumen
+1:22:24
+de lo que tenemos del análisis sísmico de puentes, dónde estamos
+1:22:31
+enfocando qué es lo que entiendes tú. El profesor está tratando de decir,
+1:22:39
+¿estás ahí? Decía
+1:22:43
+profecía. Adelante, por favor.
+1:22:51
+E, profe, pues hemos visto en cuanto al diseño sísmico lo de el sistema de un
+1:22:58
+grado de libertad. Todos prenden la cámara, por favor.
+1:23:01
+Todos enciendan la cámara. Sí, dale. Tú también, Carolina. Sobre
+1:23:06
+todo tú que estás contando algo. Dale,
+1:23:16
+Carolina. Se fue,
+1:23:20
+profe. Ya la prendo. No me van a hacer pedirle a cada uno que
+1:23:29
+encienda la cámara, ¿no es cierto? Ya me escucha. Hola.
+1:23:33
+Dale, Carolina. Profe, calculamos como el momento y la
+1:23:39
+cortante en todo. Nos dijiste que también era importante como tener en
+1:23:43
+cuenta la deriva, eh lo del sistema de el grado de
+1:23:48
+libertad. Hm.
+1:23:53
+quedarnos como, o sea, para estar seguros de lo que hacemos a mano, eh,
+1:24:00
+verificarlo en SAP, pero siempre dar como el resultado de SAP, pues porque es
+1:24:03
+como el más ejecutivo, por así decirlo.
+1:24:09
+Eh, vale,
+1:24:19
+ya no sé qué más decir. No, está bien. Yo creo que ha citado
+1:24:22
+varios aspectos importantes que he mencionado claramente. ¿Quién me puede
+1:24:28
+eh decir algo más? Muchachos, yo necesito verificar ustedes
+1:24:34
+dónde están porque yo esto de tanto repetirlo ya me lo sé de memoria, pero
+1:24:38
+necesito es que esto les contribuya a ustedes algo, que me sigan en la idea.
+1:24:42
+Estamos en el capítulo de carga lateral sismo para el diseño de un puente de
+1:24:46
+placa y vig. ¿Cómo se modela? ¿Cómo se calcula a mano?
+1:24:51
+Y cómo se considera la interacción suele estructura.
+1:24:56
+¿Quién quién me quiere decir? A ver, ¿quién más? O escojo otro nombre.
+1:25:07
+Aquí está Santiago Ramírez.
+1:25:13
+Dale, Santiago, salva la patria. Bueno, yo creo que
+1:25:22
+todos van a Sí, profe,
+1:25:24
+dale. Yo creo que Caro hizo como una como un
+1:25:29
+resumen muy grande de lo que vemos en la clase. El tema del análisis modal, por
+1:25:34
+ejemplo, también lo menciono por ahí. Yo lo estoy viendo en dinámica estructural.
+1:25:40
+Entonces, por ejemplo, el tema de hacerlo con varios gras de libertad
+1:25:45
+también lo hemos como analizado allá. Entonces, podría mirarlo para el tema
+1:25:50
+del trabajo. Ah, tú lo que me estás diciendo es que
+1:25:54
+estás listo, que ni siquiera necesitas hombre, ojalá.
+1:25:58
+Claro, ojalá, profe. No, aquí estamos para
+1:26:00
+aprender de todo. Tenía prendida la cámara. Aquí estamos para aprender de
+1:26:04
+todo, profe. No, no, no jamás.
+1:26:08
+Yo no me ofendo, si me dice, "Pero eso que usted me está explicando." Yo ya lo
+1:26:11
+sabía. No, no, no, no, no. Apenas estamos a
+1:26:15
+jugar fútbol, estamos perdiendo el tiempo.
+1:26:17
+No, no, no. Como le digo, profe, apenas lo estamos como viendo. Es precisamente
+1:26:21
+lo que viene en este parcial. Bien, alguien más, por favor, sigamos
+1:26:25
+porque es necesario esa reflexión. Yo no quieroarlo.
+1:26:31
+Ah, dale dale. José. Eh, bueno, primero que podemos estudiar
+1:26:36
+un puente como un sistema, un grado de libertad, que es como lo que estamos
+1:26:40
+haciendo hasta ahora, donde el tablero aporta pues la mayoría
+1:26:45
+de la masa, eh, los apoyos, la rigidez, ¿cierto?
+1:26:51
+Me acuerdo que en clase vimos la ecuación de movimiento y que
+1:26:56
+por por la segunda ley de Newton podemos ver el sismo como fuerza, como masa por
+1:27:03
+aceleración. Por eso utilizamos el espectro de aceleraciones, que es como
+1:27:08
+el más importante en el diseño de en la ingeniería civil.
+1:27:13
+E que el componente más el Sí, la variable más importante es el periodo.
+1:27:22
+M. Bien, bien. ¿Y qué pasa cuando
+1:27:29
+qué tiene de particular para seguir con con creo que que ha descomplementado
+1:27:33
+bastante lo que lo que han dicho antes, ¿qué pasa cuando cuando diseño un
+1:27:37
+puente? ¿Qué tengo que tener? Estamos hablando en el contexto sísmico.
+1:27:42
+¿Qué me obliga el código a considerar en la modelación numérica de un puente a
+1:27:47
+diferencia de un edificio, pues el periodo
+1:27:53
+de ¿Quién le suena esa pregunta?
+1:27:55
+La masa. La masa que consideramos extra de la pila.
+1:27:59
+De la pila. Está bien. ¿Qué más? ¿Qué más me dice el código? Les he mostrado
+1:28:04
+el artículo como tres veces. Interacción con la estructura.
+1:28:07
+¿Cómo es? Interacción solo estructura. Está hablando alguien que no se
+1:28:13
+identifica. Tengan cuidado. Yo acá, Juan Pablo.
+1:28:17
+Ah, interacción sobre la estructura, a diferencia de un edifico, ¿no? Eso
+1:28:22
+significa considera que la base de la del del de la columna del edificio de
+1:28:27
+las perdón de la columna del puente o las columnas del puente no está fija
+1:28:32
+como a menudo se hace en un edificio, sino que es flexible porque el suelo
+1:28:37
+circundante a pesar de que haya pilotes metidos en el suelo, como comúnmente
+1:28:41
+construir los puentes, engrana la flexibilidad del suelo.
+1:28:46
+Entonces ahí considero interacción suelo estructura. Y para eso, Juan, ¿qué vamos
+1:28:51
+a hacer a la luz del cálculo manual? Pues no se considera la base como si
+1:28:57
+estuviese empotrada, sino que se considera como como apoyos, como si
+1:29:02
+fueran resortes. Entonces toca sí considerar como el la flexibilidad del
+1:29:08
+suelo. Y eso a la luz del curso de dinámica,
+1:29:11
+para quienes lo han visto, es un segundo, ¿qué?
+1:29:16
+Un segundo grado de libertad. Eso ya. Eso es todo lo que yo quiero enseñarles
+1:29:21
+en lo que queda el curso. ¿Está claro? Sí.
+1:29:25
+Ahora díganme qué no está claro hasta ahora. Quiero escucharlos porque la
+1:29:29
+fase, "Profe, sí está clarísimo." Ah, perfecto. Entonces, díganme qué no está
+1:29:34
+claro. Nada, nada está
+1:29:40
+la oflarity. Nada está falto de claridad.
+1:29:50
+Yo quiero, yo quiero es que nos ayudemos, muchachos, no avanzar por
+1:29:53
+avanzar y entregarles un material para torturarlos, no. Esto, esto que les
+1:29:58
+estoy mostrando es simple,
+1:30:02
+es simple. Hay todo un una conocimiento
+1:30:08
+superrousto para hacer modelación numérica de múltiples grados de
+1:30:12
+libertad, análisis time history, espectrales, como lo van a hacer ustedes
+1:30:17
+en su práctica porque es que eso está ya metido en los softwares y ustedes solo
+1:30:22
+tienen que aprender es a seleccionar las cosas y meter la función espectral, el
+1:30:27
+espectro del código, el terremoto y ya. Eso es s sofisticado y está muy bien
+1:30:33
+hecho en en los softwares de de comerciales confiables,
+1:30:38
+pero más importante que eso es que ustedes tengan un concepto simple a
+1:30:41
+mano. Eso es lo que quieren. Understanding.
+1:30:47
+A menudo es a menudo cada vez más ya dejé de grabar
+1:30:53
+porque ya

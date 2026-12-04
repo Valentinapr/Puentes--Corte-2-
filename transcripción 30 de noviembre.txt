@@ -1,0 +1,1255 @@
+transcripción 30 de noviembre 
+0:00
+que ser para la tarea y o el examen. Y las preguntas que ustedes hagan para
+0:08
+aclarar en el camino son importantes. Entonces, miren, la clase pasada nos
+0:12
+quedamos en que fabricábamos un modelo así
+0:19
+en donde la interacción sobre la estructura era ese resortico. Eso se ve
+0:23
+como muy simple, como muy trivial, un simple resorte allí, pero es una buena
+0:31
+aproximación porque ese resorte involucra toda la flexibilidad del
+0:37
+cimentación, siendo la cimentación el conjunto pilote suelo.
+0:42
+Y este resorte que habíamos puesto acá estaba asociado a aquí el resorte, pero
+0:50
+yo no sé de dónde salió ese valor, pero ustedes ya vieron en las notas que están
+0:55
+en su en la citación de la clase.
+1:02
+Venimos con las mismas con con las mismas
+1:09
+notas de varias clases. Por eso
+1:17
+estoy volviendo a abrir el mismo material que tienen ustedes. Hay un
+1:21
+ejemplo específico que contiene la versión full de esto de interacción
+1:25
+sobre estructura. Ustedes lo deben seguir. Deberían preparar el modelo,
+1:30
+deberían replicar esto que yo ya les he mostrado acá.
+1:35
+Este no es otra clase, perdón. Estoy buscando
+1:41
+abrir. Este es Ahí está. Ese es el ejemplo que
+1:47
+estamos siguiendo en general, el modelo de de un puente que tiene una pila
+1:52
+intermedia y que esa intermedia le damos todas la
+1:57
+responsabilidad. Y en ese modelo
+2:04
+para la interacción sobre la estructura hemos estado haciendo esto.
+2:10
+¿Qué va con estas este cálculo que tengo acá? es el mismo que que está contenido
+2:16
+en la en las notas. Para un pilote de 50 cm hay una inercia, hay un caso H que es
+2:22
+del módulo de reacción del suelo que por defecto es 20. Eso lo tenía hace un
+2:27
+segundo que lo abrí y con ese 20 yo calculo una longitud equivalente de de
+2:34
+del voladizo, lo que representa la rigidez y como son dos pilotes, me da
+2:38
+una rigidez allí. O sea, este número es este mismo que está acá. Si yo tomo este
+2:43
+resorte, ¿no?, que era lo que habíamos hecho la
+2:48
+clase pasada antes de jugar un poco con ese valor y le aplico, le asigno ese
+2:55
+resorte, estoy repitiendo un poco, aunque parezca cosa de loros de repetir
+3:01
+uno termina finalmente escuchando. Ustedes, ustedes, ustedes me escucharon
+3:08
+que en la entrega del examen les pedía colocar,
+3:15
+escriban en cada página, página uno de cinco, página dos de cco, página tres de
+3:21
+cinco. ¿Cuántas veces creen que yo creo que repetí eso en durante el examen?
+3:30
+¿Cuántas veces? ¿Cuántas veces escuchó alguien? Dígame si si saben de qué estoy
+3:34
+hablando. Durante el examen les di la instrucción de colocar y esto no es
+3:39
+menor, ojalá escuchen realmente esta vez alguien me dice, "M Carolina, dime
+3:46
+cuántas veces recuerdas tú que yo di esa instrucción durante el examen.
+3:52
+Por favor, marca página con página X de tanto." Página X de tanto. ¿Para qué?
+3:59
+Pues para facilitarme que yo no fuera a perder ninguna página. Ya califiqué sus
+4:03
+exámenes y ya tengo las normas. ¿Cuántas veces escuchaste tú esa instrucción,
+4:07
+Carolina? Por ahí
+4:11
+cuatro. Cuatro.
+4:14
+Escuchaste bastante. Dije cuatro veces,
+4:19
+pero hay personas y esas personas necesitan escuchar esta vez. Si no
+4:24
+escucharon las cuatro por lo menos que escuchó Carolina, yo creo que fueron más
+4:28
+de cuatro. necesitan escuchar esto. Pregúntense por qué no escucharon.
+4:34
+Porque cuando alguien les está dando una instrucción que es relevante y ustedes
+4:37
+no atienden, necesitan revisar algo en su en su manera de comunicarse. Era
+4:43
+relevante. A ustedes les parecía tal vez extraño o o de pronto no vieron
+4:49
+la importancia, pero créanme que acomodar 30 documentos que no tenía
+4:54
+grapadora era importante que colocaran y y varias personas no lo hicieron. No lo
+4:58
+hicieron. Bien, entonces esas personas que no lo
+5:02
+hicieron, afortunadamente mantuve el paquetico enorme, pero les aconsejo a
+5:07
+esas personas que no siguieron esa instrucción que revisen cómo se están
+5:12
+comunicando. No es un tema bien. Entonces ese resorte yo lo he asignado
+5:18
+acá. Es el mismo resorte que estoy calculando con el módulo de reacción de
+5:21
+20 con esta fórmula y y en función de la solución de autovalores y autofactores,
+5:28
+eso me da un periodo de punto 84. Así que si corro este modelo que acabo de
+5:34
+de ajustar, el periodo de viración, el primero
+5:38
+me da del orden de punto 84.85, 185. Ahí está 186 me da con el cálculo manual y y
+5:46
+el segundo periodo que es este, ¿no? El segundo modo de vibración pun 21.22.
+5:54
+Bueno, a este le pego menos en ese en ese modelo manual. En este modelo.
+6:00
+Bueno, no sé por qué creo que que es un tema de la masa. Verifiquemos cuál es la
+6:05
+masa que está ahí asignada en este punto.
+6:10
+43,418. Creo que la masa es, a ver, la masa de
+6:16
+la cimentación es este número 21,000. La tenía mal. Vamos a hacer ese ajuste. En
+6:22
+ese nudo puedo asignar la masa. Acuérdense que esto de interacción sobre
+6:26
+la estructura es la flexibilidad de la cimentación y la masa susceptible de
+6:32
+acelerarse o de generar fuerzas inerciales porque el dado está en
+6:35
+superficie y y genera un una inercia adicional. Entonces, en este nudo yo voy
+6:43
+a asignar una masa consistente con lo que está en la hoja de cálculo. Eso lo
+6:47
+movimos para adelante y para atrás. Y si ustedes tienen paciencia, miren las
+6:50
+otras clases, van a entender por qué estaba otro número aquí. Lo estoy
+6:54
+ajustando para volver a estos números que están en la pantalla, que son los
+6:58
+mismos números que están en las notas, ¿no? Que están en las notas son punto 84
+7:03
+el primer periodo y punto 15 el segundo. Ahí está. Estos mismos punto
+7:10
+pun 86, perdón, y punto 15. Y como ya ajusté ahora la masa, vamos a ver cuánto
+7:14
+me da ahora. El segundo periodo me da punto 15. Daba diferente, bueno, hace un
+7:19
+rato porque tenía otra masa. Entonces, resumen, ahí acabo de volver al modelo
+7:25
+que está en estas en este cálculo, en estas notas que ustedes tienen, solo
+7:31
+para partir de ahí nuevamente y vamos a volver a cambiar cosas.
+7:36
+El primer cambio que hicimos ya la clase pasada era que en lugar de representar
+7:42
+con este resorte equivalente en la base de la columna, en la versión full de
+7:47
+modelación numérica que ustedes harían en un diseño tradicional, ustedes harían
+7:51
+algo como esto, ¿no? Ahí quedamos en el modelo. y les dije, "Bueno, ¿de qué
+7:59
+tamaño de qué tamaño queremos este
+8:04
+esto?" esto esto está cada 50 cm. No sé si lo recuerdan. Voy a a quitar aquí los
+8:10
+ejes locales solo para mostrar. Lo que introduje fue un montón de de pedacitos
+8:15
+de piloto. Estoy modelando como físicamente eh más cercano más cercano a
+8:22
+lo que físicamente es la configuración de de esta cimentación. una columna que
+8:27
+se apoya sobre un dado, siendo este modelo plano, pues eso es una viga, ¿no?
+8:30
+Más este elemento, la la el dado y ahí para abajo el par de
+8:36
+pilotes, porque hemos supuesto todo el tiempo un par de pilotes. Mírenlo acá,
+8:41
+dos pilotes en un modelo plano es como un slice de un puente. Acuérdense que
+8:46
+esto es un pedacito de un puente, una franja de
+8:50
+un puente, pero para efecto práctico de modelación y entender los números es
+8:54
+suficiente. Entonces, hay dos pilotos no más.
+8:58
+Y en este modelo que trata de representar la configuración física más
+9:03
+cercana, pues esos dos pilotes se extienden. Sabrá Dios cuánto. Eso lo
+9:08
+tiene que decir el geotecnista, ¿no? Miren que esta rigidez está asociadas al
+9:13
+tema lateral, está asociada a la capacidad del pilote que determina
+9:18
+cuánta longitud se necesita. Ese es otro criterio, otro eh aspecto del diseño
+9:26
+del puente que lo indica el geotecnista, qué tan largo debe debe estar el pilote.
+9:32
+Y yo había modelado esto de 5 m. Si lo ven aquí, esto llega hasta de 10,
+9:37
+perdón, esto arranca, no de cinco, arranca en -5. La coordenada 7 llega
+9:43
+hasta -10. O sea, este pilote es de de 5 m. Pero yo puedo replicar
+9:49
+esto un poquito más. Voy voy primero a a quitar este nudo acá
+9:57
+para replicar esto cada 50 cm. Y voy a replicar esto
+10:04
+10 veces. De esa manera. Si lo hice bien, esto me queda de 10 m porque
+10:10
+arranca la coordenada aquí a la derecha arranca -5 y llega hasta -10 -15,
+10:16
+perdón. Entonces acá voy a volver a colocar
+10:21
+estas condiciones de borro, algo así. ese pilote,
+10:28
+si lo refrescando un poco lo que hicimos la
+10:31
+clase pasada, ese piloto tiene una sección que se llama piloto. Y si miro
+10:37
+en qué consiste esa sección llamada pilote,
+10:40
+pues es una sección circular de 50 cm y tiene un módulo de elasticidad que para
+10:47
+efectos del análisis elástico que se hace en un diseño es todo lo que cuenta
+10:50
+en esta en este en este cuadro. tiene un módulo de elasticidad
+10:55
+megapascales de ese número. Yo no sé cuánto le pusimos aquí el módulo de
+11:00
+elasticidad. Voy a Aquí está el número, miren. Megapascales. Ese es el número
+11:06
+25,290 o 25,288,
+11:10
+que es el número que está ahí idéntico. Así que si esta modelación es
+11:15
+equivalente, que es lo que vamos a ver, haber modelado esto como estaba,
+11:22
+así con un resortico en la base, debería parecerse a esto.
+11:28
+Yo les dije, bueno, el pilote, hay un pedacito aquí de pilote que en grande.
+11:32
+Entonces, lo que hicimos, además recuerden, el pilote
+11:39
+tiene una masa nula porque el piloto está enterrado.
+11:45
+Entonces, la representación, la equivalencia a esa modelación
+11:49
+numérica de que esté enterrado bajo la suposición de que el pilote se mueve con
+11:54
+el suelo, es que no se acelera. sísmicamente no
+11:58
+tiene distorsiones, un movimiento inercial adicional. A
+12:02
+diferencia de la columna, la columna está sobre la superficie, así como la
+12:06
+superestructura. Cuando el suelo se mueve,
+12:10
+la columna se mueve un poquito más encima de eso o se distorsiona.
+12:14
+Consistente con este dibujo. Hay cosas ahí para recordar en términos de
+12:18
+modelación. Ustedes deberían tomar nota porque no
+12:22
+son tan obvias. Estoy hablando de algo como este. Y si
+12:30
+si se acuerdan de este dibujito, miren que
+12:34
+la columna se mueve en adición al suelo, por encima del suelo. Entonces
+12:40
+términos de representación numérica es equivalente a a que la el efecto
+12:46
+inercial en la columna está activo, existe.
+12:50
+Contrario a eso, el pilote que está enterrado
+12:53
+no le coloca uno a menudo masa. Eso a qué es equivalente? a suponer que
+13:00
+el pilote solo se distorsiona con el suelo, pero el pilote no está libremente
+13:06
+suelto para que genere fuerzas inerciales. Es la manera como se
+13:10
+representa en en modelación de puentes. Siguiendo con este modelo, entendiendo
+13:19
+que ahora estamos haciendo una configuración más de la de la
+13:23
+cimentación, en lugar de hacer un resorte más parecido a esto, entonces yo
+13:27
+ya no necesitaría estas equivalencias de un resorte, ¿no?
+13:32
+Sino que directamente le pongo lo que ya le he puesto, el pilote de de 50 cm.
+13:41
+Aquí en esta chapata yo he modelado esto con una sección que ya creo que ajusté,
+13:46
+lo hice después de la clase pasada llamada footing,
+13:51
+que es de 30 por 60, pero en el momento de inercia alrededor del eje 3,
+13:57
+o sea, la flexión eh que se produciría aquí en este plano,
+14:04
+le estoy colocando una inercia muy grande, casi que va a ser como un dado
+14:07
+indeformable en flexión en ese plano de la figura.
+14:11
+Esa es la equivalencia. ¿Por qué? Pues porque sí, para no inventar mucha cosa
+14:17
+estrictamente, ¿qué debería hacer? Pues mirar de qué tamaño es el dado y
+14:21
+modelarlo con las dimensiones que son. ¿Por qué estoy haciendo esto? porque el
+14:26
+dado a menudo es robusto, grueso y hm en vez de salir a buscar el dado que no
+14:33
+está en esta representación numérica, acá no más es la rigidez lateral de cada
+14:38
+pilote, pues lo supuse rígido, por llamarlo de cierta manera, rígido a
+14:43
+flexión y conectado a los pilotes y distanciado,
+14:48
+les había dicho, distanciado del orden de de tres diámetros de piloto.
+14:55
+El pilote es de 50 cm más o menos, 1 y5, pero estos me quedaron a 2 m. Miren la
+15:02
+coordenada aquí. Menos 1 + 1. Sí, un poquito más de 3 diámetros del piloto.
+15:09
+Esto es algo realista o práctico, pero esto que estoy modelando no es idéntico
+15:15
+a esto. Se puede parecer. Entonces, miremos qué
+15:19
+tanto se parece. La otra cosa que hice para completar
+15:24
+esta representación del modelo más cercano a lo que es físicamente la
+15:28
+configuración fue colocarle el resorte acá. Este resorte,
+15:34
+este resorte dice ahí 250,000. Entonces, para compararlo con este
+15:39
+modelo, voy a volver a los valores que que debería tener. Ese 250,000 es cuando
+15:45
+puse un uno acá. Miren, aquí aparece un 250,000.
+15:49
+¿Qué es eso? que cada resorte que yo voy a colocar acá
+15:55
+corresponde al al suelo reaccionando contra el resorte, el el suelo
+16:00
+reaccionando contra el pilote, perdón, el pilote trata de moverse porque pues
+16:04
+la superestructura empuja y el suelo reacciona con un resorte
+16:11
+en términos de esfuerzo divido por por longitud. Entonces, este resorte que
+16:16
+hace parte de la de la de la definición del suelo, que se llama módulo de
+16:22
+reacción del suelo, por ejemplo, es uno de los nombres, no creo que sea el único
+16:26
+que tengan los tecnistas para eso. Yo lo multipliqué para convertirlo a un
+16:31
+resorte lineal por el diámetro del pilote y por la longitud aferente,
+16:36
+siendo la longitud aferente la distancia entre un número. Entonces, cuando le
+16:40
+había puesto un mapascal, que no es lo que está en las notas, estoy
+16:44
+mencionándoles para volver a colocarlo en las notas, este número era lo que
+16:48
+está ahí, 250,000. Mírenlo aquí, 250,000. Pero en realidad
+16:54
+el que estamos trabajando es con 20. Aquí están las notas con 20. 20
+16:59
+megapascales por metro. Voy a volverlo a mostrar. Mlo acá.
+17:03
+El módulo del suelo es 20 megapascales por metro. Ahí está.
+17:07
+Voy a volver a ese 20 megapascales por metro y este debería ser el resorte, ese
+17:13
+valor de que dice ahí 5 millones de newton por metro es el resorte
+17:20
+equivalente en cada uno de esos nudos. Así que si yo tomo todos esos nudos y lo
+17:25
+hago más rápido así, le asigno un resorte
+17:31
+así en la dirección X, esto está en Newton por metro. Entonces ahí ya quedó
+17:37
+asignado. Y si corro este modelo,
+17:44
+este modelo debería ser razonablemente comparable
+17:49
+con este modelo. Estos dos modelos deberían poderse comparar.
+17:54
+El primer modo de vibración, el primer periodo en este modelo es punto 85,
+17:58
+que es este mismo punto 86. Y en este nuevo modelo que acabamos de
+18:04
+configurar con todas las geometríes es pun 86. No está tan mal. Sí, el primer
+18:10
+modulo. Primero, ya habíamos dicho la clase pasada que
+18:15
+aunque esto no representa toneladas metro como tal, sí muestra un contorno
+18:19
+de de momentos, ¿no? Yo yo para hacerlo más visible
+18:25
+podría tal vez mostrar solo
+18:30
+los pilotes. Ahí está. Ahí estoy mostrando solo los
+18:37
+pilotos. Antes estaba mostrando lo de arriba y por eso a la luz de la escala
+18:41
+no se veía. Miren que el momento flector, si se quiere llamar,
+18:47
+es el momento flector, perdón, el momento flector en el pilote, la el
+18:51
+mayor efecto está por ahí arriba, ya lo habíamos visto en el modelo de la clase
+18:54
+pasada. Y esto justifica cómo es que o ilustra, más que justificar, ilustra
+19:00
+cómo es que esta formulación me indica a mí que hay una longitud
+19:05
+finita en la parte alta del pilote que es suficiente para representarle los
+19:10
+efectos. Eso solo para volver a a mostrarles lo
+19:14
+mismo. El segundo modo, voy a mostrar todo el
+19:18
+modelo ahora. El segundo modo en este modelo,
+19:26
+una cosa por allá suelta, nada que ver, nada que comparar con el
+19:31
+otro. Vamos a a vamos a mirar aquí el segundo modo
+19:36
+en términos de masa nodal, que es esta tablita.
+19:41
+El segundo modo acá en X
+19:49
+es justo el dos. Bueno, dice que es el dos y el modo es
+19:56
+este, pero no se parece al que nosotros estamos buscando. Busquemos a ver si
+20:00
+tenemos suerte. Algo así, algo así. No sé si lo si lo ve. El
+20:06
+segundo modo que nuestro modelo simple y más parecido el que ustedes
+20:13
+dejarían a mano, que es de 2 gr de libertad, el segundo modo es algo así,
+20:17
+¿no es cierto? Que se mueve la cimentación y la superestructura casi no
+20:20
+se mueve, se mueve poco. Hor dicho que el movimiento está concentrado en la
+20:24
+cimentación. En el segundo grado de acá, este modo, en este modelo da punto 15,
+20:28
+punto 16. En este da similar punto 15. Noten que el número del modo pues es
+20:35
+solo un número que corresponde a la solución numérica
+20:40
+interna del programa, pero el segundo modo en este caso es el modo seis que
+20:45
+compara con el modo dos en este modelo. Solo para que vean que que la vida no es
+20:51
+tan fácil, a veces no es tan obvio la comparación. Y una cosa es el número el
+20:57
+que corresponde al orden con que el modelo
+21:01
+nombra cada modo y otra cosa es la importancia. Entonces, con esto es
+21:07
+evidente que hemos hecho una comparación en que ustedes dirían,
+21:14
+"Yo puedo modelar todo esto así con este valor
+21:19
+de reacción, de módulo de reacción del suelo, colocándole a cada pilote
+21:25
+en su en su en cada uno de sus nudos en una longitud aferente, un resorte." Esa
+21:29
+es la versión full. Pero en el entendimiento del concepto, a
+21:34
+través de esta metodología de longitud equivalente, ustedes calcularían un
+21:39
+único resorte para colocarlo aquí en la base y los
+21:45
+resultados de esos dos modelos se parecen. No son idénticos, pero se
+21:49
+parecen. Resumen que en reemplazo de esta versión
+21:55
+full, como se haría en un diseño normal, esto es lo más full que que les puedo
+22:00
+presentar acá, no es super full, no está completo el puente, pero esa es la
+22:05
+versión completa de interacción sobre la estructura en términos de hm
+22:11
+en términos de de lo que se haría en un diseño normal,
+22:18
+pero en términos de entender un poquito más ustedes construirían esto. Bien,
+22:24
+preguntas hasta allí. Listo. Entonces
+22:32
+ustedes tienen un un primer modo de vibración que es algo
+22:38
+así. Este primer modo de vibración 85 deberíamos ser capaces de
+22:48
+buscarlo aquí en el espectro. Punto 85. Punto 85.
+22:54
+Ese punto 85 segundos está como por acá. Ahora punto
+22:59
+85 segundos. La ordenada espectral, la aceleración de
+23:04
+diseño es punto 46g.
+23:10
+Era el que teníamos acá cuando hicimos el cálculo sin considerar la interacción
+23:15
+sobre la estructura. Entre otras cosas, ya les dije la clase pasada que el
+23:19
+primer modo de vibración, a pesar de flexibilizar la base, parece no
+23:24
+afectarse mucho. Parece esto es esto es eh razonable o generalizado para
+23:32
+puentes, porque independiente de cuán flexible, cuán rígido sea el suelo,
+23:39
+para el primer modo no se mueve mucho la aguja.
+23:42
+para el primer modo, para el primer periodo. Mírenlo acá de nuevo. El primer
+23:46
+periodo era es punto 86. En este modelo lo podemos hacer la
+23:53
+comparación más rápida. Voy a modificar este rápido, este modelo. Punto 85. Y si
+23:59
+yo por un momento me olvido de esto y empotro esta base,
+24:04
+o sea, que elimino, de tajo la interacción sobre la estructura, vuelvo
+24:08
+y corro, eso que era punto 85 con la interacción sobre la estructura baja
+24:14
+punto 83. O sea, ese primer modo parecería no afectarse mucho. Eso
+24:18
+también es algo como un repaso de la clase pasada.
+24:22
+Así que este cortante que está en las notas o esta fuerza sísmica equivalente,
+24:27
+ya sea pun 85, pun83, parece similar
+24:33
+y eso multiplicado por la altura de la pila da 52 toneladas metro. 52 toneladas
+24:39
+metro. 52 toneladas metro debe ser el número
+24:43
+que está por aquí en algún lado. Mírenlo acá.
+24:47
+Momento en la base de la pila cuando dice esto a mano 52 tonelad metro.
+24:54
+Si yo tomo ese valor de 52 toneladas al metro, que viene de un análisis
+25:00
+espectral, de considerar el primer modo, de mirar el periodo fundamental,
+25:04
+buscarlo, concentrar eso a nivel de la superestructura donde está el tablero,
+25:09
+me da un momento en la base de la columna del orden de 53, entre otras
+25:15
+cosas había, bueno, no lo tengo aquí el
+25:18
+espectral, no no lo voy a volver a correr, pero si yo tomo ese valor de
+25:23
+52. Un segundo, voy a escribir.
+25:28
+52 toneladas al metro. ¿Cómo puedo estimar la carga axial? que acuérdense
+25:34
+es el trabajo que les voy a dejar para el proyecto o o la tarea o el
+25:38
+examen. Si yo tengo
+25:43
+este sistema cambiando mi pantalla,
+25:55
+profe, más o menos así. Gracias.
+25:59
+Tengo este es el pilote y ahora después de hacer el análisis
+26:05
+espectral con el primer modo, dibujo el espectro.
+26:13
+Ya hay un primer modo que yo saqué de algún lado
+26:17
+y saqué una aceleración. Y esto,
+26:22
+voy a hacerlo más claro el punto está casi a nivel de la superestructura
+26:26
+porque porque la masa en la columna también hay
+26:31
+masa y en el dado también hay masa, entonces lo mueve un poquito más, pero
+26:35
+para efectos prácticos, digamos que está ahí ya ahí concentrada
+26:40
+para efectos prácticos, ¿no? Entonces esta fuerza sísmica es esa aceleración
+26:46
+multiplicada por la masa. Y esto me dio ya después de todas un análisis, me dio
+26:51
+un momento en la base del orden de 50
+26:56
+toneladas metro.
+27:00
+Ese 50 toneladas metro ha devolverse carga axial. De ahí viene el efecto de
+27:04
+carga bajo la condición de sismo, ¿no? Porque la
+27:08
+condición de sismo es un vuelco en general en la base y si tengo un par de
+27:13
+pilotes como este o pares de pilotes, pues se genera un vuelco y ese vuelco se
+27:18
+convierte en una compresión y una tracción, si se quiere, en estos
+27:23
+pilotes. Y estos pilotes están separados en el modelo que construy 2 m.
+27:29
+Así que el cálculo de carga axial de compresión o tensión que son iguales en
+27:34
+magnitud es cuestión de tomar el momento en la
+27:38
+base y dividirlo por Z. Divirlo por Z, siendo Z 2 m, ¿no?
+27:47
+Si hago ese equilibrio, este número se vuelve
+27:53
+aquí tengo el momento, ¿no? Es el orden de en toneladas.
+27:58
+del número que ya tenía. Si este número lo divido por
+28:03
+por 2 m, que es lo que tengo de brazo, eso en toneladas me da el orden de 26.
+28:10
+Entonces, en este modelo, yo puedo pedirle al programa que me indique para
+28:18
+el caso espectral, que no lo he corrido acá, voy a correr el espectral.
+28:22
+Acuérdense que el espectral, voy a a solo a recordar aquí rápido, el
+28:27
+espectral es un estado de carga en que le introdu al programa un espectro.
+28:32
+¿Cuál espectro? Bueno, pues el que es con el que estamos trabajando, que es
+28:36
+este. Una meseta se llama este punto alto, el platón o la la parte alta, una
+28:42
+meseta en 0.6g que debería ser esto, ¿sí? en ese estado
+28:47
+de carga de CSP14 que yo lo denominé dentro del programa en load cases,
+28:56
+porque hay que después definir en load cases algo que se llama sismic spectrum,
+29:02
+el tipo sismic spectrum. Y ahí le puse esa función espectral multiplicada por
+29:08
+la aceleración. Es un un recordero de lo que ya habíamos hablado antes. Así que
+29:12
+me falta correr esto. Sismic Spectrum. Voy a correrlo
+29:18
+que no lo había corrido. Este, pues va a correr ese. Ya había corrido
+29:23
+el otro. Y le voy a pedir al programa que me diga para ese sizum. Los periodos
+29:29
+no dependen de ese nuevo cálculo, son independientes, pero lo que sí quiero
+29:33
+ver es la carga axial en el estado de carga Sismic Spection.
+29:40
+Y esa carga axial que está marcada aquí la muestra uniforme en todo el pilote
+29:44
+porque miren que el pilote está libre axialmente. Está libre
+29:49
+axialmente en este modelo, cosa que no es realista, ¿no? Pero axialmente está
+29:55
+libre. ¿A qué me refiero axialmente? Pues que transversalmente no está libre,
+30:02
+está restringido por el suelo que estoy representando con ese resorte
+30:05
+horizontal. Pero aunque no lo estoy incluyendo allí,
+30:10
+sí existe en la
+30:16
+en el concepto de de la forma de trabajo de un piloto.
+30:23
+existe consistentemente con lo que ya vieron ahí,
+30:27
+además de un pilote horizontal, que es lo más relevante para efectos de
+30:35
+de la carga lateral, estoy pintando esos resorticos que ya vieron en el modelo.
+30:44
+pilotes están acá, ustedes ya saben cómo se representa esto, pero esto es un
+30:48
+piloto horizontal. Pero la realidad del comportamiento
+30:57
+geotécnico del del pilote, que es un elemento en principio estructural, pero
+31:03
+es un pilote que interactúa con el suelo. De ahí el nombre de interacción
+31:06
+sobre la estructura es que el pilote cuando se le carga, ¿dónde es el piloto?
+31:13
+Vamos a suponer que esta es el suelo. Cuando el pilote se le carga,
+31:23
+reconociendo que no solo hay cargas laterales, sino verticales, el peso está
+31:26
+siempre allí, pues el pilote trabaja bajo distorsión lateral y también
+31:31
+verticalmente. y verticalmente a menudo lo que sucede es que por el fuste hay
+31:38
+una fricción que se desarrolla en términos de modelación numérica,
+31:44
+aquí aparecería que lo voy a tratar de dibujar sin enredar mucho, un estoy
+31:49
+poniendo el puntico al lado no más para que hacer gráfico fácil visualizar.
+31:54
+Aparecería en cada uno de esos nudos un resorte vertical también. Ese resorte no
+31:59
+lo estamos incluyendo en esta modelación, lo estoy despreciando.
+32:04
+Para efectos de de carga lateral no es muy no es muy
+32:10
+impreciso, pero para efectos de cómo se distribuye
+32:14
+la carga vertical axial en el pilote, pues sí, no lo estoy incluyendo. Lo que
+32:19
+pasa en términos de carga vertical, de carga
+32:25
+axial, perdón, voy a dibujar un diagrama de carga axial.
+32:28
+solo axial en el piloto. El piloto arranca aquí y termina acá. Se espera
+32:35
+que la máxima carga axiale en el pilote de concreto esté arriba y de ahí para
+32:40
+abajo se difumine. Eso sería un perfil de carga axial
+32:45
+estándar en un piloto. Sí tiene fricción que lo va a detener suelo. Ahora, si el
+32:51
+pilote está en otras condiciones, el pilote está así, por ejemplo,
+32:59
+voy a volver a dibujar lo mismo, solo para ser claro el punto. Aquí está el
+33:04
+suelo y voy a cargar, estoy hablando de
+33:09
+sistema vertical y voy a cargar nuevamente el pilote
+33:14
+verticalmente. Y resulta que en este caso el pilote va a un estrato
+33:21
+resistente. Voy a marcarlo así con tal vez con este
+33:25
+color. Aquí está la roca. Si el pilote llega a la roca, que en la
+33:31
+mayoría de los casos no lo hace porque la roca no está por todos lados, el que
+33:35
+tecnista debe decidir recomendarle en la estructural que la transferencia de
+33:39
+cargas del pilote al suelo sea en la mayoría de los casos así como estoy
+33:45
+resaltando acá, por el fusto, por el perímetro circunferencial del pilote,
+33:51
+por el fusto, por la piel. Entonces, la punta del pilote en
+33:56
+términos geotécnicos no trabaja o o no existe, pero si el pilote llega a roca,
+34:01
+lo que hace es trabajar por punta. trabajar por punta es algo más o menos
+34:07
+similar a lo que yo coloqué sin intención, en el sentido de que puse acá
+34:13
+un un ping, un pin. Entonces, el resumen de toda
+34:19
+esta historia es no más para que sepan que hay diferentes maneras de trabajar
+34:22
+el pilote en general por el fuste y por la punta y eso se los tiene que decir un
+34:27
+geotecnista. Pero para efectos del análisis sísmico,
+34:31
+del análisis cálculo manual, de contrastar con su modelo, lo que
+34:36
+necesitamos involucrar es el resorte horizontal,
+34:40
+ya sea con un modelo así o con un modelo así. Yo les voy a pedir
+34:46
+las dos cosas en su trabajo, las dos. Y tiene que ser resultados consistentes.
+34:52
+En relación con la carga axial. Para terminar el cálculo, acuérdense, carga
+34:57
+axial es sencillamente el momento entre la distancia
+35:01
+y ese momento entre la distancia nos dio el orden de 26
+35:05
+toneladas. Vamos a ver cuánto dice esto que es la carga axial. Y ahí nos
+35:11
+quedamos para el caso espectral. muestra que en
+35:15
+toda la altura del pilote, despreciando lo que sería la transferencia por fuso,
+35:21
+porque no la modelé, dice que la carga axial es el orden de,
+35:29
+vamos a colocar esto en toneladas, está 34
+35:35
+toneladas. Y en mi cálculo manual, esto me dio
+35:41
+26, ¿no? ¿Dónde están las otras fuerzas? O o
+35:47
+o dónde está la diferencia. Bueno, este modelo tiene varios modos,
+35:52
+¿no? Tiene varios modos. Tal vez uno puede forzar,
+35:59
+hagamos esto, a que el programa trabaje solo con un
+36:05
+modo. Voy a calcular exclusivamente el primero. Voy a volver a correr esto y a
+36:11
+ver cuánto me da, ¿no? A ver cuánto me da.
+36:17
+Y ese número ahora de carga axial. Ah, bueno, de hecho, miremos cuál es el
+36:22
+primer modo, ese que hemos sabido siempre, el orden de punto 86 segundos.
+36:28
+Y no hay más modos que que que el programa haya calculado. Ahora voy a
+36:32
+volverle a reír la reacción axial o la carga axial
+36:37
+interna en el piloto. Y esto está del orden B. A ver, voy a colocar esto en
+36:42
+toneladas. 27. ¿Sí notaron la diferencia? Ese 27 es
+36:50
+probablemente este número. No son idénticos, por supuesto. Hay un cálculo
+36:56
+sencillo, ¿no?
+37:00
+Aquí un cálculo de puro equilibrio. El momento en la base dividido entre la
+37:04
+distancia entre pilotos. Esos pilotos toman ese vuelco como un par de fuerzas
+37:11
+y y da el orden de 27. compara muy bien
+37:18
+con este 26, pero miren que este número antes daba 34
+37:22
+porque había más modos involucrados. Entonces, el primer cálculo del modo del
+37:28
+modo fundamental de vibración está asociado a ese equilibrio sencillo. Y
+37:32
+luego hay otros luego hay otros modos superiores que contribuyen también que
+37:39
+contribuyen bien.
+37:43
+Preguntas hasta allí. No hay ninguna pregunta, todo clarísimo.
+37:54
+No hay nada extraño, nada confuso, de verdad.
+38:04
+Bueno, muy bien.
+38:11
+Vamos a hacer una última modificación aquí.
+38:15
+Y esta modificación consistirá en que volviendo al número que habíamos usado
+38:23
+la el último minuto de la clase pasada, le voy a bajar un montón a esta
+38:29
+a la flexibilidad. El el suelo ahora es bastante malo. Deja
+38:33
+de tener 20 megapascales por metro para tener uno. 20 megapascales por metro es
+38:39
+lo que puede tener un suelo de Medellín, un suelo de Bogotá. Por ahí
+38:45
+pueden estar los números parecidos. suelo, un suelo, lo que se le llama un
+38:48
+suelo, no un estrato arenoso ni rocoso. Así que uno es un valor bastante bajo,
+38:55
+bastante bajo. Si uso este uno,
+39:00
+entonces tengo que actualizar el valor de del resorte equivalente
+39:09
+en este modelo. Voy a volverlo a modificar.
+39:14
+Voy a a corregir esto para que tenga interacción sobre estructura. Yo solo
+39:20
+restringo el desplazamiento vertical que es el U3.
+39:25
+Por si tienen curiosidad, les voy a explicar acá rápido.
+39:30
+Los nudos es donde uno asigna condiciones de borde o restricciones.
+39:35
+Y esto viene en el orden 1, dos y 3. Rojo, blanco y azul. Rojo, blanco y
+39:42
+azul. Así que el tres es azul, ese lo queremos restringir y la rotación
+39:47
+alrededor del dos, que es el blanco, también lo queremos restringir. Entonces
+39:51
+esto es restringir el desplazamiento vertical para que la fila no se hunda,
+39:57
+pero además de restringir la rotación alrededor del eje,
+40:02
+deía ser algo así. Y ahora voy a asignar un resorte que el
+40:08
+resorte lo voy a copiar según este nuevo caso que me acaba de inventar.
+40:13
+Voy a copiarlo acá. Lo voy a asignar en la base de esta columna,
+40:21
+perdón, sprints y en la dirección X le voy a
+40:25
+colocar ese valor de resorte en newton por metro. Ya considera los dos pilotos.
+40:31
+Copié ese número, lo pegué aquí new por metro y aparentemente ya hice el
+40:36
+cálculo. Voy a correr esto para hacer cuánto me
+40:41
+dan los modos de vibración. Al mismo tiempo voy a mirar esta hoja de
+40:46
+cálculo que ustedes pueden replicar, que es el cálculo sencillo de un sistema 2*
+40:51
+2 calculándole el determinante a una matriz de 2* 2. Que queda una forma de
+40:58
+estas muy sencilla, una forma cuadrática.
+41:02
+Cuando ajusté aquí el valor de 1 megapascal, flexibilicé el suelo,
+41:09
+el periodo de viración me da punto96. El primero,
+41:13
+este primer punto de periodo de duración me da punto94.
+41:17
+Claramente está cerca, antes daba punto 84. Y el segundo periodo de vibración
+41:22
+relevante en este modelo es algo así. Punto 34.
+41:29
+Aquí está punto 34. O sea, compara bien, compara bien. ¿Cuál sería el cálculo?
+41:37
+Este mismo cálculo en el otro modelo. Pues más que cálculo sería cuestión de
+41:45
+cuestión de, perdón, este no es el que quiero modificar. Cuestión de ajustar
+41:49
+las cosas, ¿no? Aquí como estamos modelando físicamente
+41:54
+la presencia de un dado que transmite, conecta a los pilotos.
+41:59
+Entonces aquí lo que tenemos que hacer es modificar este resorte que estaba en
+42:04
+500,000, pero ahora ese resorte
+42:08
+va a ser 250,000.
+42:13
+250,000 porque eso ya no eso debía estar en a ver en 5 millones yo. Sí, 5
+42:19
+millones. En vez de 5 millones ahora es 250,000. Entonces voy a copiar este
+42:24
+número, voy a ajustar todos estos resueltos, pues porque aquí estamos
+42:30
+suponiendo que todo esa todo la longitud del piloto está en el mismo estrato de
+42:35
+suelo, el mismo estrato. Y por eso pues utilizamos un único valor cuando está en
+42:41
+otro estrato. En este modelo si yo podría sectorizar, ¿no?
+42:47
+A estos primeros pilotos les pongo un resorte, a estos otro resorte y a esto
+42:52
+otro resorte. cuyo parámetro o cuyo valor fuente, que es este número, esta
+42:56
+letra, módulo de reacción, para cada estrato de suelo me lo daría el
+43:00
+geotecnista. Pero como en esta simplificación de
+43:04
+ejemplo todo tiene lo mismo, pues le voy a colocar a todos esos resortes en el
+43:09
+pilote el mismo resorte
+43:13
+horizontal, que es este valor, correspondiente a 1 megapascal por metro
+43:19
+y no el 20 que tenía originalmente, que es el mismo 20.
+43:23
+que está en las notas, en estas notas que ustedes han de seguir. Estoy
+43:28
+haciendo un ejemplo de contraste, sencillamente flexibilizando el suelo.
+43:34
+Al hacer eso, vuelvo a correr este modelo. Si lo hice bien,
+43:40
+no tengo que mirar ahora cuánto el periodo
+43:45
+de vibración. Debería ser algo comparable con lo que
+43:51
+ya tengo allá. 1.4 1.4
+43:55
+No sé si tengo acá, a ver que tengo aquí preciso acá tengo
+44:03
+una masa asignada que no aquí asigné un resorte que es del orden
+44:12
+de 25000. Eso está bien.
+44:17
+Y no sé si tengo acá un tema de masas. asignadas
+44:24
+unas masas que que que son esas masas
+44:31
+son la masa de la cimentación
+44:36
+de este número dividido por ejemplo por tres.
+44:43
+Ya les voy a explicar el tres. En cada uno de estos tres nudos,
+44:54
+vamos a mostrar las masas. Yo le he asignado
+44:59
+la masa que tenía ahí concentrada el dado y ahí pueden ver 7236,
+45:05
+que es este número en kilos. El sistema de unidades ahí está en
+45:10
+Newton y en metro. Y
+45:15
+aquí en esos tres, dividido entre esos tres, pues me da 7236.
+45:23
+Ahora este elemento de footingo que verificar que yo no le estoy poniendo
+45:27
+una masa adicional. Miremos cuánto tiene esto de masa.
+45:34
+cero. Entonces esa zapata, aunque tiene una rigidez grande, no tiene no tiene
+45:43
+eh masa y por lo demás creo que el modelo está
+45:48
+comparable, salvo. Miren que aquí me equivoqué. Esto debe ser lo que está
+45:52
+metiendo ruido en el modelo. Hay unas masas que yo asigné ahí accidentalmente.
+45:57
+Eso no era mi intención. Se las voy a quitar.
+46:01
+No sé si me siguen. Voy a mostrarles esto más fácil. Se cometen errores
+46:05
+modelando y es útil pues cometerlos delante de ustedes para que vean que
+46:11
+cosas pasan cuando uno cree que está haciendo algo en el modelo. Voy a
+46:14
+quitarle la sección para que se vea más clarito. Miren, hay unas masas aquí
+46:19
+modeladas acá arriba que es la masa de la cimentación que todos quedamos en que
+46:25
+era este número. Lo que fuera que le que le iba a poner
+46:29
+allí. No sé de dónde saqué este número, pero ahí está una masa que tiene el
+46:33
+dado. Y para incluirles en este modelo consistente con el hecho de que a la
+46:39
+zapata como tal le puse más acero, pues entonces en estos tres nudos leigno a
+46:44
+cada uno la tercera parte de esa masac. Hasta ahí bien. Pero accidentalmente en
+46:48
+estos nudos de acá abajo, yo no sé por qué se me fue una masa.
+46:53
+Entonces, a esos nudos que son de parte del pilote, que están bebidos en el
+46:57
+suelo y que por la consideración de modelación, ya les expliqué que no le
+47:02
+colocamos masa porque está embebido, tengo que quitarle
+47:07
+la masa. Entonces ahí las acabo de de quitar. Iba a volver a correr esto
+47:14
+esperando que ahora este modelo se parezca más al que al que tengo acá.
+47:20
+Esto ahora me dio un segundo y por acá me daba
+47:25
+pun 94. Parece ser que que hay mayor similitud.
+47:31
+Un segundo. ¿Cuáles son las diferencias? Bueno, ustedes tienen ahí que que notar
+47:37
+cosas. Acá en este cálculo, miren que era punto 96, cálculo manual de un
+47:43
+sistema de gros de libertad. Pun 96 1 o
+47:50
+pun 94. ¿Cuál está bien? Ninguno. ¿Cuál está mal? Todos. ¿Cuál es
+47:57
+la realidad de la estructura? Pues ojalá hagamos un experimento este
+48:03
+fin de semana para medir algo. Para medir algo.
+48:09
+No sé si alcanzamos a conseguir los planos o alguna información para que
+48:13
+ustedes tengan un estimado antes de llegar al puente. Pero si no, por lo
+48:16
+menos hacemos la medición. Vamos a ver cómo se dan las cosas.
+48:22
+Entonces, la última verificación para repetir el mismo proceso es que yo ahora
+48:27
+tengo un periodo aproximadamente de un segundo.
+48:32
+Ese periodo de 1 segundo lo voy a buscar en este aspecto, es con el que estoy
+48:37
+diseñando. Y para un segundo,
+48:43
+no sé si si soy capaz de de dibujarlo mejor o de den un segundo a ver si si
+48:51
+puedo ser un poco más preciso en el dibujo de ese espectro para que para que
+48:56
+saquemos un número más preciso para un segundo. Pero si no, dígan ustedes uno
+49:01
+está por acá, esto viene dando más o menos pun cu, no sé cuánto les da a
+49:04
+ustedes. ¿Cuánto creen que es eh la ordenada
+49:08
+espectral o la aceleración para un periodo de un segundo?
+49:14
+¿Cuánto les da ahí al ojo? Nada.
+49:24
+Punto 35. Sí, más o menos por ahí. 35. Sí, creo que ese es un mejor número.
+49:31
+Pun 35. 35. A ver si yo tengo el espectro aquí a la mano.
+49:37
+Puede ser que lo tenga, puede ser que no lo tenga. Si no, pues no nos queda punto
+49:42
+35 para un segundo. Esto da como punto 35.38.
+49:48
+Para no inventar aproximemos a la mitad entre líneas, o sea, 0.35.
+49:54
+Entonces, yo tendría que tomar ese 0.35, 35, reemplazarlo aquí y multiplicar por
+49:59
+la masa total, ¿no? Esa masa total,
+50:05
+vuelvo aquí este cálculo, es es 24,000. Bueno, yo lo tengo acá.
+50:12
+Masa total 24,000. Así que si tomo esta masa total,
+50:17
+voy a hacer el cálculo aquí al ladito. Tomo esta masa total, la
+50:22
+multiplico por 0.35 135. Lo multiplico por la altura de la pila,
+50:28
+que es, no sé si tengo la variable aquí a la
+50:33
+mano. La altura de la pila es,
+50:38
+no volver acá arriba si no vuelvo a ver la altura de la pila. Ustedes deben
+50:44
+recordar lo del modelo. No lo veo.
+50:51
+A ver. 4.25, profe. Ahí está.
+50:56
+4.25. La vieron estructura de la pila. Perfecto. Gracias.
+51:01
+Cuando ustedes me van en problemas, ayúden. No, no me pueden dejar ahí
+51:06
+pataleando en medio del océano. Vamos a ver si sale del mar. ¿Están viendo el
+51:11
+número? Entonces ustedes le lanzan un salvavidas al profesor.
+51:16
+Y voy a multiplicar esto por esto. Sí, aquí está. Entonces, la masa del sistema
+51:21
+de la superestructuras por ahí arriba, columna, masa, superestructura
+51:27
+multiplicado por la aceleración espectral para lo que es el periodo de
+51:30
+vibración. Ahora, una estructura más flexible, un segundo,
+51:35
+y multiplicado por la altura de la pila. Esa fuerza pseudoestática
+51:40
+con que estoy estimando el sismo en ese momento, pues genera un vuelco en la
+51:44
+base que es este número. Y ese número es toneladas metros, eso da 40.
+51:50
+Yo no me sé cuánto da antes, 50, no sé. Bueno, miremos cuánto da en este modelo.
+51:55
+Entonces voy a voy a mirar acá para este análisis
+52:01
+espectral, el momento tres. Quiero saber aquí en la base de la pila. Viene que es
+52:06
+un una una trayectoria lineal, ¿no? Consistente con
+52:14
+con una carga puntual por allí arriba. Eso en toneladas metro en la base
+52:21
+es del orden de 46, no está mal. 46 toneladas metro. Se el modelo. Bueno,
+52:29
+sí, 46. Ahí está. A mí a mano me da
+52:35
+40. Le quito los decimales, 40. Y ahora este
+52:40
+momento lo voy a dividir por cuánto para obtener la carga axial de cada piloto.
+52:47
+Díganme, pues, por la distancia entre pilotos,
+52:52
+¿no? ¿Cuántos eso? Y esto calculado en toneladas, porque
+52:59
+este es el momento flector en la base de la pila, tomado por dos pilotes como un
+53:04
+par. igual de 20 toneladas.
+53:09
+Entonces, lo próximo que vamos a hacer para este mismo cálculo, ¿cuánto es la
+53:12
+carga axial para ese piloto? Y ahí dice el orden de
+53:22
+mirando el mismo piloto. Ups.
+53:27
+Carga axial. Mirando el momento. Vamos a mirar pa
+53:33
+actual. Y
+53:42
+sí, mostrándome 40 toneladas. No sé dónde está el error.
+53:48
+Eso en este cálculo me da el orden de 20 20 toneladas. Ahora este modelo,
+53:57
+mirar una cosa acá este modelo en términos de casos de
+54:03
+carga está considerando solo un modo,
+54:09
+así que no tengo idea cuál es la diferencia, pero estoy seguro que
+54:13
+ustedes la van a encontrar y ustedes van a encontrar la razón de este equilibrio.
+54:18
+Miren que aquí en términos de carga axial,
+54:22
+si ustedes si ustedes hacen un diagrama de cuerpo libre, la explicación de lo
+54:27
+que he hecho es lo siguiente. Si ustedes
+54:33
+tienen un sistema así y producto de esta fuerza sísmica se
+54:39
+genera un vuelto aquí en la base M, pues de ahí en adelante
+54:45
+yo puedo hacer un diagrama de cuerpo libre.
+54:48
+un corte donde yo quiera, ¿no? Entonces, hago un corte, por ejemplo, allí justo
+54:53
+en la en la cabeza de los pilotes. Y en la cabeza de los pilotos lo que voy a
+54:57
+encontrar si hago esto con con más cuidado, por ejemplo, si dibujo la viga
+55:03
+cabezal y un pedacito de piloto, pedacito diminuto, sabiendo que aquí hay
+55:12
+un momento un momento en
+55:21
+en la base de la columna que Por equilibrio se va a devolver
+55:27
+esto y esto, una compresión se quiere y una tensión. Y por equilibrio, pues es
+55:34
+lo que yo ya planteaba, aquí hay una distancia Z, así que la
+55:39
+tensión es igual a la compresión y es igual al momento dividido entre Z. Es
+55:45
+simple equilibrio con respecto al al equilibrio de momentos con respecto a
+55:51
+cualquier punto que quieran de ese diagrama. Pero aquí está dando otra cosa
+55:54
+que no sé y ustedes lo van a verificar, ustedes van a salir de la duda, ustedes
+56:01
+lo van a hacer el cálculo y van a echarle un poquito número, plantear el
+56:04
+equilibrio y verificar cómo es que ese número tiene que dar
+56:10
+y a diferencia de como esté dando o o si el que está dando es el que es.
+56:17
+Bien. Bueno, preguntas, muchachos.
+56:29
+Ya hemos jugado bastante con este modelo con interacción sobre la estructura para
+56:34
+ver los efectos más importantes que se presentan en un puente en la
+56:40
+cimentación cuando se flexibiliza el suelo, que el
+56:47
+código pide siempre incluir interacción sobre la estructura. A veces el suelo es
+56:50
+tan rígido que es básicamente como si estuviera empotrada la columna.
+56:58
+Y la tarea o el trabajo o el examen va a consistir en que ustedes para un puente
+57:03
+como este hagan el cálculo, un puente como el que yo les mostré,
+57:08
+¿no?, que era un puente de dos luces con un sistema de pórticos en cada apoyo.
+57:12
+Eso va a ser ese va a ser el examen o la tarea. No sé,
+57:18
+no sé cuál de los dos. Ye

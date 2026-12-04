@@ -1,0 +1,1891 @@
+transcripción 23- noviembre
+0:00
+Listo. Y está grabando. 3 2 1.
+0:06
+Nosotros vamos a hacer como parte del trabajo final o tal vez el examen final,
+0:12
+no sé, no sé cuál de las dos. La comparación de fuerzas en un puente
+0:19
+en la cimentación, en esa flechita roja que está ahí en la base de la columna,
+0:24
+derivado de dos estados de carga. Uno es stran, lo que se llamaría cargas
+0:30
+estáticas, pues hay un vehículo moviéndose encima dentro de esa
+0:33
+combinación de carga, pero en general se le conoce como un estado de o una
+0:38
+combinación de carga estática que incluye peso propio y carga viva en
+0:43
+general, streng one o resistencia uno. Y la otra combinación que tienen ustedes
+0:48
+que hacer para ese trabajo es la de terremoto, que está el terremoto con la
+0:53
+carga muerta en general. en general es terremoto más carga muerta
+0:58
+con sus factores que en general son 1.0 cada factor de mayoración. Ahí está la
+1:04
+tabla en el en la sección tres del código. Ustedes la pueden mirar. Hay
+1:07
+algo que se llama resistencia uno, así como hay algo que se llama evento
+1:11
+extremo uno y dos. Estamos hablando del uno, es el que contiene el terremoto
+1:18
+y hacer la comparación de cuál controlo o cuál es cuál es mayor en un puente,
+1:25
+cuál es más grande en un puente de placa y viga. Tenemos cada uno un puente
+1:29
+asignado. Probablemente seguimos trabajando con esas longitudes
+1:34
+de de de puente y con eso haremos el trabajo pendiente de comparación.
+1:43
+Nosotros habíamos visto interacción sobre la estructura
+1:48
+o comenzamos a hablar de interacción sobre la estructura en este capítulo, en
+1:52
+este segundo capítulo de el curso de puentes que es
+2:00
+la parte sísmica, el análisis sísmico. Habíamos quedado
+2:04
+en el cierre de el análisis sísmico en en concepto por lo menos manual,
+2:13
+suponiendo la base fija, o sea, con interacción sobre la estructura cero, o
+2:19
+sea, sin interacción sobre la estructura. es decir, la base de la
+2:22
+columna o las columnas del puente se supone que están fijas,
+2:28
+que están están empotradas siquier, ¿no?
+2:34
+Y en esa condición, pues cuando viene el sismo se mueve el suelo y esa
+2:38
+aceleración o esa amplificación pasa a la superestructura que es el tablero. Y
+2:42
+de ahí vienen las fuerzas sísmicas en la base de esa columna que está empotrada
+2:47
+hasta ese punto del modelo sin interacción solo estructura, es
+2:51
+decir, con base rigida, eso es lo que se llama.
+2:56
+Pero nuestro camino es hacia incluir, como lo pide la normativa,
+3:02
+la interacción sobre estructura, solo que lo vamos a hacer de una manera
+3:07
+más simple, más práctica, pero igual de útil o tal vez más útil, porque vamos a
+3:11
+entender cosas. Y el sistema ya deja de ser en el
+3:16
+sentido simplista un sistema de un grado de libertad donde toda la masa está
+3:21
+concentrada en la superestructura, sino que adicionalmente aparece un segundo
+3:25
+grado de libertad en la cimentación, en el dado de cimentación. Í hay una masa
+3:30
+grande o pequeña, pero hay una masa. En algunos puentes esa masa es grandecita,
+3:36
+en otros puentes puede ser de menos relevancia.
+3:40
+¿Qué quiere decir que sea grande o pequeña? pues grande o pequeña con
+3:43
+respecto a la masa de la superestructura. Eso es lo que hace la
+3:46
+diferencia para clasificarla como mucho o poco, como una masa grande o una masa
+3:51
+pequeña. Y conectado a esa cimentación o a ese dado de cimentación, en nuestro
+3:56
+puente va a haber pues la cimentación como tal, que es el conjunto de el
+4:03
+pilote, es seguramente lo que vamos a usar
+4:06
+y el suelo. Entonces el pilote dentro del suelo tiene una rigidez y esa
+4:11
+rigidez del pilote dentro del suelo es la rigidez de toda la cimentación.
+4:16
+O sea, lo que estamos representando ahí es la la rigidez del del pilote metido
+4:20
+en suelo. Si ese piloto estuviera metido en roca, esa rigidez sería infinita. Y
+4:26
+volvemos a la suposición de la base de la columna rígida. Fíjame, pero como en
+4:32
+general el suelo circundante al pilote no es roca o de rigidez muy alta o
+4:38
+infinita, pues hay una flexibilidad y ahí aparece si segundo resorte que se
+4:43
+llama KF foundation en este modelo, este esquinita.
+4:47
+Y la clase pasada hicimos el cálculo despreciando inicialmente interacción
+4:52
+sobre la estructura con la base fija. Calculamos unas propiedades de inercia,
+4:57
+de altura, módulo de elasticidad del concreto y con eso obtuvimos una riqueza
+5:01
+equivalente de la columna en voladizo y un periodo de vibración a mano.
+5:08
+Y con ese periodo de vibración fuimos al espectro de diseño y sacamos una
+5:12
+aceleración para ese sistema de un grado de libertad. Cuando
+5:16
+calculo con esta fórmula de 2 pi m sobre k raíz,
+5:21
+estoy calculando un sistema equivante de un grado de libertad. El puente puede
+5:25
+tener infinitos grados de libertad si se quiere, pero en la simplificación
+5:29
+práctica útil y muy precisa en muchos casos, sobre todo en un puente de placa
+5:35
+y viga, un sistema de un grado de libertad opera bastante bien. Es buena
+5:39
+aproximación. Cuando entramos con ese periodo de vibración al espectro,
+5:43
+obtuvimos una aceleración, es ese número que está allí, punto 46.
+5:51
+Y con ese valor comparamos los resultados que salían del modelo.
+5:55
+cálculo manual con base en ese valor lo comparamos con lo que salía del modelo
+6:01
+del modelo sin interacción sola estructura porque estamos suponiendo a
+6:04
+la base rigida y a mano estaba esto daba el orden de 12 toneladas de cortante o
+6:09
+carga lateral pseudoestática que representa el efecto del sismo y 50
+6:15
+tonelad al metro de momento flector un sistema
+6:19
+una viga emboladizo o la columna envoladizo como le quieran
+6:23
+llamar hicimos también la comparación de desplazamiento a través de de esta
+6:28
+expresión sencilla y y eso lo comparamos con lo que sale
+6:33
+del modelo. Y en el modelo tuvimos valores similares, por ejemplo, el de
+6:38
+cortante, si lo ven a 11 toneladas y el de momento 46. Estos 11 y 46 toneladas
+6:45
+son los valores que comparan con 12 y 52. No está tan mal.
+6:50
+este modelo de del de de computador de 46 toneladas, pues tenía muchos grados
+6:57
+de libertad y y qué sé yo. Esto esto esto ya estaba resumido en las notas. El
+7:02
+que hicimos durante la clase fue muy similar a esto, todo lo que operamos el
+7:09
+el modelo de computador y luego entramos a la definición de cuál es el
+7:15
+o o presentamos cómo se se formaliza un sistema de dos grados de
+7:21
+libertad para incluir un grado de libertad adicional en la base de la
+7:25
+columna correspondiente a la flexibilidad de la cimentación con una
+7:29
+masa específica, pero eso lo nombramos. Amos no más. Yo no entré aquí en el
+7:33
+detalle. Esto es lo que ustedes harían a nivel matricial. A nivel matricial
+7:37
+ustedes conformarían una matriz de rigidez de esta forma, una matriz de
+7:40
+masa de esta forma. Miren que que la masa ya no está solo en la
+7:44
+superestructura, sino también en la cimentación NF.
+7:49
+Y resuelven lo que seguramente han escuchado, si no lo han visto en su
+7:52
+curso de dinámica estructural, un problema de autovalores y autovectores.
+7:57
+¿Qué es esto? ustedes, yo creo que más de uno ha visto
+8:00
+ese en su curso de dinámica estructural y es exactamente esto, solo que hay dos
+8:05
+grados de libertad. arma la matriz de rigidez, arma la matriz de masa,
+8:10
+plantean este sistema, le sacan el determinante, igual a cero y ahí salen
+8:14
+expresiones, salen fórmulas explícitas de cuánto es la frecuencia y los modulos
+8:22
+de vibración y eso lo pueden comparar con su modelo de computadora
+8:26
+y les da muy bien. El modelo de computadora puede tener 20, 100 grados
+8:31
+de libertad. El suyo a mano tiene solo dos, un grado de libertad para la
+8:36
+superestructura, lo que se mueve el tablero encima de la cabeza de la
+8:40
+columna y otro grado de libertad para la cimentación. El primer modo en este
+8:45
+sistema de dos grados de libertad es uno en que se mueve principalmente la
+8:50
+superestructura y la cimentación está fija a pesar de ser flexible. Pero ese
+8:54
+es el primer modo. Y el segundo modo es uno en el que la superestructura no se
+8:58
+mueve prácticamente. Prácticamente no es estrictamente cierto, no es cero el
+9:03
+desplazamiento, pero prácticamente no se mueve y la cimentación se mueve más. Ahí
+9:08
+hay dos modos de vibración. Para un sistema de 2 por2 no tiene más modos de
+9:12
+vibración. Un sistema de 2 por 2 solo tiene dos modos. Un sistema de dos
+9:16
+grados de libertad solo tiene dos modos en definición. su modelo en el
+9:20
+computador tiene tantos grados de libertad como quiera meterle
+9:24
+densificando la malla o dividiendo la columna, etcétera.
+9:30
+Y hasta ahí quedamos en esa comparación y les dije, bueno, esto es lo que da con
+9:35
+interacción sobre la estructura, ¿no? Esto es lo que da con interacción sobre
+9:39
+la estructura y y hagamos solo esta comparación. Esto
+9:43
+no es alcance del curso, como les dije, hacer todo este desarrollo multimodal.
+9:49
+Pero sí será alcance considerar la rigidez de la columna o de las
+9:55
+columnas y la rigidez de la cimentación. Y entonces van a tener dos grados de
+9:58
+libertad y vamos a ver cómo combinamos eso a ya no vamos a tener solo una
+10:03
+columna o varias columnas fijas en la base empotradas con una masa encima de
+10:09
+la columna correspondiente a la superestructura, ¿no? En adición a eso,
+10:13
+vamos a tener un segundo grado de libertad para cada columna. en la base
+10:17
+de la columna correspondiente a la flexibilidad del la cimentación. Y en
+10:23
+esa grado de libertad de la base de la columna habrá una masa que puede ser el
+10:27
+dado de cimentación que conecta todos los pilotos. Miren en este ejemplo,
+10:33
+solo por comparación, al volver a calcular el cortante en la
+10:37
+columna, este cortante antes era, si lo recuerdan, cuando no tenemos interacción
+10:41
+sobre la estructura del orden de 11 o 12 toneladas.
+10:46
+que calculaba mano daba 12 para un sistema de grado de libertad. Pero tan
+10:50
+pronto ustedes activan el movimiento en la base de la columna y
+10:56
+además reconocen que allí hay que allí hay un una masa concentrada, pues
+11:02
+aumenta la masa de todo el sistema. Y cuando vuelven y hacen ese
+11:07
+análisismodal espectral, pues ahora el cortante ya no es 11,
+11:13
+sino 18. 18. Sí, aparece más
+11:20
+aparece más masa
+11:24
+susceptible a acelerarse sísmicamente. La masa de la cimentación del dado no
+11:29
+son no es la masa de los pilotes. Cuando vamos a representar la cimentación y los
+11:34
+pilotes, no hay masa en los pilotes.
+11:38
+Yo sé que las pilotes tienen masa, pero la suposición es que no se activa la
+11:41
+masa de los pilotes. Los pilotes se mueven con el suelo. Lo que si se
+11:45
+acelera sísmicamente es el dado de cimentación.
+11:48
+Estoy hablando de un sistema de esta manera.
+11:53
+Hoy es 23 de noviembre. Saben que hoy todavía me yo tomo notas en cada reunión
+12:00
+y cada vez que tomo notas digo, "¿Qué día es hoy?"
+12:04
+Y voy miro el ah 23 de noviembre. No sé si será normal. No sé si ustedes les
+12:09
+pasa. Bueno, lo que les estoy diciendo en este sistema de dos grados de
+12:14
+libertad para cada columna, así lo vamos a modelar,
+12:20
+es que antes estábamos pensando en este
+12:24
+sistema, por ejemplo, volviendo al ejemplo nuestro, un roller, otro roller
+12:29
+y aquí a través de un neopreno o dos neoprenos, como se quiera, a
+12:35
+dibujar los dos neoprenos sobre la pila central, por ejemplo, vendría sería la
+12:40
+columna que ya no está empotrada, sino que tiene un dado y unos pilotes. Esto
+12:47
+sería más o menos el esquema físico de cómo se vería ese sistema. Tengo una
+12:52
+columna, tengo un dado de cimentación y tengo
+12:58
+unos pilotes. Y el suelo está más o menos por acá.
+13:03
+decir eso es el suelo. Entonces, cuando esto se mueva,
+13:10
+seguramente se va a mover algo como esto. La cimentación se mueve, los
+13:14
+pilotes se mueven, la columna no solo se desplaza encima de
+13:20
+la de la del dado, sino que encima del desplazamiento del dado, pues rota.
+13:29
+Algo más o menos así. Perdón,
+13:35
+no sé si lo ven. Entonces, hay una un desplazamiento del dado,
+13:40
+lo que corresponde al grado de libertad, lo voy a llamar de la cimentación o
+13:46
+Foundation. Y hay otro grado de libertad de la, no sé qué letra le puso, voy a
+13:52
+suponer que es la estructura, pero hay dos grados de libertad.
+13:58
+Un sistema de dos grados de libertad. Pasamos de un sistema de un grado de
+14:03
+libertad, que fue el que calculamos la clase pasada, a un sistema de 2 grados
+14:06
+de libertad, en donde acá hay una masa
+14:12
+en algún lado. Perdóname un segundo.
+14:32
+Aquí hay una masa en la superestructura que era la que ya teníamos. Una masa, la
+14:36
+que sea, la calculamos como una masa equivalente que era la masa de la
+14:40
+superestructura más la mitad de la columna. Pero acá hay otra masa de la
+14:46
+cimentación. Una masa es la superestructura y una
+14:49
+masa es la cimentación. Eso se vuelve un sistema de 2 por 2 y matricialmente es
+14:53
+lo que ya les mostré. Es algo como esto matricialmente.
+14:58
+Ustedes quieren hacer esto con su curso de dinámica estructural, allí está la
+15:03
+solución. Determinen cuánta masa tiene cada cosa,
+15:06
+métanlo allí, pónganle los resorticos y listo, resuelven el sistema de
+15:11
+autovalores autovectores. Pero eso los lleva pues un una carrera, un un
+15:17
+recorrido más largo porque tendrían que hacer superposición modal y demás.
+15:21
+Nosotros vamos a hacer lo mismo, pero considerando el primer modo de
+15:25
+vibración, pero ya será un modo de vibración en donde la estructura no está
+15:29
+fija en la base, sino que está flexible. Además de que se mueve la
+15:33
+superestructura, el dado o la base de la columna también se mueve.
+15:38
+Esa es la novedad en este sistema de dos grados de libertad para incluir la
+15:45
+interacción sobre la estructura que se haría en el rigor debido pues a través
+15:50
+de todo esto ahí hay mucha información en estas diapositivas que no hacen parte
+15:55
+de la clase, ustedes las tienen de referencia.
+15:59
+Ya, bueno, y aquí hay un poco más de análisis de otras cosas. Si les
+16:03
+interesa, si lo leen, si les llama la atención, con gusto les puedo hablar de
+16:06
+eso después. Pero el enfoque es que nosotros vamos a resolver un sistema
+16:11
+desde dos grados de libertad. un resorte para la superestructura, otro
+16:16
+resorte para la cimentación, una masa para la superestructura, otra
+16:21
+masa para la cimentación y eso nos va a dar así como hacen ustedes de con la
+16:26
+fuerza horizontal equivalente, ustedes tienen un edificio de 10 pisos, pues hay
+16:31
+10 gr de libertad en general y suponen una
+16:36
+h un perfil de fuerzas asociado a la
+16:40
+fuerza horizontal equivalente, que está la formulita por allá edificios entre
+16:44
+más alto sea el piso tiene una fuerza más grande, ¿no? Es como un triángulo
+16:49
+invertido, le llaman en el en edificios producto de que el piso más alto pues se
+16:55
+mueve, se desplaza más que el piso más bajo. Entonces la fuerza inercial es
+17:00
+proporcional a la aceleración, proporcional al desplazamiento, entre
+17:03
+más alto más se mueven. como un un triángulo invertido en términos de
+17:07
+flechas, pero el cortante se va acumulando hacia abajo. Entonces, el
+17:11
+cortante obviamente aumenta el máximo cortante o cortante basal que se llama
+17:16
+en está en la base, en el primer piso. Aquí vamos a hacer algo similar, pero
+17:21
+con dos pisos, no más, uno para la cimentación y otro para la
+17:26
+superestructura. Y para eso necesitamos hablar un poco
+17:30
+del concepto interacción sobre la estructura. interacción sobre la
+17:34
+estructura es esto que está en la pantalla y y se ve muy científico. Lo
+17:38
+es, lo es, por supuesto, como se ha estudiado y como está representado en
+17:44
+los modelos numéricos complejos de suelo y y estructura, interacción, suelo,
+17:49
+estructura, pues tiene tiene todo este contexto de formulaciones
+17:56
+y y el y la cosa es que el su el el edificio, en este caso el puente, no
+18:04
+está solito en el mundo, sino que afecta el suelo circundante y viceversa.
+18:10
+Entonces, interactú. interactúa. Esa es la manera muy sencilla de decir que mi
+18:18
+edificio o mi puente no está sobre roca, sino que está sobre un suelo de rigidez
+18:24
+relativa y eso hace que hayan deformaciones adicionales por presencia
+18:30
+del suelo. Y hay muchas maneras de incorporar esa
+18:36
+flexibilidad del suelo, pero tal vez una en términos básicos y piensen en un
+18:44
+modelo plano, tiene que aquí está como para para un edificio, por ejemplo,
+18:51
+está el hecho de que el suelo flexibiliza transversalmente,
+18:57
+¿no?, a través de este resortito, pero además
+19:02
+eh también puede hacer un efecto que llama rocking, un efecto de de vuelta,
+19:07
+de volteo le llaman algún flexibilidad adicional en la base en la
+19:14
+base de ese edificio, por ejemplo, no solo es translacional
+19:18
+izquierda derecha en la pantalla, sino que también hay un efecto que se
+19:23
+llama welco o rocking. Eso es una flexibilidad adicional. Y en
+19:29
+los modelos de interacción sobre la estructura se consideran diferentes
+19:32
+opciones. Se considera una cosa y se considera
+19:36
+otra. Nosotros vamos a hacer algo muy específico, similar a lo que se hace en
+19:41
+la práctica de puentes, que es considerar la interacción
+19:45
+estructura de cada pilote como una flexibilidad lateral y eso pues genera
+19:52
+una flexibilidad en el conjunto del dado que conecta todos los pilotos. Entonces,
+19:59
+en sentido general, en un modelo plano habrá una flexibilidad
+20:04
+de manera más generalizada, habrá una la posibilidad de incorporar flexibilidad a
+20:09
+la traslación y a la rotación. Así se hace en edificios en general. Aquí lo
+20:14
+vamos a hacer de una manera más específica, un poco más de modelos
+20:19
+de de por qué esto es relevante. Cuando las estructuras están muy circundantes
+20:23
+al suelo, pues pasan cosas, las deformaciones del suelo
+20:28
+pueden impactar la estructura, ¿no? Y ahí entonces tienen una interacción
+20:33
+ustedes como estructurales con el geotecnista,
+20:36
+a veces compleja, a veces difícil de entender. Son dos mundos distintos.
+20:41
+El mundo del estructural y el mundo del geotecnista son dos mundos distintos.
+20:45
+Tenemos puntos de frontera por todos lados, puntos comunes, pero hablamos
+20:52
+idiomas distintos y eso hace difícil que nos entendamos.
+20:59
+Yo no se lo digo como algo pesimista, se los digo más bien
+21:04
+como una información importante para que cuando comiencen a interactuar
+21:10
+con un geotecnista en un diseño de una obra cualquiera, independiente, no tiene
+21:14
+que ser solo sismo en general, cualquier cosa, prendan las alarmas para intentar
+21:20
+entenderle y hacer todo el esfuerzo para que él los entienda a ustedes si es que
+21:25
+van a diseñar del lado estructural, del lado lado de la fuerza, no del lado de
+21:29
+la fuerza. Ellos están del lado oscuro. Pero donde sea que vayan a estar de la
+21:35
+fuerza del lado oscuro, sepan que hablamos idiomas que se parecen, pero
+21:40
+son distintos. Y allí eso requiere un esfuerzo en la práctica profesional para
+21:46
+no suponer y poder resolver el problema conjuntamente porque no es tan óvil, no
+21:52
+es tan la interacción sobre la estructura que vamos a utilizar en este
+21:56
+curso para lo que queda aquí el trabajo final
+22:00
+es muy muy acorde con la práctica normal, lo
+22:06
+que vayan a hacer ustedes en una oficina de diseño seguramente que es estimar un
+22:11
+resor o varios
+22:14
+en la base de la columna que represente la cimentación del puente. ¿Qué es la
+22:19
+cimentación del puente? El conjunto pilotes que son los que están enterrados
+22:23
+en el suelo. Suelo. Es un conjunto. Ninguno de los dos opera por aparte.
+22:29
+Tanto los pilotes están embebidos en el suelo. Así que cuando se deforman
+22:34
+engranan rigidez o flexibilidad del suelo, como
+22:37
+le quieran llamar. La flexibilidad es el inverso de la rigidez en términos
+22:42
+técnicos, cuando se deforma el pilote, deforma el
+22:46
+suelo y entonces hay una flexibilidad o una rigidez de toda la cimentación que
+22:51
+conecta en forma de resortico. Esto es una
+22:55
+representación, conecta a la base de la columna. Ese es el la interacción sobre
+23:00
+la estructura que vamos a hacer. determinan un pilote que vamos a
+23:04
+conectar a la base de la columna o de las columnas y con eso vamos a tener un
+23:08
+modelo que incluya el efecto del suelo y los pilotes. Como lo decía la el
+23:14
+artículo que les mostré desde la clase pasada,
+23:19
+esos resortes resortes que representan la flexibilidad
+23:23
+del cielo viene más o menos así. Estos son una tabla de resortes para una
+23:28
+cimentación superficial. Si tuvieran una zapata, incluso un
+23:33
+edificio o un puente cimentado sobre unas sobre
+23:38
+una zapata, sobre cimentación superficial, aunque es poco común, a
+23:43
+veces se hace. Yo les mostré un puente que tenía cimentación superficial y se
+23:47
+lo llevó el río, ¿no? No sé si se acuerdan, ¿no? Que no pueda existir.
+23:52
+Si puede existir, pero tiene otro riesgo. Hay que hacerlo con mucho
+23:55
+cuidado. Pero muy a menudo los puentes tienen cimentaciones profundas.
+24:00
+Cimentación profunda es pilote. Ese es el nombre generalizado para cualquier
+24:05
+cosa que no sea una cimentación superficial,
+24:09
+valga la simpleza de la de la explicación. Todo lo que no es
+24:12
+superficial es cimentación profunda y en eso clasifican los pilotes
+24:17
+principalmente. Hay otro tipo de cimentación profunda que son casos, que
+24:22
+se comportan geotécnicamente similar a un pilote y los barretes que
+24:28
+son como pilotes grandes, cuadrados y las pantallas a veces se utilizan como
+24:33
+cimentación profunda, pero en sentido general cimentación profunda es todo
+24:37
+sistema que conecta con la superestructura o con la columna
+24:42
+y está enterrada en el suelo. Es profundo. Ese es el que vamos a hacer el
+24:46
+ejemplo en la clase, la segmentación profunda. Entonces este tipo de resortes
+24:52
+les sirve a ustedes de referencia para que miren esto. ¿Para qué sirve?
+24:58
+No lo vamos a utilizar en la clase. Lo tienen allí de de referencia, lo van a
+25:05
+utilizar algún en algún momento su vida profesional y esto representa en este
+25:10
+caso, ¿cuál es la rigidez? En la base de la columna. Supongan que aquí hay una
+25:15
+columna encima de de esta zapata. Entonces, en su modelo ustedes no
+25:21
+representarían esa columna fija como empotrada en la base, sino que para ser
+25:26
+un poco más precisos, esa es la realidad, eso es un intento de mayor
+25:29
+precisión, ustedes calcularían una rigidez, ya sea en la dirección X, en la
+25:34
+Y, en la Z o rotacionales que aquí dice rock y le meten ese
+25:39
+resortico en la base de la columna, que es lo que en general tiene el modelo
+25:45
+que yo les he presentado. No volver el modelo, pero para el caso de
+25:51
+una de una zapata, de una cimentación
+25:57
+superficial, entonces ahí tienen resortes y las unidades de esos resortes
+26:00
+son si son translacionales, son resortes cuyas unidades son Newton divido por
+26:05
+metro o Newton por metro, le llamo yo Newton por metro. Es un resorte, es una
+26:10
+relación que hay entre la fuerza y el desplazamiento, un resorte
+26:13
+translacional. Y si fuera de rocking o de de de vuelco o de volteo, las
+26:20
+unidades de ese resorte son momento divido por ángulo de rotación. El ángulo
+26:27
+de rotación está en radianes, así que las unidades de esos son, por ejemplo,
+26:32
+Newton metro, Newton metro por radianes, que es lo mismo que decir Newton metro.
+26:36
+Los radianes son adimensionales, pero ahí tienen esa información de
+26:40
+referencia. Esto no es lo que vamos a usar en la clase, pero es otro tipo de
+26:44
+interacción sobre la estructura muy práctico para una cimentación
+26:47
+superficial. El modelo que venimos trabajando y con
+26:51
+base en el cual están preparados todos los cálculos es este. Miren, en la base
+26:56
+de de la columna hasta este momento está empotrado
+27:02
+porque el modo de vibración está en ese orden. 184, si lo recuerdan, 184, que es
+27:08
+el cálculo que hicimos la clase pasada a mano, daba
+27:17
+ese periodo de vibración a mano daba pun85 y con el modelo pues daba algo
+27:23
+similar. El modelo que abrí la clase pasada creo creo que es
+27:29
+algo con con la con el sistema más denso, ya no lo
+27:34
+recuerdo honestamente, pero es básicamente lo mismo con la columna
+27:38
+dividida en pedazos. Creo que era este. Creo que Pero miren
+27:43
+que de nuevo lo mismo. En la base de la columna está fij.
+27:47
+Ahí calculamos la rigidez del sistema considerando solo la rigidez de la
+27:52
+columna. Pero ahora que vamos a introducir la
+27:56
+flexibilidad de la cimentación para hablar de interacción sobre la
+27:59
+estructura, entonces le ponemos un resorte. ¿Qué es ese resorte que está
+28:03
+allí? Miren este modo. Vamos a mostrarlo aquí rápido. Este primer modo es el
+28:10
+mismo valor, punto 83, similar al a este punto 84 segundos.
+28:17
+Pun84 segundos. Pero que si yo le quito a esto
+28:24
+la restricción y coloco no más algo así, no sé si me siguen, pues tengo que
+28:30
+restringirlo verticalmente para que entre otras cosas no suceda lo que
+28:33
+alguno de ustedes mencionó, que se les produce una inestabilidad. Estamos
+28:38
+analizando el sistema lateralmente, sísmicamente, de izquierda a derecha,
+28:43
+pero verticalmente, si yo no le pongo el rol, pues se hunde la columna, a pesar
+28:47
+de que nada tiene que ver con el movimiento lateral,
+28:51
+pero el modelo no tolera esa inestabilidad por más que estemos
+28:55
+buscando solo analizar el signo. Entonces le puse un rol que no hace nada
+29:01
+en la dirección X y toda la responsabilidad de estabilidad de este
+29:04
+modelo en la dirección X es de ese resorte. Es un resorte con un valor en
+29:11
+Newton por metro. Son las unidades aquí del orden de 21000.
+29:16
+21000. Ah, perdón, eso es la el resorte
+29:22
+aquí. Colocar en kil new.
+29:28
+o en 100 k por 35000, no sé si lo aquí es un resorte en la dirección x de
+29:34
+35,000 kN por m. Ese es el resorte que está allí. Así que si yo corro esto
+29:40
+nuevamente solo el caso modal para comparación y si se acuerdan
+29:45
+cuál era el periodo de vibración, cuánto va a dar el periodo de vibración ahora
+29:48
+más o menos. Bueno, aquí hay un primer modo que no sé
+29:54
+por qué es inestable. Pensemos que pensemos que estoy haciendo algo mal
+30:00
+acá. A ver,
+30:04
+un periodo de de 3 millones o 300,000 segundos. Eso sucede cuando no hay
+30:09
+rigidez o hay algo suelto. Miremos a ver qué pasa aquí en este modelo.
+30:17
+Aquí tengo. Ah, vamos a analizar
+30:23
+XZ rotación alrededador de LQ. Bueno, no sé por qué está mal.
+30:34
+Ah, bueno, está mal porque porque pues ahí rota libremente ese punto, la
+30:42
+columna se vuelve inestable. Lo que tendríamos que hacer
+30:47
+es colocar una restricción y para saber cuáles son los eh la
+30:54
+restricción que tengo que colocar, voy a colocar los ejes locales para
+30:58
+identificarlos. Entonces, rojo, blanco y azul es el orden de 1, 2 y 3.
+31:04
+Necesito restringir la traslación en Z, que es la tres, pero además la rotación
+31:12
+en en un eje perpendicular al plano del dibujo, que es el eje dos. Entonces, si
+31:17
+lo si lo identifiqué bien, voy a restringir la traslación acá en la
+31:23
+dirección vertical, que es el eje 3, azul y la rotación alrededor de ese eje
+31:30
+que va perpendicular a la pantalla, que es el dos.
+31:33
+Entonces, si lo hice bien ahora, ahora debería ser algo de ese estilo.
+31:41
+Y bueno, subió un poquito de punto 84 a punto 85
+31:45
+y eso por supuesto depende del resorte, ¿no? De ese resorte. Si por alguna
+31:51
+razón, que es un resorte que me lo tiene que entregar a mí el geotecnista,
+31:56
+yo encuentro que el resorte, miren que ese resorte colocar en,
+32:02
+a ver qué unidades colocamos aquí, kilton por metro. Es el número 35,000.
+32:08
+Voy a poner la mitad, le voy a poner así a sentimiento, solo para para jugar
+32:14
+con este número. Voy a colocar un resorte en la dirección X.
+32:20
+En Newton por metro estab en 35,000. Le voy a poner
+32:24
+5000 como la sexta parte o la séptima parte. 5,000. Ahí acabo de reemplazarlo
+32:31
+y vuelvo a correr esto y en lugar de 0.85
+32:36
+85 segundos, pues ya esto se vuelve exagerado. Seguramente estoy colocando
+32:41
+un resorte bastante irrealista para un diseño
+32:46
+racional o o lógico de un puente. Y pues el periodo ahora se se aumentó mucho a
+32:51
+19 segundos. Eso claramente una locura. Periodo de vión de 19 segundos. ¿Cómo
+32:57
+saben ustedes si es mucho poco? Bueno, 19 segundos debería ser un un un
+33:02
+edificio que tiene 190 pisos, ¿no es cierto?
+33:06
+190 pisos. Una locura. Nada que ver con con este puente que apenas tiene 5 m de
+33:12
+altura. Entonces, no que así uno diseñe, no mirando cuánto
+33:18
+debería ser, sino para tener un un contexto de de que le puse un valor muy
+33:24
+bajo. Entonces, le voy a colocar a esto 20,000.
+33:28
+Ah, pero este estaba en kilon por metro. Vamos a mirarlo acá en el otro modelo,
+33:34
+solo para confirmar cuánto está acá.
+33:40
+Mir que esto yo le había puesto algún valor de
+33:45
+rigidez. Sí, claro, esto estaba en kilton por metro. Ese fue el no le puse
+33:49
+la séptima parte, le puse como el sieteo de rigidez que tenía antes. Miren esto.
+33:55
+Esto está en kilitos por metro. 35000 km por metro. Así que voy a volver
+34:02
+al otro modelo y le voy a colocar una rigidez de no 35,000 km por metro.
+34:10
+Vo a cambiar las unidades acá. Kil por metro, no 35,000,
+34:17
+sino la séptima parte. 5000 pero k newton por metro. Ahorita le
+34:24
+había puesto 5000 pero newton por metro. O sea, no le estaba colocando la séptima
+34:30
+parte, sino la el 7 milago 1 sobre 7000 veces el el la rigidez original, lo cual
+34:38
+es obviamente una locura. Entonces, le voy a colocar 5000 en kilton por metro
+34:44
+en esta corrección que estoy haciendo en este momento. El periodo está en84.85 85
+34:50
+y al flexibilizar la base, pues miren lo que pasa, lo que tenía que pasar. El
+34:56
+periodo de vibración aumenta, se flexibiliza la estructura, ya no es
+35:00
+punto 85, sino96 segundos. Pun9 segundos. Ustedes tendrían que
+35:08
+notar en este ejercicio, así como está aquí, miren que ya la
+35:13
+columna, la columna, la deformada de esta
+35:17
+estructura cuando no tengo interacción sobre la
+35:21
+estructura habría sido algo así.
+35:26
+No sé si me escudna, esta forma en verde es sin colocarla
+35:34
+aquí. sin interacción sobre la estructura, la
+35:40
+forma verde, porque la base de la columna está fija, pero el efecto que
+35:45
+queremos considerar es con interacción sobre la estructura. Entonces, la base
+35:48
+de la columna también se traslada, que es más o menos lo que está ahí mostrado.
+35:53
+Yo me inventé cualquier número, le puse, estaba en 35,000, le puse cinco.
+35:58
+Entonces, es como la séptima parte de la riquez que estaba.
+36:02
+Y y bueno, es más visible ahora el aumento del periodo de vibración.
+36:09
+Lo que tendrían ustedes que preguntarme hoy.
+36:15
+Entonces, yo voy a formular la pregunta y ustedes la van a hacer. Alguien que
+36:20
+quiera ser voluntario de la clase,
+36:25
+lo que tendrían que preguntarse ustedes es
+36:30
+cuál es el efecto de considerar interacción la estructura. Esto es un
+36:34
+espectro normal. Entonces, aquí hay un periodo inicial.
+36:39
+Voy a hacer cualquier cosa sin interacción superestructura. El
+36:45
+valor que sea eso no es. Pero ya sabemos que cuando yo active la
+36:52
+interacción sobre la estructura, flexibilice la base de la columna,
+36:55
+entonces ese periodo va a estar por acá, por ejemplo,
+37:00
+con interacción sobre la estructura. Y gráficamente pues uno ya puede ver qué
+37:06
+es lo que pasa en términos de de aceleración de diseño, ¿no es cierto?
+37:11
+Mientras la primera aceleración era este número, ese uno voy a llamar la segunda
+37:16
+aceleración. Cuando incluyo interacción sube de la estructura en mi modelo, pues
+37:22
+ahí se ve que se ha reducido. Entre más grande sea el periodo, esa esa
+37:27
+aceleración es más pequeña. La forma de un espectro de aceleraciones siempre es
+37:31
+así. Bien, cosas variables, pero en general
+37:35
+conforme yo aumento el periodo, pues la aceleración de diseño de cada
+37:42
+y eso yo, ¿por qué lo haría? Luce como un poco conveniente para
+37:46
+efectos de fuerza sísmica, ¿no? Va a bajar la fuerza sísmica. Puede que sí,
+37:52
+puede que sí. En general eso es lo que sucede, pero el código pide incluirlo,
+37:59
+incluir interacción sobre la estructura. De hecho, un efecto general cuando no es
+38:04
+muy nocivo en edificios, cuando no tienen un perfil de suelo F,
+38:10
+por ejemplo, licuable o cosas por el estilo, la interacción sobre la
+38:14
+estructura es una especie de truco, voy a llamarla de esa manera particular, no
+38:19
+para no peyorativa, sino para que lo tengan presente. es una especie de truco
+38:24
+para disminuir las fuerzas sísmicas de diseño, porque al flexibilizar la
+38:29
+estructura baja la aceleración de diseño y la fuerza pues por supuesto también
+38:34
+baja. Eso es el efecto de la interacción sobre la estructura en la columna, por
+38:40
+ejemplo, en la columna.
+38:45
+Solo pregúntense para después qué pasaría en los pilotos.
+38:49
+¿Qué es más crítico? que haya poca interacción, mejor dicho, que sea más
+38:53
+flexible o menos flexible la cimentación para efectos de diseñar
+39:00
+los pilotos. O sea, sería la pregunta, ¿qué será para después cuando ustedes
+39:04
+tengan tiempo de pensar en eso? Muy bien.
+39:09
+Preguntas hasta allí. Preguntas.
+39:16
+¿Alguna pregunta? Profe, yo estoy tratándome como de
+39:20
+imaginar lo que acabo decir de los pilotes y es básicamente que uno
+39:25
+considera entonces que suponiendo que el pilote queda quieto
+39:30
+como en la base del pilote y la otra es que rota todo el pilote
+39:34
+cuando llega al sismo o cómo sería ese
+39:44
+llam del pilota en la punta abajo. Abajo. Sí.
+39:49
+O sea, que que en un caso estaría fijo y en el otro estaría moviéndose
+39:55
+todo pues todo rotando todo el sistema. Si voy a
+40:00
+déjame volver a Dame volver aquí a ver si te sigo con la
+40:08
+pregunta. Tú estás tratando de imaginarte cuál es
+40:12
+la deformada de este sistema bajo el efecto de sisme.
+40:16
+Estamos reconociendo que la cimentación de un puente en general puede ser algo
+40:23
+así. Estoy dibujando solo de la columna para abajo. Esto es la columna.
+40:31
+Esto es la columna. Esto es lo que llamamos.
+40:35
+A todas estas, yo no estoy seguro si hemos consultado una figura, pero ya les
+40:40
+voy a mostrar a ver si podemos acá tener aquí columna y lado de un puente.
+40:49
+¿De qué estoy hablando? Pues bueno, esta figura puede decir algo.
+40:55
+Esta creo que la utilizamos en algún momento.
+40:59
+A ver, es que cargan esta está la columna y está el dado que
+41:06
+es el elemento. Es una especie de zapata, todo lo que no se le llama
+41:10
+zapata, que conecta la columna con los pilotes de ahí para abajo. Esa es la
+41:15
+función del dado. Pero miremos unas imágenes más
+41:19
+interesantes de qué estoy hablando. Tal vez esta
+41:24
+esta es buena. Esposemos a ver si carga un poco.
+41:32
+Sí, este se ve buena. Este es más o menos suficiente para
+41:39
+Bueno, aquí se alcanza a ver. Miren la columna que llega, conecta con lo que
+41:43
+llamamos Dad. Aquí le están llamando zapata. Interesante. Pues en Colombia le
+41:47
+llamamos dado o furing le llaman los americanos, ¿no? Ni siquiera le llaman
+41:52
+furing los americanos. Los americanos le llaman furing a lo que nosotros llamamos
+41:56
+zapatas. O sea, el apoyo de una columna superficial que no tiene pilotes. Pero
+42:02
+esta que tiene pilotes en Estados Unidos le llaman p cap.
+42:08
+Nosotros le llamamos dado Pel Cap es como el cabezote de los pilotes porque
+42:13
+ese es el elemento que se encarga de conectar la columna con los pilotes
+42:17
+porque no siempre en general no es un único pilote. Si fuera un único pilote,
+42:23
+pues justo debajo de la columna hay solo un pilote. Pero justo debajo de la
+42:27
+columna el lo normal, lo común es que hayan varios pilotos. Para conectar esos
+42:32
+varios pilotes a la misma columna se usa un elemento conector que es el dado en
+42:37
+Colombia o
+42:40
+P cap C, ¿no? El cabezote de pilotos. Y esa masa del dado es la masa que se
+42:47
+acelera sísmicamente. Entonces vuelvo acá al dibujo a ver si
+42:50
+termino de contestar tu pregunta. Aquí están los pilotos.
+42:59
+Voy a dibujar tres porque me canso. Y aquí está el suelo. Bueno, voy a
+43:03
+dibujarlo con este color. Seguramente más o menos así se
+43:09
+construyó. Ustedes se lo podrán imaginar. Ahí estaba el suelo, se llegó
+43:12
+a la profundidad de esplante, que es esa línea naranja donde el geotecnista dijo,
+43:18
+"Allí apoye la estructura." y se perforaron, por ejemplo, se
+43:22
+prescavaron esos pilotes. Cuando salió el acero, los pelos de esos pilotes,
+43:27
+ustedes me siguen ahí en explicación para no perder mucho la idea, cuando se
+43:31
+fundieron estos pilotes, quedaron unos pelos aquí así saliendo
+43:36
+y esos pelos se conectaron con el dado y quedó otro del sistema de engranado.
+43:41
+Entonces, la pregunta tuya es, ¿cómo se mueve esto? No, la pregunta aquí hay una
+43:45
+un efecto sísmico. Sí, básicamente
+43:47
+sí hay un efecto sísmico acá que mueve, va mover esto lateralmente.
+43:54
+Esa fuerza inercial ya sabemos que está principalmente conectada arriba en la
+43:59
+superestructura que no está en el dibujo, no está por ahí arriba. ¿Por
+44:03
+qué? Porque para un puente placa y viga, acotar un poco la conversación, muy
+44:08
+aplicable para cualquier puente en general, pero hablando el de placa y
+44:12
+viga, la gran cantidad de masa o la mayoría de la masa está concentrada por
+44:16
+allí arriba. Entonces, luego, por el principio de fuerza igual a masa por
+44:20
+aceleración, esa fuerza equivalente con que representamos el sismo está
+44:24
+concentrada muy cerca del centro del tablero. Si las columnas no tuvieran
+44:28
+masa, estrictamente la resultante de la fuerza sísmica está a nivel del tablero,
+44:34
+en el centroide del tablero. Pero como las columnas tienen un poquito de masa
+44:38
+en general comparable con en comparación con la superestructura, pues corre el
+44:43
+centroide de esa de esa flecha EQ un poquito para abajo. Pero lo relevante de
+44:48
+eso en todo esto es que esto se va a desplazar.
+44:51
+Entonces, como ya no estamos considerando cimentación rígida, o sea,
+44:55
+que la columna, esa columna en su base no está fija, esto tiende a moverse así.
+45:02
+Voy a dibujar tal vez otro color para que se
+45:06
+vea mejor. Voy a dibujar la posición deformada en
+45:10
+este color si aquí. Esto es lo que se traslada el dado
+45:15
+y los pilotes que estaban allí ahora van a en algún momento
+45:20
+se quedan donde en algún momento en profundidad. No sé si me siguen ahí. A
+45:25
+partir de cierta profundidad que mi que mi
+45:29
+en mi dibujo es esa línea que estoy colocando a partir de cierta
+45:33
+profundidad, suponiendo que todos se se comportan igual.
+45:38
+Eh, un pedacito de pilote, voy a llamarlo así, cualquier pedacito
+45:44
+de piloto de aquí para abajo no se entera que se está moviendo la
+45:47
+estructura, no se entera. Más o menos esa es la deformada de ese
+45:52
+sistema. El pilote es más largo que a partir de ese punto, ¿no?
+45:59
+Por por temas de estabilidad. El geotecnista ha dicho, "Yo necesito este
+46:03
+pilote para resistir una carga vertical axial de este largo." Pero cuando viene
+46:09
+el sismo, el sismo pues no ha hablado con el geotecnista para saber que el
+46:12
+pilote en teoría quedó más largo de lo que se necesita para carga lateral.
+46:19
+Entonces, esto que voy a achurar de pilote,
+46:25
+de cada pilote, es solo para
+46:30
+hacer una representación de que ese pedacito verde ahí hasta la punta bajo
+46:35
+carga lateral. lateral. Acuérdense que el geotecnista definió la longitud de
+46:40
+este pilote para resistir la carga vertical,
+46:44
+que también puede ser la de sismo, pero para resistir la carga vertical, para
+46:48
+asegurarse que toda esta fuerza del suelo a lo largo del fuste del pilote
+46:53
+sea suficiente para resistir la carga axial del pilote.
+46:58
+Y entonces lo definió así de largo L. Pero cuando esto se mueve lateralmente
+47:03
+por efecto del sismo, a partir de esta línea
+47:07
+para abajo, la zona pintada en verde en el pilote no se entera, no se
+47:12
+distorsiona, no se mueve. Esa es la suposición de diseño.
+47:18
+Esa es la suposición. Eso es lo que ustedes obtendrían en un modelo al
+47:21
+colocar masa en la superestructura y si acaso en la cimentación en el dado y van
+47:27
+a notar que en algún punto, o sea, si dibujo esto
+47:31
+más grandecito, van a notar que en algún punto, a partir
+47:37
+de cierto punto, si vuelvo a hacer el mismo dibujo
+47:42
+y y aplico aquí una fuerza que viene de arriba, donde sea que esté el centroide
+47:47
+de la fuerza sísmica, pues la de forma de todo este sistema es este dado se
+47:52
+traslada y
+47:57
+y algo así. Esto es una simplificación bastante
+48:03
+buena de cómo se deforma eso. Bastante buena
+48:07
+el dado. Miren que la rotación que yo dibujé con intención allí de esto
+48:13
+es casi cero, porque hay varios pilotes que impiden
+48:18
+que todo eso tenga un vuelco, una rotación, como lo tendría
+48:23
+como lo tendría tal vez un un tanque cimentado, un tanque o un edificio que
+48:28
+puede tener vuelto, pero para el caso de de un puente,
+48:33
+la cimentación específica de una columna, pues se traslada principalmente
+48:37
+el dado O sea, el movimiento relevante del dado
+48:40
+es de traslación de izquierda a derecha en la figura y eso genera flexión en el
+48:46
+pilote, pero solo hasta cierta porción. Solo hasta cierta porción. Y esa cierta
+48:52
+porción es lo que vamos a calcular ahora. En el ejemplo que les voy a
+48:56
+mostrar, vamos a hablar de esa cierta porción que entra en flexión. Si yo
+49:00
+dibujara encima de ese diagrama con un color,
+49:07
+voy a utilizar un color, qué sé yo, verde,
+49:12
+voy a dibujar el diagrama de momento flector
+49:16
+del pilote. Es probable que sea algo así. del piloto izquierdo al peloto
+49:20
+izquierdo de esa figura, le voy a dibujar el diagrama de momento flector
+49:24
+producto producto de
+49:29
+del efecto sísmico. Y voy a hacer una precisión aquí en esta deformada del
+49:34
+pilote, algo para darles más
+49:40
+tal vez más eh más idea de de de por las dimensiones
+49:46
+que tienen las cimentaciones, cómo se comporta esto. Si el dado es bien
+49:49
+fuerte, lo cual es común en un puente, esta rotación en la cabeza del pilote
+49:55
+tiende a ser, no sé si me siguen, lo que voy a dibujar,
+49:59
+casi lo mismo que antes, pero con una rotación cercana o muy pequeña, cercana
+50:05
+a cero, en la cabeza del piloto. Entonces, esto va a ser así.
+50:09
+A ver, no sé si lo siguen acá,
+50:16
+pero de nuevo aparece el concepto de que a partir de cierto punto
+50:22
+el pilote no se distorsiona más, no se mueve más. Ahí hay suelo conectado al
+50:27
+pilote, ¿no? Ese punto le llaman los geotecnistas
+50:33
+el el fix point. Bueno, este no es el mejor color para
+50:37
+dibujar eso. El fixity point. Fixity point es el punto
+50:45
+desplazamiento cero, que es el punto a partir del cual un porción de pilota de
+50:50
+ahí para abajo ya no ya no se entera más del efecto sísmico y eso puede ser con
+50:57
+un diagrama de momento algo así. Eso que dibujé en verde es probablemente
+51:05
+el grave momento flector de ese piloto. Entonces, ese es el resumen de todo un
+51:10
+poco conectado. En general, por la configuración geométrica de los puentes,
+51:15
+ese dado es bastante fuerte, lo cual restringe bastante la rotación
+51:20
+en la cabeza de los pilotes y a partir de cierta profundidad en el
+51:26
+pilote, bajo el efecto de carga lateral, el
+51:30
+pilote no se entera más. Mejor dicho, es muy fácil imaginarse que esta punta del
+51:34
+pilote bajo el efecto lateral no trabaja, no está en flexión, no
+51:40
+experimenta ninguna flexión, está experimentando carga vertical, ya el
+51:45
+peso propio o la carga vertical adicional que se produce por el vuelco
+51:49
+en la fila. Carga vertical puede ser que llegue a la punta, pero flexión como tal
+51:54
+en el pilote no. Entonces, en función de esas de ese
+51:59
+comportamiento particular de un pilote o de una columna, si se le quiere llamar,
+52:04
+que es o una viga, un pilote hace las veces de una villa metido, embido en
+52:10
+suelo, es donde necesitamos estimar un resorte equivalente.
+52:16
+¿Está claro? Hasta allí. Sí, profe.
+52:25
+Bien. ¿Alguna otra pregunta? No hay preguntas. ¿Más preguntas? ¿Todo
+52:37
+claro? Bueno,
+52:46
+le estoy hablando es esto. Miren. Sí. ¿Alguien va a preguntar algo?
+52:51
+Bueno, de lo que les estoy hablando es esto.
+53:00
+Esta es la estructura real, digamos. Actual system se llama
+53:06
+aquí. Actual en inglés no es actual, es real.
+53:12
+Real, sistema real. que aquí para efectos
+53:18
+sencillos se ve como una columna que continúa derechita dentro del suelo.
+53:24
+Suficiente para la explicación. Pues ya sabemos que que en realidad nuestra
+53:28
+configuración estructural es una columna conectada a un grupo de pilotos.
+53:33
+Entonces, no hay ninguna ninguno de esos pilotes es colineal o en
+53:37
+general sigue derechito con la columna. Es un grupo de pilotos. Pero eso que voy
+53:42
+a explicar de esta columna en bebida en el suelo aplica para cada uno de los
+53:45
+pilotes de los que vamos a a trabajar. Y vamos a
+53:49
+les voy a mostrar el ejercicio que está aquí. Ustedes lo pueden replicar.
+53:52
+Deberían replicarlo en su modelo de elementos finitos. Ojalá en sapo para
+53:56
+que les quede más a la mano la comparación.
+53:59
+Si yo aplicara una carga lateral en este sistema aquí,
+54:05
+ustedes pueden simplificar este sistema a lo que se ve allí, a una columna con
+54:10
+una longitud equivalente. está, no está en duda, está longitud libre, es lo que
+54:15
+es, pero por debajo de la base de la columna, que en nuestro caso sería
+54:22
+dentro de la extensión del pilote, hay una longitud
+54:27
+que necesitamos determinar cuál es. una longitud equivalente. Esa longitud
+54:32
+equivalente hace referencia al punto respecto al cual el pilote ya no trabaja
+54:37
+más bajo carga lateral. No se entera porque toda esta parte superior del
+54:42
+pilote absorbió. Ese término a mí no me gusta,
+54:48
+pero ya terminé convencido. Termina resistiendo todos los efectos de
+54:54
+carga lateral y entonces un pedacito de pilote por debajo y de allí hacia la
+54:57
+punta no se entera de nada de ese efecto.
+55:02
+Eso lo que permite es calcular un sistema equivalente, decir, bueno, yo sé
+55:06
+que el pilote tiene 20 m embebido en el suelo de cierta rigidez, de cierto
+55:12
+módulo de reacción. El suelo tiene cierto módulo de reacción. Yo quiero
+55:17
+simplificar el sistema para saber cómo analizo
+55:23
+el pilote como si fuera una viga en voladizo
+55:26
+con una longitud L. Entonces el problema
+55:32
+pasa de ser un pilote embebido
+55:38
+toda la longitud que tenga, que por supuesto así se construye con los 20 m
+55:42
+que diga el geotecnista, pero que en la práctica
+55:47
+si este fuera el pilote aquí voy a suponer el suelo,
+55:53
+a ese pilote le va a llegar una carga lateral y se se va a deformar. Estamos
+55:59
+diciendo así. Entonces, lo que queremos es para este
+56:04
+punto estimar
+56:10
+cuánto es, por ejemplo, la longitud equivalente
+56:14
+de rigidez. Hay dos tipos de longitud equivalente en estas formulaciones. Uno
+56:19
+es, ¿cuánto es esa longitud equivalente para efectos de rigidez? efectos de
+56:23
+rigidez. Es que yo entonces dejo de pensar y preocuparme por todo
+56:29
+la elasticidad del suelo circundante y entonces sencillamente
+56:34
+este desplazamiento que me daría un modelo de elementos finitos, sofisticado
+56:39
+que involucre el suelo, es idéntico a este desplazamiento que yo obtengo
+56:46
+def. Estos dos valores son idénticos. Y entonces lo que me ayuda a encontrar la
+56:52
+formulación es a yo saber
+56:58
+cuánto es esta longitud equivalente. ¿Cuánto? ¿Cuánto le pongo de longitud de
+57:02
+equivalente para que la rigidez calculada como la de una viga envoladizo
+57:11
+donde h ese este valor me da una rigidez
+57:18
+equivalente a la del sistema completo? Y eso es este ejemplo.
+57:26
+Hay unas constantes aquí de de del suelo
+57:32
+y dependiendo, por ejemplo, si es un suelo cohesivo o sin cohesión,
+57:39
+hay una letra R. R es un parámetro, una longitud que se
+57:44
+estima primero y dependiendo el tipo de suelo y la
+57:48
+constante del suelo que tendrá unidades diferentes, ya lo van a ver ustedes
+57:52
+porque miren que el R de suelo cohesivo tiene una raíz cuarta, mientras que el R
+57:59
+del suelo sin cohesión tiene una raíz quinta. Entonces, en el suelo cohesivo
+58:05
+hay un en el denominador está caso H. En el suelo sin cohesión.
+58:10
+En el denominador está nh. Ya van a notar que estos dos parámetros para que
+58:14
+esto al final ambos den en longitud, en unidades de de longitud, pues tienen
+58:20
+parámetros distintos. Ya hay dos longitudes equivalentes. Una
+58:26
+que replica la rigidez, en este caso después de calcular R
+58:30
+multiplico por 1.4 y otra que replica el momento flector.
+58:36
+que estamos interesados en esta interacción sobre la estructura es la de
+58:40
+la rigidez, porque acuérdense que lo que les he dicho todo el tiempo es que en
+58:46
+contraste con lo que ya teníamos de un sistema con
+58:52
+solo masa de superestructura, ahora vamos también a considerar masa de
+58:57
+la cimentación, pero el resorte de la cimentación y con eso tenemos ya el
+59:01
+muñequito completo. En la clase de hoy estamos viendo es cómo calcular el
+59:06
+resorte asociado a este grado de libertad de la cimentación, o sea, KF
+59:11
+KF. Entonces, las fórmulas de las fórmulas
+59:16
+que vamos a utilizar aquí, básicamente estamos interesados en la primera
+59:19
+columna, en esta Equivalent County Liv Foundation SP,
+59:25
+la el voladizo equivalente para la rigidez.
+59:33
+de la cimentación. Esto me va a permitir calcular una
+59:37
+longitud LS, ya sea dependiendo del tipo de suelo,
+59:43
+que yo entienda que si calculo la rigidez
+59:48
+lateral de ese pilote con una longitud libre igual a LS, eso me da las rejillas
+59:54
+del pilote. Punto. Y como tengo 10 pilotes, pues como los pilotes trabajan
+1:00:00
+en general en paralelo o trabajan en punticos, es un arreglo
+1:00:05
+debería simé ser simétrico, pues h tantos pilotos multiplicados por
+1:00:11
+esa estimación de rigidez es la rigidez total que representa los tilotes y el
+1:00:16
+suelo circundante conectados al dado de cimentación.
+1:00:22
+Aquí estoy hablando. Voy a volver a esta figura.
+1:00:28
+Estoy hablando de ese resorte, ese resorte que representa el sistema
+1:00:32
+suelo pilotos. Ese es el objetivo de la clase de hoy.
+1:00:37
+Pero entonces lo vamos a hacer solo para un pilot y para un piloto es de este
+1:00:41
+orden. Siguiendo con el ejercicio, aquí está
+1:00:46
+una tabla de valores recomendados. Ustedes la van a mirar con cuidado. Y el
+1:00:50
+ejercicio es este. Vamos a mirar en 5 minutos o menos.
+1:00:57
+En este ejercicio, para comprobar esta metodología, yo construí un modelo en
+1:01:02
+SAP 2000. Un modelo en SAP 2000 que tiene un pilote.
+1:01:06
+Sí, hay una longitud libre de 5 m que no es la longitud que estamos buscando. Esa
+1:01:10
+está libre. Est está está libre sobre el suelo y además está libre de discusión.
+1:01:15
+Eso es la que es. Es una longitud realmente libre. Pero nos hace falta
+1:01:20
+estimar cuánto sería la longitud libre equivalente de la porción de pilote
+1:01:25
+dentro del suelo para representar razonablemente
+1:01:29
+la rigidez del pilote a través de una fórmula como 13i sobre h³, siendo h es
+1:01:35
+la longitud libre. Las propiedades definidas para este
+1:01:42
+ejemplo son un módulo de elasticidad del concreto, el orden de 24,000 mapascales,
+1:01:49
+el diámetro del pilote, aquí está chiquito, pues para efectos de de
+1:01:54
+práctica poco común ese diámetro en un puente, pero 30 cm es el borde de lo que
+1:02:00
+llamamos hoy en día o la frontera en dimensiones de lo que llamamos
+1:02:05
+micropilotes. menos de 30 cm es un micropiloto
+1:02:09
+y no es de lo que estamos hablando. Micropilote es otro comportamiento
+1:02:13
+estructural, pero 30 vamos a tratarlo como si fuera un pilote normal.
+1:02:18
+La inercia o el o el momento de inercia de la sección de un círculo un diámetro,
+1:02:24
+un pilote circular es esa fórmula pi diámetro a la cuarta
+1:02:28
+sobre 64. Y este es el módulo de reacción que he elegido para el ejemplo,
+1:02:33
+poniendo un suelo cohesivo 18 megapascales.
+1:02:37
+18 megapascal. La distancia entre nudos adyacentes en
+1:02:43
+este modelo de elementos finitos es 50 cm.
+1:02:48
+Cuando ustedes construyen un frame, lo dividen en pedacitos, la malla
+1:02:55
+y la distancia que hay entre nudos sucesivos es 50 cm.
+1:03:00
+La longitud que llamo aquí free es la que está libre de discusión porque está
+1:03:04
+sobre el suelo. Esa no es la que estamos buscando. Y la otra longitud que está
+1:03:09
+embebida en el suelo son otros c. Lo que vamos a buscar es dentro de esos 5 m
+1:03:14
+inferiores de la longitud de bebida, cuánto es la porción de longitud
+1:03:19
+equivalente del pilote para que yo haga un cálculo equivalente como si fuera un
+1:03:23
+piloto en oladizo y lo vamos a comparar con los resultados del modelo.
+1:03:28
+La fórmula que estoy utilizando es una de esas que está en la tabla para suelo
+1:03:32
+cohesivo. Como tengo
+1:03:36
+ya el resorte, perdón, tengo el módulo del suelo, que es estos 18 megapascales,
+1:03:41
+necesito convertirlo en un resorte para efectos de modelar esto en SAP 2000.
+1:03:48
+Entonces, multiplico por la longitud aferente para cada nudo. Y a cada nudo
+1:03:52
+le voy a poner un resorte de 9 meg por metro. O sea, en el modelo aquí si se
+1:03:57
+quiere, si yo estuviera, no tengo ese modelo a la mano, pero pero supongamos
+1:04:03
+que supongamos que fuera algo así.
+1:04:07
+Una luz. Voy a colocar las dos luces
+1:04:13
+de 5 m. Y esto está rotado a 90º en comparación
+1:04:18
+con con el modelo que está allá. Aquí lo voy
+1:04:22
+a mostrar solo ilustrativamente. Voy a suponer que la porción de la izquierda
+1:04:26
+la divido en 10 pedazos porque
+1:04:32
+en la suposición del ejercicio está cada 50 cm.
+1:04:37
+Y esto no se ve porque tiene esto aquí. Esta es la porción en bebida en suelo.
+1:04:41
+De nuevo. Esto está rotado 50 cm. Y abro un modelo cualquiera no más para
+1:04:45
+mostrarles. Y a cada uno de estos les estoy
+1:04:50
+asignando un resorte. que viene siendo 9 meg por metro.
+1:04:55
+Entonces, yo tendría que hacer algo así, asignar
+1:05:02
+un resorte en la dirección, en este caso Z, solo porque rotée la figurita 90º en
+1:05:10
+comparación con lo que están en las notas. Y en esa dirección en meganion
+1:05:14
+por metro es son nueve 9 meg por metro, que en kilon por metro son 9,000. Le
+1:05:20
+pongo 9000. Ahí lo que le estoy asuminando son esos resortitos.
+1:05:26
+Y bueno, para seguir con el ejercicio, tal vez
+1:05:30
+defino el en este modelo voy a definir una sección de concreto
+1:05:37
+que es circular. El concreto circular le voy a poner,
+1:05:44
+creo que le puse 50 cm de diámetro. Confírmenme aquí.
+1:05:50
+30, perdón, tiene 30 cm y le voy a poner un concreto
+1:05:57
+que tiene un módulo de elasticidad que según este ejemplo es 24900.
+1:06:07
+Ahí está el módulo de elasticidad. Lo demás ustedes
+1:06:10
+corre por su cuenta investigar que son los otros numeritos, pero para efectos
+1:06:13
+de un análisis elástico, eso es todo lo que necesito. A ese pilote le voy a
+1:06:17
+colocar ese material que se llama 4000 PCI,
+1:06:22
+pero que eso es solo un nombre. Realmente lo relevante para efectos de
+1:06:26
+este análisis es que tiene un módulo de elasticidad en megapascales
+1:06:31
+de 24,900 y ahí está.
+1:06:37
+Y esto le voy a colocar un nombre llamado pilote.
+1:06:42
+Y me encargo entonces después de seleccionar todos esos frames asignarle
+1:06:47
+la propiedad llamada piloto y ahí quedó listo. Ahí quedo listo.
+1:06:53
+Y me falta siguiendo este ejercicio, ahora aplicarle una carga lateral. Acá a
+1:06:59
+mí se me ocurre porque al final lo que quiero es calcular el desplazamiento.
+1:07:04
+Voy a aplicarle una carga lateral acá. Acuérdense, esto está rotado a 90º, por
+1:07:09
+eso es horizontal, pero pues el pilote para efectos de carga lateral es lo
+1:07:14
+mismo construirlo así que construirlo como
+1:07:18
+estaba acá más ordenadito, en el sentido de que está el pilote alineado con la
+1:07:23
+dirección vertical. Y entonces aquí yo asigno una carga. Voy a definir un
+1:07:29
+estado de carga. Yo voy a llamar puntual
+1:07:35
+o así, point load. es un nombre cualquiera
+1:07:40
+y en ese estado de carga le voy a aplicar una carga
+1:07:47
+de lo que me gusta, el número que me gusta a mí, en la dirección relevante
+1:07:50
+para que represente la carga lateral en este pilote, que en este caso sería la
+1:07:55
+dirección Z. Puede ser positivo o negativo, es indiferente. Le voy a poner
+1:08:01
+1000 kN. Si lo coloqué bien, hay 1000 konsente en
+1:08:06
+esa figura. Y este modelo debería replicar algo
+1:08:11
+similar a lo que tengo acá. No sé cuánto le puse
+1:08:16
+acá en el ejercicio. Ah, sí, 1000 per Newton. 1000 per Newton. Bueno, vamos a
+1:08:21
+poner el mismo valor. Join Lut forces. Le voy a poner 1000
+1:08:28
+newtons, no 1000 k. Solo para ponerle el mismo valor que está en las notas. Como
+1:08:34
+esto está en kiltons, aquí pues aparece un 1.0, pero si lo pongo en newtons
+1:08:38
+también. Gráficamente muestra ahí la flechita.
+1:08:42
+Y y creo que ya voy a asegurarme que haga esto en el en el plano XZ para que
+1:08:50
+no introduzca ninguna inestabilidad. Yo solo me tengo un modelo plano para
+1:08:54
+efecto práctico y le voy a decir al programa que me calcule
+1:08:59
+cuánto es el desplazamiento lateral. Me voy a pedir que grabe esto.
+1:09:04
+Seguramente lo voy a poner aquí en la clase de hoy,
+1:09:11
+que era la 10. Voy a ponerle
+1:09:15
+clase 23 de noviembre. Ahora si me acordé qué día hoy y esto me
+1:09:22
+da un desplazamiento, el que sea. Esto en milímetros, por ejemplo, dice
+1:09:30
+7.3 mm. Ahí está este mismo número. Así que la rigidez, la rigidez de ese
+1:09:38
+sistema, así como está, aunque esto yo lo tenga
+1:09:44
+sin dividirlo, no se vea un poquito feo, digamos. Vamos a dividirlo igual
+1:09:48
+que el otro. Vamos a dividir esto en en 10
+1:09:52
+y sea así más uniforme en un seguramente no va a cambiar mucho el resultado
+1:09:56
+porque este es el comportamiento de vida, pero pues se ve la forma más
+1:10:00
+elegante. Y aquí está 7.325 que es este número de milímetro.
+1:10:06
+Si divido la fuerza que le apliqué por el desplazamiento me da la rigidez del
+1:10:11
+sistema. Eso es la rigidez que saqué del modelo de SAP.
+1:10:15
+Eso es como lo haría si no tuviera a la mano las fórmulas que ustedes van a
+1:10:18
+calcular para calcular la rigidez equivalente.
+1:10:22
+Entonces, por el lado de la rigidez equivalente,
+1:10:27
+yo calculo este producto, este factor. Primero, el ruelvo acá.
+1:10:33
+Ríz cuarta del módulo de elasticidad por la
+1:10:39
+inercia del piloto divide entre cada h. Esto es una formulación ya inventada que
+1:10:43
+vamos a utilizar para efectos del del análisis del puente.
+1:10:48
+Son bienvenidos a estudiarlo. Yo les puedo pasar documentos si tienen más
+1:10:51
+curiosidad de dónde sale eso, pero así se hace eh de manera práctica. Es bien
+1:10:57
+útil. se diseñan puentes. Voy a calcular R y luego cuando tenga R multiplico por
+1:11:02
+1.4 para efectos de la longitud equivalente que me representa la rigidez
+1:11:07
+del piló. Entonces aquí lo que hay es raíz cuarta de e* i sobre kh da86
+1:11:17
+mplicado por 1.4 me da 1.21. Esta otra longitud que no la necesitamos
+1:11:24
+para efectos del resorte, pues es la que representa
+1:11:28
+la estimación de máximo momento flector en el piloto. Es otra cosa.
+1:11:34
+La rigidez equivalente de este sistema que yo tengo aquí en el modelo sería
+1:11:39
+pues una longitud libre de todo esto, este pedazo que está realmente libre,
+1:11:45
+más la porción de pilote libre equivalente que corresponde a la porción
+1:11:50
+de pilota embida. Entonces, lo que hay aquí, lo que hay aquí en esta fórmula es
+1:11:56
+el mismo 13i sobre h³ h siendo la longitud libre, esta porción está libre
+1:12:02
+de discusión. más una porción que es la longitud
+1:12:07
+equivalente que acabo de calcular, LS. Entonces, si si notan ahí la
+1:12:12
+formulación, estoy sumándole a la longitud libre del
+1:12:18
+pilote, o sea, no está en discusión, la longitud libre equivalente
+1:12:24
+correspondiente a la porción del piloto embebido y me da esta rigidez punto 12.
+1:12:29
+por el lado del modelo de SAP medio. 14 y ahí está la comparación que demuestra
+1:12:35
+que esa formulación de longitud de equivalente del pilote
+1:12:41
+pues da un valor razonable de rigidez. Lo que estoy diciendo es que aquí yo
+1:12:47
+modelaba esto de manera completa el pilote rotado a 90º
+1:12:52
+y estimado a través de una fuerza de 1000 new aplicado que corresponde a un
+1:12:57
+desplazamiento de 7.3 mm, una rigidez de punto 14. Y por otro lado, la fórmula
+1:13:04
+manual, que es la que ustedes van a utilizar, me dice que yo calculo una
+1:13:09
+rigidez de un piloto envoladizo. Básicamente cómo está esto con la
+1:13:15
+fórmula de 3 e sobre h³, donde h en este pilote pues es la longitud libre más la
+1:13:22
+longitud equivalente libre correspondiente a la porción en bebida
+1:13:26
+en el suelo y los resultados son punto 12 contra punto 14 para indicar que esa
+1:13:32
+estimación de rigidez con esa formulación es razonable.
+1:13:38
+Y con eso, una vez ustedes estiman la rigidez de un pilote
+1:13:43
+y se dan cuenta que tienen tres pilotes, pues tendríamos que multiplicar esa
+1:13:49
+rigidez por tres. Y entonces el modelo que tendríamos aquí
+1:13:55
+sería sería
+1:14:00
+una masa de la superestructura con un resorte de la columna
+1:14:09
+y acá habría una masa de la fundación con
+1:14:16
+aquí puedo colocar con otro resorte.
+1:14:26
+de la de la fundación. Y ese otro resorte de la fundación es el resorte de
+1:14:32
+un pilote multiplicado por n pilotos. Y ahí está
+1:14:37
+el sistema de 2x que vamos a construir, siendo este el grado de libertad de la
+1:14:43
+superestructura y siendo este el grado de libertad de la cimentación.
+1:14:49
+Y ya no vamos a tener un único grado de libertad como hicimos el primer cálculo
+1:14:52
+de las de la clase pasada, sino un sistema con dos grados de libertad. Es
+1:14:57
+decir, uno en que además de moverse la superestructura, también se mueve a la
+1:15:04
+base de la columna, que es lo mismo que moverse la cimentación.
+1:15:11
+¿Listo? Eso es todo lo que vamos a hacer,
+1:15:14
+muchachos. Por ahora sigan ese ejemplo para
+1:15:17
+calcular la rigidez de un pilote. Y cuando modelemos el puente, entonces
+1:15:23
+vamos a tener que multiplicar por n pilotes para ponerle en la base del
+1:15:27
+modelo, en la base de la columna, ese resorte.
+1:15:31
+Vamos por paso. Ya después que tengamos armado el sistema de superestructura,
+1:15:37
+columna y resorte y masa de la cimentación,
+1:15:41
+vamos a ver cómo hacemos para calcular el nuevo periodo de vibración.
+1:15:46
+y la nueva fuerza sísmica. Ya habíamos calculado la fuerza sísmica a la luz del
+1:15:50
+espectro, pero considerando el periodo de vibración de la estructura con base
+1:15:54
+fija, es decir, sin interacción sola estructura. Ahora ya tenemos conformado
+1:16:01
+o tenemos la eh pedaceada la información para
+1:16:06
+construir el modelo con interacción sobre la estructura. Nos falta ver cómo
+1:16:10
+hacemos para convertir eso en un nuevo periodo de vibración que será mayor que
+1:16:14
+el anterior, ¿no? Porque si se flexibiliza la base, si se mueve, si hay
+1:16:18
+más desplazamientos en la estructura, pues el periodo de vibración será más
+1:16:22
+grande. ¿Listo?
+1:16:27
+preguntas. Profe, eh yo tengo una duda.
+1:16:34
+A ver, eh, ¿qué pasa cuando pues como
+1:16:39
+usualmente en profundidad el suelo va cambiando? ¿Cómo se tiene en cuenta eso?
+1:16:44
+Los resortes tendrían diferentes. Sí, así mismo.
+1:16:50
+Cada estrato de suelo tendría una
+1:16:56
+propiedad diferente. Ese caso,
+1:17:00
+ese caso no lo vamos a cubrir. Ese caso, a la luz de la formulación simplista que
+1:17:06
+quiere introducir, no da. No da. Esas fórmulas no están
+1:17:11
+para eso. Lo que tú estás diciendo es la condición
+1:17:17
+normal, ¿no?, que tienes un pilote que atraviesa
+1:17:23
+diferentes estratos. Entonces,
+1:17:28
+aquí voy a tener un KH1, un KH2,
+1:17:33
+un KH3. Una manera de aproximarlo es [ __ ] el
+1:17:38
+promedio de estos KHs, ¿no? Porque la formulación que te estoy entregando,
+1:17:44
+la formulación que te estoy entregando solo tiene un un valor de módulo del
+1:17:49
+suelo, pero claramente pudiera pasar
+1:17:55
+que la deformación del pilote tiene
+1:18:00
+presencia en diferentes estratos. Porque mira lo que si si la deformación del
+1:18:04
+pilote convenientemente fuera algo así, ¿no?
+1:18:11
+Por exagerar, pues nota que el fixity point está dentro del primer estrato,
+1:18:17
+entonces todo lo que necesitas es calcular con este número. De ahí para
+1:18:20
+abajo el pilote no se entera. distorsión lateral hablando.
+1:18:25
+Pero si ese no es el caso, perdón, si ese no es el caso y el
+1:18:33
+fixity point, ver si soy capaz de borrar esto con
+1:18:37
+manita. E ahí está. Y el fix point es algo así para exagerar.
+1:18:43
+Entonces este, por lo menos esta figura que me estoy inventando ahora
+1:18:49
+implica que hay contribución de estos dos estratos.
+1:18:52
+Y la fórmula que te estoy indicando del r de raíz cuad de I sobre KH.
+1:19:01
+Mira que solo tiene en cuenta un valor aquí. Pudiera
+1:19:06
+promediar las cosas y sería un cálculo aproximado, de pronto no tan malo, pero
+1:19:11
+en esencia la formulación indica que hay un único valor de de KH.
+1:19:18
+Puede ser que el promedio te dé algo, no va a ser tan preciso, pero de pronto
+1:19:24
+suficiente para efectos de diseño. Pero sí, claramente lo que estás mencionando
+1:19:29
+de la estratificación de un suelo, lo que es usual, un pilote atravesando
+1:19:33
+varios estratos, pues la rigidez de cada pedacito de pilote o la rigidez de de
+1:19:41
+sí, la elasticidad del pilote va variando conforme el suelo circundante.
+1:19:46
+Entonces no es tan directo, pero eso es lo que hay, digamos, en términos
+1:19:53
+simplistas de modelación que vamos a utilizar para el curso. Si fueras a
+1:19:56
+diseñar en la realidad este pilote, pues lo que tendrías que hacer este pilote
+1:20:04
+es o lo que se hace en la práctica es lo siguiente. Le dices al biotecnista,
+1:20:10
+le dices, aquí tengo mi piloto, mi modelo y voy a dividir todo esto en
+1:20:15
+pedacitos. mi modelo de elementos finitos y a cada pedacito le voy a
+1:20:20
+colocar un resorte y el Gegnista te entregará
+1:20:27
+hm propiedades de cada pedacito. Entonces, por ejemplo, voy a pintar con
+1:20:34
+colores los estratos y entonces estos resortes tendrán que ver con ese estrato
+1:20:39
+y luego hay otro extrato acá. Entonces estos resortes
+1:20:43
+tendrán una asignación según ese extrato y así con el último extrato si no se
+1:20:48
+viste. Este estos pedacitos del pilote quedaron acá, entonces tendrán una
+1:20:52
+correspondencia, una asignación de un resorte según ese estrato. Pero eso es
+1:20:57
+la versión full de cómo se hace la modelación, que
+1:21:02
+es lo que está aquí en la en la presentación, en este ejemplo que yo les
+1:21:07
+muestro. En este ejemplo que les estoy mostrando, este piloto aquí a la derecha
+1:21:12
+es la versión full del modelo. Yo lo que quiero es que hagamos la
+1:21:16
+versión manualita para calcular un sistema de 2 grados de
+1:21:21
+libertad. Todo esto es para calcular cuál es el resorte equivalente a la
+1:21:24
+cabeza del pilote que representa toda la rigidez del pilote en vivido en
+1:21:30
+suelo. Pero si este tipo de casos donde hay variaciones de estrato, que es lo
+1:21:35
+común en general, si lo que tengo a la mano es la fórmula,
+1:21:41
+esta fórmula simple, pues lo único que te sugiero que puedas hacer es tomar un
+1:21:47
+valor promedio de esta constante, de este de esta rigidez del suelo.
+1:21:52
+¿Vale? Sí, ¿está claro o no?
+1:22:02
+Sí, sí, señor. ¿Alguna pregunta?
